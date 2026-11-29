@@ -51,6 +51,9 @@ h2{font-size:21px;margin:32px 0 10px;border-bottom:1px solid var(--ligne);paddin
 .intro{color:var(--gris);max-width:760px}
 .familles{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px 22px;align-items:start}
 .familles details.famille[data-f="notion"]{grid-column:1/-1}
+li.sep-attr{border-top:1px solid var(--ligne);margin:8px 0 6px;padding:0 !important;height:0;list-style:none}
+li.attr a{color:var(--gris)}
+li.attr{font-size:.95em}
 li.renvoi{color:#55606e;font-size:.95em;list-style:none}
 .familles details.famille[data-f="notion"] > ul{columns:3 280px;column-gap:28px}
 .familles details.famille[data-f="notion"] > ul > li{break-inside:avoid}
@@ -722,7 +725,11 @@ function arbreFamille(cs){
     if(!k) return `<li>${lien(c.slug)}${st}</li>`;
     return `<li class="a-sous"><details class="sous"><summary><span class="fl" aria-hidden="true"></span>${lien(c.slug)}${st} <span class="compte">${k.length}</span></summary><ul>${k.map(item).join("")}</ul></details></li>`;
   };
-  return racines.map(item).join("") + cs.filter(c=>!vus.has(c.slug)).map(item).join("");
+  const estAttr = c=>(c.concept_attribut||[]).some(a=>a.attribut==="rang_bloc" && a.valeur==="attribut");
+  const principaux = racines.filter(c=>!estAttr(c)), annexes = racines.filter(estAttr);
+  let h = principaux.map(item).join("") + cs.filter(c=>!vus.has(c.slug) && !estAttr(c)).map(item).join("");
+  if(annexes.length) h += `<li class="sep-attr" aria-hidden="true"></li>` + annexes.map(c=>item(c).replace(/^<li/,'<li class="attr"')).join("");
+  return h;
 }
 function aussiDans(c){ const a = (c.concept_attribut||[]).find(x=>x.attribut==="aussi_dans"); return a ? a.valeur.split(",").map(v=>v.trim()).filter(Boolean) : []; }
 function aussiSous(c){ const a = (c?.concept_attribut||[]).find(x=>x.attribut==="aussi_sous"); return a ? a.valeur.split(",").map(v=>v.trim()).filter(Boolean) : []; }
