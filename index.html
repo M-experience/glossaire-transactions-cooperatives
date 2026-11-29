@@ -703,7 +703,7 @@ function vueFamille(slug){
 const pastille = fam => `<span class="pastille" style="background:${D.famille[fam]?.couleur||'#999'}"></span>`;
 
 // Concepts d'une famille en arbre : un sous-concept (même famille) se range sous son parent, dans une liste dépliable
-const FAMILLES_ORDONNEES = new Set(["mode-cooperation","mode-coordination","forme-coordination","role"]);
+const FAMILLES_ORDONNEES = new Set(["mode-cooperation","mode-coordination","forme-coordination","role","dispositif"]);
 function triConcepts(x,y){
   if(x.famille_slug===y.famille_slug && FAMILLES_ORDONNEES.has(x.famille_slug)) return (x.ordre??0)-(y.ordre??0);
   return x.libelle.localeCompare(y.libelle, LANG, {sensitivity:"base"});
