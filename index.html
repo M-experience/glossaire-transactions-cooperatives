@@ -733,7 +733,7 @@ function arbreFamille(cs){
   racines.sort(alpha); for(const [p,l] of Object.entries(enf)) l.sort(triEnf(p)); for(const [p,l] of Object.entries(enfA)) l.sort(triEnf(p));
   const vus = new Set();
   const item = (c, force)=>{
-    if(!force && vus.has(c.slug)) return ""; vus.add(c.slug);
+    if(!force){ if(vus.has(c.slug)) return ""; vus.add(c.slug); }
     const st = c.statut!=="stabilisé" ? ` <span class="note">(${esc(tStatut(c.statut))})</span>` : "";
     const kA = enfA[c.slug]||[];
     const k = enf[c.slug] || kA.length ? [...(enf[c.slug]||[]), ...kA].sort(triEnf(c.slug)) : null;
