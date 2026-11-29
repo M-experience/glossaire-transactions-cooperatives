@@ -553,7 +553,7 @@ function miniHierarchique(slug, mode){
     b.classList.toggle("actif", b.dataset.m===mode);
     b.onclick = ()=>{ MODE_MINI = b.dataset.m; miniHierarchique(slug, MODE_MINI); };
   });
-  let asc = ascendants(slug), enf = enfants(slug);
+  let asc = ascendants(slug), enf = [...enfants(slug), ...D.concepts.filter(c=>aussiSous(c).includes(slug)).map(c=>c.slug)];
   const hier = new Set([...asc, slug, ...enf]);
   const lat = [];
   D.relations.forEach(r=>{
@@ -565,7 +565,7 @@ function miniHierarchique(slug, mode){
   pos[slug] = {x:0, y:0};
   const largeur = (document.getElementById("mini").clientWidth || 360);
   const parRang = Math.max(2, Math.min(enf.length, Math.floor((largeur - 30) / DX)));
-  const typeVers = e=>{ const r = D.relations.find(r=>r.source_slug===e && r.cible_slug===slug && TYPES_PARENT.includes(r.type_slug)); return r ? r.type_slug : "regroupe"; };
+  const typeVers = e=>{ if(aussiSous(D.parSlug[e]).includes(slug)) return "sous_type_de"; const r = D.relations.find(r=>r.source_slug===e && r.cible_slug===slug && TYPES_PARENT.includes(r.type_slug)); return r ? r.type_slug : "regroupe"; };
   const PRIO = {sous_type_de:0, composante_de:1, pole_de:2, regroupe:3, face_de:4};
   const groupesEnf = {};
   enf.forEach(e=>(groupesEnf[typeVers(e)] ??= []).push(e));
@@ -599,7 +599,7 @@ function miniHierarchique(slug, mode){
   const elements = elementsGraphe(ids);
   elements.forEach(e=>{
     if(e.data.source){
-      const hierarchique = hier.has(e.data.source) && hier.has(e.data.target) && (parent(e.data.source)===e.data.target || parent(e.data.target)===e.data.source);
+      const hierarchique = hier.has(e.data.source) && hier.has(e.data.target) && (parent(e.data.source)===e.data.target || parent(e.data.target)===e.data.source || aussiSous(D.parSlug[e.data.source]).includes(e.data.target) || aussiSous(D.parSlug[e.data.target]).includes(e.data.source));
       e.classes = hierarchique ? (secondaires.has(e.data.source)||secondaires.has(e.data.target) ? "hier enf2" : "hier") : "lat";
     } else if(!hier.has(e.data.id)) e.classes = "lateral";
     else if(secondaires.has(e.data.id)) e.classes = "enf2";
@@ -711,7 +711,7 @@ function triConcepts(x,y){
 function arbreFamille(cs){
   const dans = new Set(cs.map(c=>c.slug));
   const enf = {}; const racines = [];
-  for(const c of cs){ const p = parent(c.slug); if(p && dans.has(p) && p!==c.slug) (enf[p] ??= []).push(c); else racines.push(c); }
+  for(const c of cs){ let p = parent(c.slug); if(!(p && dans.has(p))){ const q = aussiSous(c).find(x=>dans.has(x)); if(q) p = q; } if(p && dans.has(p) && p!==c.slug) (enf[p] ??= []).push(c); else racines.push(c); }
   const alpha = triConcepts;
   racines.sort(alpha); Object.values(enf).forEach(l=>l.sort(alpha));
   const vus = new Set();
@@ -725,6 +725,7 @@ function arbreFamille(cs){
   return racines.map(item).join("") + cs.filter(c=>!vus.has(c.slug)).map(item).join("");
 }
 function aussiDans(c){ const a = (c.concept_attribut||[]).find(x=>x.attribut==="aussi_dans"); return a ? a.valeur.split(",").map(v=>v.trim()).filter(Boolean) : []; }
+function aussiSous(c){ const a = (c?.concept_attribut||[]).find(x=>x.attribut==="aussi_sous"); return a ? a.valeur.split(",").map(v=>v.trim()).filter(Boolean) : []; }
 function conceptsDuBloc(fam){
   const vus = new Set(); const res = [];
   const ajouter = c=>{ if(c && !vus.has(c.slug)){ vus.add(c.slug); res.push(c); } };
@@ -734,6 +735,7 @@ function conceptsDuBloc(fam){
     ajouter(m);
     for(const c of D.concepts) if(ascendants(c.slug).includes(m.slug)) ajouter(c);
   }
+  for(const c of D.concepts) if(!vus.has(c.slug) && aussiSous(c).some(p=>vus.has(p))) ajouter(c);
   return res;
 }
 function vuePresentation(){
@@ -785,7 +787,7 @@ function vueConcept(slug){
   <div class="fiche"><div>
   <h1>${esc(c.libelle)}</h1>${badge(c.statut)}`;
   if(c.resume) h += `<div class="resume">${esc(c.resume)}</div>${(c.definition||[]).length ? "" : `<p class="note">${t("resume_note")}</p>`}`;
-  const attrs = (c.concept_attribut||[]).filter(a=>!["lien","aussi_dans","configuration"].includes(a.attribut));
+  const attrs = (c.concept_attribut||[]).filter(a=>!["lien","aussi_dans","aussi_sous","configuration"].includes(a.attribut));
   if(attrs.length) h += `<h2>${t("caracteristiques")}</h2><dl class="attributs">` + attrs.map(a=>`<dt>${t("attr_"+a.attribut)}</dt><dd>${valeurAttribut(a)}</dd>`).join("") + `</dl>`;
   if(c.famille_slug==="configuration") h += `<p class="note"><a href="#/configurations">${t("cfg_voir")}</a></p>`;
   if(["organisation","dimensions-de-l-organisation"].includes(slug)) h += tableauDimensionsOrganisation();
