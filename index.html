@@ -494,7 +494,7 @@ function tableauDimensionsOrganisation(){
       ligne(t("dim_org_lien"), esc(val(c,"type_lien")));
   };
   const cols = ["conversation","rapport_cooperation","exemples"];
-  return `<h2>${t("dim_org_titre")}</h2><div class="tableau"><table class="tableau-dim"><colgroup><col style="width:25%"><col style="width:25%"><col style="width:25%"><col style="width:25%"></colgroup><thead><tr><th>${t("dim_org_dimension")}</th>${cols.map(k=>`<th>${t("attr_"+k)}</th>`).join("")}</tr></thead><tbody>` +
+  return `<h2>${t("dim_org_titre")}</h2><div class="tableau"><table class="tableau-dim"><colgroup><col style="width:25%"><col style="width:33%"><col style="width:21%"><col style="width:21%"></colgroup><thead><tr><th>${t("dim_org_dimension")}</th>${cols.map(k=>`<th>${t("attr_"+k)}</th>`).join("")}</tr></thead><tbody>` +
     dims.map(s=>{ const c=D.parSlug[s]; return `<tr><td>${cellule(c)}</td>${cols.map(k=>`<td>${esc(val(c,k))}</td>`).join("")}</tr>`; }).join("") + `</tbody></table></div>`;
 }
 function vueConfigurations(){
