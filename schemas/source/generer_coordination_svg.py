@@ -52,7 +52,7 @@ b += r(40, YB, 1620, 34, "#efece6", "none", 8, 0)
 b += ct(850, YB + 17, "Coordination : la valeur patrimonialisée, mobilisée comme cadre, et le travail d’articulation qui l’actualise", 15, 600, GRIS)
 
 YC, HEAD, CARD_H, CARD_G = YB + 56, 132, 92, 12
-COL_H = HEAD + 3 * CARD_H + 2 * CARD_G + 84
+COL_H = HEAD + 3 * CARD_H + 2 * CARD_G + 24
 for i, m in enumerate(MODES):
     x = X0 + i * (CW + G)
     b += r(x, YC, CW, COL_H, m["clair"], m["trait"], 16, 2)
@@ -67,15 +67,6 @@ for i, m in enumerate(MODES):
         b += t(x + 12 + cw / 2, cy + 24, sur, 12.5, 600, m["trait"], extra=' font-style="italic"')
         b += t(x + 12 + cw / 2, cy + 52, nom, 18, 700)
         b += t(x + 12 + cw / 2, cy + 76, ex, 13, 400, GRIS)
-    if relationnel:
-        gy = YC + HEAD + 3 * CARD_H + 2 * CARD_G + 14
-        b += ('<defs><linearGradient id="aut" x1="0" y1="0" x2="1" y2="0">'
-              '<stop offset="0" stop-color="#8a3330"/><stop offset="0.5" stop-color="#d79d9a"/><stop offset="1" stop-color="#f8e6e5"/></linearGradient></defs>')
-        b += r(x + 12, gy, cw, 46, "url(#aut)", "#b0413e", 23, 1.2)
-        b += t(x + 30, gy + 29, "hiérarchie", 13, 700, "#ffffff", anc="start")
-        b += t(x + 12 + cw / 2, gy + 20, "Gradient d’autorité", 12.5, 700, "#5a1f1d")
-        b += t(x + 12 + cw / 2, gy + 37, "hétérarchie", 12.5, 600, "#5a1f1d")
-        b += t(x + cw - 6, gy + 29, "parité", 13, 700, "#8a3330", anc="end")
 
 # Dispositif conversationnel
 YD = YC + COL_H + 50
