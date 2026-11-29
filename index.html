@@ -625,7 +625,7 @@ function miniHierarchique(slug, mode){
 }
 function tableauParcours(courant){
   const R = D.relations;
-  const membres = side => R.filter(r=>["composante_de","position_narrative_de"].includes(r.type_slug) && r.cible_slug===side).map(r=>r.source_slug);
+  const membres = side => R.filter(r=>["composante_de","position_narrative_de","releve_de"].includes(r.type_slug) && r.cible_slug===side).map(r=>r.source_slug);
   const cotes = {real: membres("self-realisation"), recep: membres("self-reception")};
   const moments = R.filter(r=>r.type_slug==="composante_de" && r.cible_slug==="parcours-narratif").map(r=>D.parSlug[r.source_slug]).filter(Boolean).sort((a,b)=>a.ordre-b.ordre);
   if(!moments.length || !cotes.real.length) return "";
