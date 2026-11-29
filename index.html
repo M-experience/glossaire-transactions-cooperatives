@@ -827,13 +827,16 @@ function structureConcept(slug){
     return l;
   };
   const tri = (a,b)=>{ const x=D.parSlug[a.slug], y=D.parSlug[b.slug]; const ex=(x.concept_attribut||[]).some(q=>q.attribut==="en_tete")?0:1, ey=(y.concept_attribut||[]).some(q=>q.attribut==="en_tete")?0:1; return (ex-ey) || triConcepts(x,y); };
-  const kids = enfantsDe(slug).sort(tri);
-  const caract = D.relations.filter(r=>r.type_slug==="caracterise" && r.cible_slug===slug && D.parSlug[r.source_slug] && D.parSlug[r.source_slug].famille_slug!=="notion").map(r=>r.source_slug);
-  if(!kids.length && !caract.length) return "";
+  const kids = enfantsDe(slug).sort((a,b)=>(a.ordre-b.ordre) || tri(a,b));
+  const estAttr = s2=>(D.parSlug[s2].concept_attribut||[]).some(a=>a.attribut==="attr_sous" && a.valeur.split(",").map(v=>v.trim()).includes(slug));
+  const caractTous = D.relations.filter(r=>r.type_slug==="caracterise" && r.cible_slug===slug && D.parSlug[r.source_slug] && D.parSlug[r.source_slug].famille_slug!=="notion").sort((a,b)=>(a.ordre??99)-(b.ordre??99)).map(r=>r.source_slug);
+  const gris = caractTous.filter(estAttr), caract = caractTous.filter(x=>!estAttr(x));
+  if(!kids.length && !caractTous.length) return "";
   const petits = s=>{ const l = enfantsDe(s).sort(tri); return l.length ? ` <span class="com">: ${l.map(x=>lien(x.slug)).join(", ")}</span>` : ""; };
   const groupes = []; for(const k of kids){ let g = groupes.find(g=>g.lib===k.lib); if(!g){ g={lib:k.lib, items:[]}; groupes.push(g); } g.items.push(k); }
   let h = `<h2>${t("structure")}</h2><div class="structure">`;
-  for(const g of groupes) h += `<h4>${esc(g.lib)}</h4><ul>` + g.items.map(k=>`<li>${pastille(D.parSlug[k.slug].famille_slug)}${lien(k.slug)}${petits(k.slug)}</li>`).join("") + `</ul>`;
+  groupes.forEach((g,i)=>{ h += `<h4>${esc(g.lib)}</h4><ul>` + g.items.map(k=>`<li>${pastille(D.parSlug[k.slug].famille_slug)}${lien(k.slug)}${petits(k.slug)}</li>`).join("") + (i===groupes.length-1 && gris.length ? `<li class="sep-attr" aria-hidden="true"></li>` + gris.map(x=>`<li class="attr">${pastille(D.parSlug[x].famille_slug)}${lien(x)}${petits(x)}</li>`).join("") : "") + `</ul>`; });
+  if(!groupes.length && gris.length) h += `<ul>` + gris.map(x=>`<li class="attr">${pastille(D.parSlug[x].famille_slug)}${lien(x)}${petits(x)}</li>`).join("") + `</ul>`;
   if(caract.length) h += `<h4>${t("caracterise_par")}</h4><ul>` + caract.map(s=>`<li>${pastille(D.parSlug[s].famille_slug)}${lien(s)}${petits(s)}</li>`).join("") + `</ul>`;
   return h + `</div>`;
 }
