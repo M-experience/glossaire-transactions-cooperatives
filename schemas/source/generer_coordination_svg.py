@@ -30,12 +30,12 @@ MODES = [
               ("Même temps, sans partage du lieu", "Synchrone à distance", "téléphone, visiophonie, direct"),
               ("Échange différé", "Asynchrone", "textes, documents, messages, archives")],
       disp="Dispositif d’accès", ex=["lieux et salles, agendas, visiophonie,", "messageries, plateformes, espaces documentaires"]),
- dict(titre=["Coordination", "relationnelle"], dom="SELFS · SUBJECTIVATION", crit="qui peut tenir le rôle",
+ dict(titre=["Coordination", "relationnelle"], dom="SELFS · SUBJECTIVATION", crit="ce que le commanditaire fait de la position d’entrepreneur",
       trait="#b0413e", fond="#f6dcdc", clair="#fbeeee",
-      formes=[("Cette personne-ci", "Interpersonnelle", "couple, amis intimes, parent et enfant"),
-              ("Un membre du collectif", "Affiliative", "équipe, association, leader reconnu"),
-              ("Quiconque remplit les conditions", "Positionnelle", "client et fournisseur, usager et agent")],
-      disp="Dispositif relationnel", ex=["organigrammes, fiches de poste, contrats,", "statuts, délégations, règles d’appartenance"]),
+      formes=[("Garde l’engagement, transfère la réalisation", "Direction", "contrat de travail"),
+              ("Transfère l’engagement", "Délégation", "contrat d’entreprise, mandat"),
+              ("Positions tenues en commun", "Partage", "pacte, charte, statuts coopératifs")],
+      disp="Dispositif relationnel", ex=["liens interpersonnels, affiliatifs, positionnels :", "organigrammes, contrats, statuts, délégations"]),
  dict(titre=["Coordination", "interprétative"], dom="ARTEFACTS MÉDIATEURS", crit="registre de la sémiose cognitive",
       trait="#2e5f92", fond="#d6e5f6", clair="#edf3fb",
       formes=[("Raison sensible", "Conscience mutuelle", "signaux, regards, rythme (awareness)"),
@@ -49,7 +49,7 @@ b = t(40, 56, "Les trois modes de coordination dans la STC", 28, 700, anc="start
 b += t(40, 86, "Trois modes, neuf formes, un dispositif conversationnel", 17, 400, GRIS, anc="start")
 YB = 108
 b += r(40, YB, 1620, 34, "#efece6", "none", 8, 0)
-b += ct(850, YB + 17, "Coordination : règle l’accès, les rôles réciproques et la lecture partagée de la situation", 15, 600, GRIS)
+b += ct(850, YB + 17, "Coordination : la valeur patrimonialisée, mobilisée comme cadre, et le travail d’articulation qui l’actualise", 15, 600, GRIS)
 
 YC, HEAD, CARD_H, CARD_G = YB + 56, 132, 92, 12
 COL_H = HEAD + 3 * CARD_H + 2 * CARD_G + 84
