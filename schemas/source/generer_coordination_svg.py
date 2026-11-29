@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Schéma des trois modes et neuf formes de coordination -> schemas/coordination.svg"""
+"""Schéma des trois dimensions et neuf formes de coordination -> schemas/coordination.svg"""
 import os
 from xml.sax.saxutils import escape as E
 
@@ -45,8 +45,8 @@ MODES = [
 ]
 
 W, X0, CW, G = 1700, 40, 510, 45
-b = t(40, 56, "Les trois modes de coordination dans la STC", 28, 700, anc="start")
-b += t(40, 86, "Trois modes, neuf formes, un dispositif conversationnel", 17, 400, GRIS, anc="start")
+b = t(40, 56, "Les trois dimensions de la coordination dans la STC", 28, 700, anc="start")
+b += t(40, 86, "Trois dimensions toujours présentes ensemble, neuf formes, un dispositif conversationnel", 17, 400, GRIS, anc="start")
 YB = 108
 b += r(40, YB, 1620, 34, "#efece6", "none", 8, 0)
 b += ct(850, YB + 17, "Coordination : la valeur patrimonialisée, mobilisée comme cadre, et le travail d’articulation qui l’actualise", 15, 600, GRIS)
@@ -92,8 +92,8 @@ for i, m in enumerate(MODES):
     b += t(x + CW / 2, YD + 120, m["ex"], 13, 400, GRIS, lh=1.4)
 
 YF = YD + 186 + 34
-b += t(40, YF, "Dans chaque mode, les formes ne s’excluent pas ; les trois modes se combinent dans toute situation de coordination.", 14, 400, INK, anc="start")
-b += t(40, YF + 24, "D’après M. Zacklad, Les trois modes de coordination dans la STC (2026)", 13, 400, GRIS, anc="start")
+b += t(40, YF, "Dans chaque dimension, les formes ne s’excluent pas ; les trois dimensions sont toujours présentes ensemble dans une situation de coordination.", 14, 400, INK, anc="start")
+b += t(40, YF + 24, "D’après M. Zacklad, Les trois dimensions de la coordination dans la STC (2026)", 13, 400, GRIS, anc="start")
 H = YF + 44
 svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family="{FONT}">'
        f'<rect width="{W}" height="{H}" fill="#ffffff"/>{b}</svg>')

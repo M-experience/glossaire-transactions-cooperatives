@@ -51,6 +51,7 @@ h2{font-size:21px;margin:32px 0 10px;border-bottom:1px solid var(--ligne);paddin
 .intro{color:var(--gris);max-width:760px}
 .familles{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px 22px;align-items:start}
 .familles details.famille[data-f="notion"]{grid-column:1/-1}
+li.renvoi{color:#55606e;font-size:.95em;list-style:none}
 .familles details.famille[data-f="notion"] > ul{columns:3 280px;column-gap:28px}
 .familles details.famille[data-f="notion"] > ul > li{break-inside:avoid}
 .famille{margin:0;background:var(--carte);border:1px solid var(--ligne);border-radius:8px;padding:14px 16px}
@@ -195,6 +196,7 @@ dl.attributs dd{margin:0}
         <div class="sous-menu">
           <a href="#/artefacts" data-v="artefacts" data-i18n="nav_artefacts">Artefacts situés sur les gradients</a>
           <a href="#/configurations" data-v="configurations" data-i18n="nav_configurations">Configurations institutionnelles</a>
+          <a href="#/exemple-revue" data-v="exemple-revue" data-i18n="nav_exemple_revue">Exemple : la préparation d'un numéro de revue</a>
         </div>
       </details>
       <a href="#/references" data-v="references" data-i18n="nav_references">Références</a>
@@ -219,7 +221,7 @@ const COULEURS = ["#C4122C","#144162","#617CA9","#EC5A64","#2f6f4f","#8a6d1a","#
 const D = {};
 const I18N = {
 fr:{sous_titre:"Sémiotique des Transactions Coopératives",titre:"Glossaire de la STC",titre_long:"Glossaire de la Sémiotique des Transactions Coopératives",
-nav_concepts:"Concepts",nav_graphe:"Graphe",nav_schemas:"Schémas",nav_exemples:"Tableaux",nav_artefacts:"Artefacts situés sur les gradients",nav_configurations:"Configurations institutionnelles",caracteristiques:"Caractéristiques",cfg_voir:"Voir le tableau des configurations institutionnelles",cfg_titre:"Configurations institutionnelles de l\'action collective",cfg_intro:"Typologie en types idéaux : configurations primaires, secondaires et tertiaires, selon la valeur dominante, la nature du lien constituant les selfs, l\'environnement et la coordination, les artefacts générés et la temporalité dominante.",cfg_document:"Télécharger le document (Word)",cfg_col_type:"Type de configuration",attr_exemples:"Exemples",attr_valeur:"Valeur dominante",attr_lien:"Nature du lien constituant les selfs",attr_environnement:"Environnement et coordination",attr_artefacts:"Artefacts générés",attr_temporalite:"Temporalité dominante",nav_references:"Références",
+nav_concepts:"Concepts",nav_graphe:"Graphe",nav_schemas:"Schémas",nav_exemples:"Tableaux",nav_artefacts:"Artefacts situés sur les gradients",nav_configurations:"Configurations institutionnelles",nav_exemple_revue:"Exemple : la préparation d'un numéro de revue",ex_revue_voir:"Voir l'exemple : la préparation d'un numéro de revue",voir:"voir",abandonne_le:"terme abandonné le {d}",caracteristiques:"Caractéristiques",cfg_voir:"Voir le tableau des configurations institutionnelles",cfg_titre:"Configurations institutionnelles de l\'action collective",cfg_intro:"Typologie en types idéaux : configurations primaires, secondaires et tertiaires, selon la valeur dominante, la nature du lien constituant les selfs, l\'environnement et la coordination, les artefacts générés et la temporalité dominante.",cfg_document:"Télécharger le document (Word)",cfg_col_type:"Type de configuration",attr_exemples:"Exemples",attr_valeur:"Valeur dominante",attr_lien:"Nature du lien constituant les selfs",attr_environnement:"Environnement et coordination",attr_artefacts:"Artefacts générés",attr_temporalite:"Temporalité dominante",nav_references:"Références",
 rechercher:"Rechercher un concept",chargement:"Chargement du glossaire…",pied:"Manuel Zacklad · Cnam, Dicen-IDF · Glossaire en cours d'élaboration, version provisoire",trad_avert:"",
 "stabilisé":"stabilisé","provisoire":"provisoire","en discussion":"en discussion","écarté":"écarté",
 inspiration:"inspiration",emprunt:"emprunt",transposition:"transposition","extrait de":"extrait de",source:"source",
@@ -240,7 +242,7 @@ gr_familles:"Familles (clic : masquer ou afficher ; double-clic : n'afficher que
 gr_aide:"Molette : défiler la page · Ctrl ou ⌘ + molette : zoomer · Échap : désélectionner",gr_selection:"Sélectionnez un concept dans le graphe.",ouvrir_fiche:"Ouvrir la fiche",voisinage:"Voisinage",
 ref_concepts:"Concepts :",recherche:"Recherche : « {q} »",aucun_resultat:"Aucun résultat.",erreur:"Erreur de chargement"},
 en:{sous_titre:"Semiotics of Cooperative Transactions",titre:"STC Glossary",titre_long:"Glossary of the Semiotics of Cooperative Transactions",
-nav_concepts:"Concepts",nav_graphe:"Graph",nav_schemas:"Diagrams",nav_exemples:"Tables",nav_artefacts:"Artifacts situated on the gradients",nav_configurations:"Institutional configurations",caracteristiques:"Characteristics",cfg_voir:"See the table of institutional configurations",cfg_titre:"Institutional configurations of collective action",cfg_intro:"Typology in ideal types: primary, secondary and tertiary configurations, according to the dominant value, the nature of the bond constituting the selves, environment and coordination, the artifacts generated and the dominant temporality.",cfg_document:"Download the document (Word, in French)",cfg_col_type:"Type of configuration",attr_exemples:"Examples",attr_valeur:"Dominant value",attr_lien:"Nature of the bond constituting the selves",attr_environnement:"Environment and coordination",attr_artefacts:"Artifacts generated",attr_temporalite:"Dominant temporality",nav_references:"References",
+nav_concepts:"Concepts",nav_graphe:"Graph",nav_schemas:"Diagrams",nav_exemples:"Tables",nav_artefacts:"Artifacts situated on the gradients",nav_configurations:"Institutional configurations",nav_exemple_revue:"Example: preparing a journal issue",ex_revue_voir:"See the example: preparing a journal issue",voir:"see",abandonne_le:"term abandoned on {d}",caracteristiques:"Characteristics",cfg_voir:"See the table of institutional configurations",cfg_titre:"Institutional configurations of collective action",cfg_intro:"Typology in ideal types: primary, secondary and tertiary configurations, according to the dominant value, the nature of the bond constituting the selves, environment and coordination, the artifacts generated and the dominant temporality.",cfg_document:"Download the document (Word, in French)",cfg_col_type:"Type of configuration",attr_exemples:"Examples",attr_valeur:"Dominant value",attr_lien:"Nature of the bond constituting the selves",attr_environnement:"Environment and coordination",attr_artefacts:"Artifacts generated",attr_temporalite:"Dominant temporality",nav_references:"References",
 rechercher:"Search a concept",chargement:"Loading the glossary…",pied:"Manuel Zacklad · Cnam, Dicen-IDF · Glossary in progress, provisional version",trad_avert:"Working translation from the French; the French version is the reference. Diagrams and illustrations are shown in English; the slides are in French.",
 "stabilisé":"stabilized","provisoire":"provisional","en discussion":"under discussion","écarté":"rejected",
 inspiration:"inspiration",emprunt:"borrowing",transposition:"transposition","extrait de":"taken from",source:"source",
@@ -261,7 +263,7 @@ gr_familles:"Families (click: hide or show; double-click: show only this one)",t
 gr_aide:"Wheel: scroll the page · Ctrl or ⌘ + wheel: zoom · Esc: deselect",gr_selection:"Select a concept in the graph.",ouvrir_fiche:"Open entry",voisinage:"Neighborhood",
 ref_concepts:"Concepts:",recherche:"Search: “{q}”",aucun_resultat:"No results.",erreur:"Loading error"},
 es:{sous_titre:"Semiótica de las Transacciones Cooperativas",titre:"Glosario de la STC",titre_long:"Glosario de la Semiótica de las Transacciones Cooperativas",
-nav_concepts:"Conceptos",nav_graphe:"Grafo",nav_schemas:"Esquemas",nav_exemples:"Tablas",nav_artefacts:"Artefactos situados en los gradientes",nav_configurations:"Configuraciones institucionales",caracteristiques:"Características",cfg_voir:"Ver la tabla de las configuraciones institucionales",cfg_titre:"Configuraciones institucionales de la acción colectiva",cfg_intro:"Tipología en tipos ideales: configuraciones primarias, secundarias y terciarias, según el valor dominante, la naturaleza del vínculo que constituye a los selfs, el entorno y la coordinación, los artefactos generados y la temporalidad dominante.",cfg_document:"Descargar el documento (Word, en francés)",cfg_col_type:"Tipo de configuración",attr_exemples:"Ejemplos",attr_valeur:"Valor dominante",attr_lien:"Naturaleza del vínculo que constituye a los selfs",attr_environnement:"Entorno y coordinación",attr_artefacts:"Artefactos generados",attr_temporalite:"Temporalidad dominante",nav_references:"Referencias",
+nav_concepts:"Conceptos",nav_graphe:"Grafo",nav_schemas:"Esquemas",nav_exemples:"Tablas",nav_artefacts:"Artefactos situados en los gradientes",nav_configurations:"Configuraciones institucionales",nav_exemple_revue:"Ejemplo: la preparación de un número de revista",ex_revue_voir:"Ver el ejemplo: la preparación de un número de revista",voir:"ver",abandonne_le:"término abandonado el {d}",caracteristiques:"Características",cfg_voir:"Ver la tabla de las configuraciones institucionales",cfg_titre:"Configuraciones institucionales de la acción colectiva",cfg_intro:"Tipología en tipos ideales: configuraciones primarias, secundarias y terciarias, según el valor dominante, la naturaleza del vínculo que constituye a los selfs, el entorno y la coordinación, los artefactos generados y la temporalidad dominante.",cfg_document:"Descargar el documento (Word, en francés)",cfg_col_type:"Tipo de configuración",attr_exemples:"Ejemplos",attr_valeur:"Valor dominante",attr_lien:"Naturaleza del vínculo que constituye a los selfs",attr_environnement:"Entorno y coordinación",attr_artefacts:"Artefactos generados",attr_temporalite:"Temporalidad dominante",nav_references:"Referencias",
 rechercher:"Buscar un concepto",chargement:"Cargando el glosario…",pied:"Manuel Zacklad · Cnam, Dicen-IDF · Glosario en elaboración, versión provisional",trad_avert:"Traducción de trabajo a partir del francés; la versión francesa es la referencia. Las ilustraciones se muestran en inglés; las diapositivas están en francés.",
 "stabilisé":"estabilizado","provisoire":"provisional","en discussion":"en discusión","écarté":"descartado",
 inspiration:"inspiración",emprunt:"préstamo",transposition:"transposición","extrait de":"extraído de",source:"fuente",
@@ -282,7 +284,7 @@ gr_familles:"Familias (clic: ocultar o mostrar; doble clic: mostrar solo esta)",
 gr_aide:"Rueda: desplazar la página · Ctrl o ⌘ + rueda: zoom · Esc: deseleccionar",gr_selection:"Seleccione un concepto en el grafo.",ouvrir_fiche:"Abrir la ficha",voisinage:"Vecindad",
 ref_concepts:"Conceptos:",recherche:"Búsqueda: «{q}»",aucun_resultat:"Ningún resultado.",erreur:"Error de carga"},
 de:{sous_titre:"Semiotik der kooperativen Transaktionen",titre:"STC-Glossar",titre_long:"Glossar der Semiotik der kooperativen Transaktionen",
-nav_concepts:"Begriffe",nav_graphe:"Graph",nav_schemas:"Schemata",nav_exemples:"Tabellen",nav_artefacts:"Auf den Gradienten verortete Artefakte",nav_configurations:"Institutionelle Konfigurationen",caracteristiques:"Merkmale",cfg_voir:"Tabelle der institutionellen Konfigurationen ansehen",cfg_titre:"Institutionelle Konfigurationen kollektiven Handelns",cfg_intro:"Typologie in Idealtypen: primäre, sekundäre und tertiäre Konfigurationen nach dominantem Wert, Art der die Selfs konstituierenden Bindung, Umwelt und Koordination, erzeugten Artefakten und dominanter Zeitlichkeit.",cfg_document:"Dokument herunterladen (Word, auf Französisch)",cfg_col_type:"Konfigurationstyp",attr_exemples:"Beispiele",attr_valeur:"Dominanter Wert",attr_lien:"Art der die Selfs konstituierenden Bindung",attr_environnement:"Umwelt und Koordination",attr_artefacts:"Erzeugte Artefakte",attr_temporalite:"Dominante Zeitlichkeit",nav_references:"Literatur",
+nav_concepts:"Begriffe",nav_graphe:"Graph",nav_schemas:"Schemata",nav_exemples:"Tabellen",nav_artefacts:"Auf den Gradienten verortete Artefakte",nav_configurations:"Institutionelle Konfigurationen",nav_exemple_revue:"Beispiel: die Vorbereitung eines Zeitschriftenhefts",ex_revue_voir:"Beispiel ansehen: die Vorbereitung eines Zeitschriftenhefts",voir:"siehe",abandonne_le:"Begriff aufgegeben am {d}",caracteristiques:"Merkmale",cfg_voir:"Tabelle der institutionellen Konfigurationen ansehen",cfg_titre:"Institutionelle Konfigurationen kollektiven Handelns",cfg_intro:"Typologie in Idealtypen: primäre, sekundäre und tertiäre Konfigurationen nach dominantem Wert, Art der die Selfs konstituierenden Bindung, Umwelt und Koordination, erzeugten Artefakten und dominanter Zeitlichkeit.",cfg_document:"Dokument herunterladen (Word, auf Französisch)",cfg_col_type:"Konfigurationstyp",attr_exemples:"Beispiele",attr_valeur:"Dominanter Wert",attr_lien:"Art der die Selfs konstituierenden Bindung",attr_environnement:"Umwelt und Koordination",attr_artefacts:"Erzeugte Artefakte",attr_temporalite:"Dominante Zeitlichkeit",nav_references:"Literatur",
 rechercher:"Begriff suchen",chargement:"Glossar wird geladen…",pied:"Manuel Zacklad · Cnam, Dicen-IDF · Glossar in Bearbeitung, vorläufige Fassung",trad_avert:"Arbeitsübersetzung aus dem Französischen; die französische Fassung ist maßgeblich. Die Abbildungen werden auf Englisch gezeigt; die Folien sind auf Französisch.",
 "stabilisé":"gefestigt","provisoire":"vorläufig","en discussion":"in Diskussion","écarté":"verworfen",
 inspiration:"Inspiration",emprunt:"Entlehnung",transposition:"Übertragung","extrait de":"entnommen aus",source:"Quelle",
@@ -303,7 +305,7 @@ gr_familles:"Familien (Klick: aus- oder einblenden; Doppelklick: nur diese zeige
 gr_aide:"Mausrad: Seite blättern · Strg oder ⌘ + Mausrad: zoomen · Esc: Auswahl aufheben",gr_selection:"Wählen Sie einen Begriff im Graphen.",ouvrir_fiche:"Eintrag öffnen",voisinage:"Nachbarschaft",
 ref_concepts:"Begriffe:",recherche:"Suche: „{q}“",aucun_resultat:"Keine Ergebnisse.",erreur:"Ladefehler"},
 pt:{sous_titre:"Semiótica das Transações Cooperativas",titre:"Glossário da STC",titre_long:"Glossário da Semiótica das Transações Cooperativas",
-nav_concepts:"Conceitos",nav_graphe:"Grafo",nav_schemas:"Esquemas",nav_exemples:"Tabelas",nav_artefacts:"Artefatos situados nos gradientes",nav_configurations:"Configurações institucionais",caracteristiques:"Características",cfg_voir:"Ver a tabela das configurações institucionais",cfg_titre:"Configurações institucionais da ação coletiva",cfg_intro:"Tipologia em tipos ideais: configurações primárias, secundárias e terciárias, segundo o valor dominante, a natureza do vínculo que constitui os selfs, o ambiente e a coordenação, os artefatos gerados e a temporalidade dominante.",cfg_document:"Baixar o documento (Word, em francês)",cfg_col_type:"Tipo de configuração",attr_exemples:"Exemplos",attr_valeur:"Valor dominante",attr_lien:"Natureza do vínculo que constitui os selfs",attr_environnement:"Ambiente e coordenação",attr_artefacts:"Artefatos gerados",attr_temporalite:"Temporalidade dominante",nav_references:"Referências",
+nav_concepts:"Conceitos",nav_graphe:"Grafo",nav_schemas:"Esquemas",nav_exemples:"Tabelas",nav_artefacts:"Artefatos situados nos gradientes",nav_configurations:"Configurações institucionais",nav_exemple_revue:"Exemplo: a preparação de um número de revista",ex_revue_voir:"Ver o exemplo: a preparação de um número de revista",voir:"ver",abandonne_le:"termo abandonado em {d}",caracteristiques:"Características",cfg_voir:"Ver a tabela das configurações institucionais",cfg_titre:"Configurações institucionais da ação coletiva",cfg_intro:"Tipologia em tipos ideais: configurações primárias, secundárias e terciárias, segundo o valor dominante, a natureza do vínculo que constitui os selfs, o ambiente e a coordenação, os artefatos gerados e a temporalidade dominante.",cfg_document:"Baixar o documento (Word, em francês)",cfg_col_type:"Tipo de configuração",attr_exemples:"Exemplos",attr_valeur:"Valor dominante",attr_lien:"Natureza do vínculo que constitui os selfs",attr_environnement:"Ambiente e coordenação",attr_artefacts:"Artefatos gerados",attr_temporalite:"Temporalidade dominante",nav_references:"Referências",
 rechercher:"Buscar um conceito",chargement:"Carregando o glossário…",pied:"Manuel Zacklad · Cnam, Dicen-IDF · Glossário em elaboração, versão provisória",trad_avert:"Tradução de trabalho a partir do francês; a versão francesa é a referência. As ilustrações são apresentadas em inglês; os diapositivos estão em francês.",
 "stabilisé":"estabilizado","provisoire":"provisório","en discussion":"em discussão","écarté":"descartado",
 inspiration:"inspiração",emprunt:"empréstimo",transposition:"transposição","extrait de":"extraído de",source:"fonte",
@@ -324,7 +326,7 @@ gr_familles:"Famílias (clique: ocultar ou mostrar; duplo clique: mostrar só es
 gr_aide:"Roda: rolar a página · Ctrl ou ⌘ + roda: zoom · Esc: desmarcar",gr_selection:"Selecione um conceito no grafo.",ouvrir_fiche:"Abrir a ficha",voisinage:"Vizinhança",
 ref_concepts:"Conceitos:",recherche:"Busca: «{q}»",aucun_resultat:"Nenhum resultado.",erreur:"Erro de carregamento"},
 it:{sous_titre:"Semiotica delle Transazioni Cooperative",titre:"Glossario della STC",titre_long:"Glossario della Semiotica delle Transazioni Cooperative",
-nav_concepts:"Concetti",nav_graphe:"Grafo",nav_schemas:"Schemi",nav_exemples:"Tabelle",nav_artefacts:"Artefatti situati sui gradienti",nav_configurations:"Configurazioni istituzionali",caracteristiques:"Caratteristiche",cfg_voir:"Vedi la tabella delle configurazioni istituzionali",cfg_titre:"Configurazioni istituzionali dell\'azione collettiva",cfg_intro:"Tipologia in tipi ideali: configurazioni primarie, secondarie e terziarie, secondo il valore dominante, la natura del legame che costituisce i self, l\'ambiente e il coordinamento, gli artefatti generati e la temporalità dominante.",cfg_document:"Scarica il documento (Word, in francese)",cfg_col_type:"Tipo di configurazione",attr_exemples:"Esempi",attr_valeur:"Valore dominante",attr_lien:"Natura del legame che costituisce i self",attr_environnement:"Ambiente e coordinamento",attr_artefacts:"Artefatti generati",attr_temporalite:"Temporalità dominante",nav_references:"Riferimenti",
+nav_concepts:"Concetti",nav_graphe:"Grafo",nav_schemas:"Schemi",nav_exemples:"Tabelle",nav_artefacts:"Artefatti situati sui gradienti",nav_configurations:"Configurazioni istituzionali",nav_exemple_revue:"Esempio: la preparazione di un numero di rivista",ex_revue_voir:"Vedi l\'esempio: la preparazione di un numero di rivista",voir:"vedi",abandonne_le:"termine abbandonato il {d}",caracteristiques:"Caratteristiche",cfg_voir:"Vedi la tabella delle configurazioni istituzionali",cfg_titre:"Configurazioni istituzionali dell\'azione collettiva",cfg_intro:"Tipologia in tipi ideali: configurazioni primarie, secondarie e terziarie, secondo il valore dominante, la natura del legame che costituisce i self, l\'ambiente e il coordinamento, gli artefatti generati e la temporalità dominante.",cfg_document:"Scarica il documento (Word, in francese)",cfg_col_type:"Tipo di configurazione",attr_exemples:"Esempi",attr_valeur:"Valore dominante",attr_lien:"Natura del legame che costituisce i self",attr_environnement:"Ambiente e coordinamento",attr_artefacts:"Artefatti generati",attr_temporalite:"Temporalità dominante",nav_references:"Riferimenti",
 rechercher:"Cerca un concetto",chargement:"Caricamento del glossario…",pied:"Manuel Zacklad · Cnam, Dicen-IDF · Glossario in elaborazione, versione provvisoria",trad_avert:"Traduzione di lavoro dal francese; la versione francese fa fede. Le illustrazioni sono presentate in inglese; le diapositive sono in francese.",
 "stabilisé":"consolidato","provisoire":"provvisorio","en discussion":"in discussione","écarté":"scartato",
 inspiration:"ispirazione",emprunt:"prestito",transposition:"trasposizione","extrait de":"tratto da",source:"fonte",
@@ -402,7 +404,7 @@ async function api(chemin){
 async function charger(){
   const [familles, concepts, relations, references, exemples, illustrations] = await Promise.all([
     api("famille?select=*&order=ordre"),
-    api("concept?select=*,concept_auteur(nature,commentaire,auteur(slug,nom)),concept_reference(role,localisation,reference(cle,citation,type,url)),definition(texte,version,date_version,est_courante,note),terme_ecarte(id,terme,raison),concept_illustration(principal,illustration(fichier,titre,legende,diapositive)),concept_attribut(attribut,valeur,ordre)&order=ordre"),
+    api("concept?select=*,concept_auteur(nature,commentaire,auteur(slug,nom)),concept_reference(role,localisation,reference(cle,citation,type,url)),definition(texte,version,date_version,est_courante,note),terme_ecarte(id,terme,raison,date_ecart),concept_illustration(principal,illustration(fichier,titre,legende,diapositive)),concept_attribut(attribut,valeur,ordre)&order=ordre"),
     api("v_relation?select=*&order=ordre"),
     api("reference?select=*&order=annee"),
     api("artefact_exemple?select=slug,libelle,commentaire,ordre,positionnement(position,libelle,commentaire,concept(slug))&order=ordre"),
@@ -448,6 +450,30 @@ function valeurAttribut(a){
   return esc(a.valeur).split("\n").map(l=>l.replace(/^([^:]{2,40}) :/, "<b>$1 :</b>")).join("<br>");
 }
 const RACINE_CONFIG = "configuration-institutionnelle";
+function dateLongue(d){ try{ return new Date(d+"T12:00:00").toLocaleDateString(LANG,{day:"numeric",month:"long",year:"numeric"}); }catch(e){ return d; } }
+function renvois(cs){
+  const l = [];
+  for(const c of cs) for(const e of (c.terme_ecarte||[])) if(e.date_ecart) l.push(`<li class="renvoi"><i>${esc(e.terme)}</i> : ${t("voir")} ${lien(c.slug)} (${t("abandonne_le",{d:dateLongue(e.date_ecart)})})</li>`);
+  return l.join("");
+}
+const EX_REVUE = [
+ ["Lancement de l'appel par le comité", [["synchrone-en-presence"," (ou hybride)"]], [["partage"," : le comité répond en commun des fins et des moyens"]], [["conceptualisation"," : la ligne éditoriale et le texte de l'appel"]], [["couplage-etroit",""]]],
+ ["Évaluation en double aveugle", [["asynchrone",", par la plateforme"]], [["delegation"," : les évaluateurs rendent un avis au bilan"]], [["typification"," : la grille et le genre du rapport d'expertise"]], [["decouplage"," : les évaluateurs ne se rencontrent pas"]]],
+ ["Révision par les auteurs", [["asynchrone",""]], [["delegation"," : l'auteur choisit ses moyens pour répondre aux demandes"]], [["conceptualisation"," : les demandes de révision, qui discutent le fond"]], [["couplage-lache",""]]],
+ ["Bouclage avec l'éditeur", [["synchrone-a-distance",", autour d'un fichier partagé"]], [["direction"," : le secrétariat de rédaction prescrit, la mise en page exécute"]], [["typification"," (feuille de style), puis "],["conscience-mutuelle"," au moment du bouclage"]], [["couplage-etroit",""]]]
+];
+function vueExempleRevue(){
+  const cel = segs=>segs.map(([s,x])=>(D.parSlug[s]?lien(s):esc(s))+esc(x)).join("");
+  let h = `<h1>Un exemple : la préparation d'un numéro de revue</h1><p class="intro">La préparation d'un numéro thématique de revue scientifique montre les trois ${lien("dimensions-de-la-coordination")} à l'œuvre. Elles sont présentes à chaque étape ; ce qui change, c'est la forme prise dans chacune.</p>`;
+  h += `<div class="tableau"><table><thead><tr><th>Étape</th><th>${lien("coordination-par-l-acces")}</th><th>${lien("coordination-relationnelle")}</th><th>${lien("coordination-interpretative")}</th><th>${lien("gradient-de-couplage")}</th></tr></thead><tbody>`;
+  for(const [e,...cols] of EX_REVUE) h += `<tr><th>${esc(e)}</th>${cols.map(c=>`<td>${cel(c)}</td>`).join("")}</tr>`;
+  h += `</tbody></table></div><ul>
+<li><b>Aucune dimension ne disparaît.</b> Même l'évaluation en double aveugle, qui semble se réduire à une distribution des tâches, repose sur une forme d'accès (la plateforme asynchrone) et sur une forme de lecture partagée (la grille, le genre du rapport). On ne choisit pas entre l'accès, le relationnel et l'interprétatif : on choisit une forme dans chacun.</li>
+<li><b>La ${lien("logique-de-coordination").replace(">Logique",">logique")} change en cours de parcours.</b> Le lancement combine présence, partage et conceptualisation, une logique proche de l'ajustement mutuel ; l'évaluation combine asynchrone, délégation et typification, une logique proche de la standardisation des résultats chez Mintzberg. Le numéro ne relève pas d'un mécanisme unique, il passe d'une logique à l'autre selon les moments du parcours.</li>
+<li><b>Les dispositifs viennent de coopérations antérieures.</b> La plateforme, la charte du comité, la grille d'évaluation et la feuille de style sont des produits ${lien("patrimonialisation").replace(">Patrimonialisation<",">patrimonialisés<")} de numéros précédents, que chaque dimension mobilise : la grille a été affinée au fil des évaluations passées. Le ${lien("mode-de-cooperation").replace(">Mode de coopération<",">mode de coopération<")}, lui, reste par spécification pour les articles, et exploratoire pour le comité au moment de l'appel.</li>
+<li><b>Les gradients restent indépendants.</b> L'évaluation est découplée mais paritaire entre pairs ; le bouclage est étroitement couplé et hiérarchique ; le comité qui lance l'appel est étroitement couplé et hétérarchique.</li></ul>`;
+  return h;
+}
 function vueConfigurations(){
   const cols = ["valeur","lien","environnement","artefacts","temporalite"];
   let h = `<h1>${t("cfg_titre")}</h1><p class="intro">${t("cfg_intro")} <a href="documents/configurations-institutionnelles.docx" download>${t("cfg_document")}</a>.</p>`;
@@ -561,7 +587,7 @@ function telechargements(url){
 function urlDiaporama(){ return D.references.find(r=>r.cle==="diaporama-communication-conversation")?.url; }
 const ILLUSTRATIONS_EN = ["slide12","slide14","slide17","slide20"];
 const SCHEMAS_EN = ["slide04","slide05","slide08","slide09","slide19","slide23","slide30","slide31","slide39"];
-const VERSION_SCHEMAS = "20261129c";
+const VERSION_SCHEMAS = "20261129d";
 function fichierSchema(f){ return cheminSchema(f) + "?v=" + VERSION_SCHEMAS; }
 function cheminSchema(f){
   const base = String(f).replace(/\.[a-z0-9]+$/i,"");
@@ -656,7 +682,7 @@ function vueAccueil(){
     if(!cs.length) continue;
     const ouvert = f.slug==="notion" || (ouvertes ? ouvertes.includes(f.slug) : false);
     h += `<details class="famille" data-f="${f.slug}"${ouvert?" open":""}><summary><h3>${pastille(f.slug)}${esc(f.libelle)} <span class="compte">${cs.length}</span></h3><p>${esc(f.description)}</p></summary><ul>`;
-    h += arbreFamille(cs) + `</ul></details>`;
+    h += arbreFamille(cs) + renvois(cs) + `</ul></details>`;
   }
   return h + `</div>`;
 }
@@ -673,7 +699,7 @@ function grouperRelations(slug){
   return groupes;
 }
 
-const ANCIENS = {"artefact-virtualisant":"artefact-capacitant-engageant","coordination-interpersonnelle":"lien-interpersonnel","coordination-affiliative":"lien-affiliatif","coordination-positionnelle":"lien-positionnel","coordination-spatio-temporelle":"coordination-par-l-acces","coordination-epistemique":"coordination-interpretative","configuration-culturelle":"configuration-artistique","configuration-culturelle-artistique":"configuration-artistique","configuration-juridico-administrative":"configuration-etatique-administrative","configuration-citoyenne":"configuration-citoyenne-participative","configuration-participative":"configuration-citoyenne-participative","configuration-communautaire-informelle":"configuration-communautaire","configuration-communautaire-formelle":"configuration-communautaire","configuration-cultuelle-culturelle":"configuration-tertiaire","gradient-d-incarnation":"gradient-de-perennite","incorpore":"ephemere","autonome":"perenne"};
+const ANCIENS = {"mode-de-coordination":"dimensions-de-la-coordination","artefact-virtualisant":"artefact-capacitant-engageant","coordination-interpersonnelle":"lien-interpersonnel","coordination-affiliative":"lien-affiliatif","coordination-positionnelle":"lien-positionnel","coordination-spatio-temporelle":"coordination-par-l-acces","coordination-epistemique":"coordination-interpretative","configuration-culturelle":"configuration-artistique","configuration-culturelle-artistique":"configuration-artistique","configuration-juridico-administrative":"configuration-etatique-administrative","configuration-citoyenne":"configuration-citoyenne-participative","configuration-participative":"configuration-citoyenne-participative","configuration-communautaire-informelle":"configuration-communautaire","configuration-communautaire-formelle":"configuration-communautaire","configuration-cultuelle-culturelle":"configuration-tertiaire","gradient-d-incarnation":"gradient-de-perennite","incorpore":"ephemere","autonome":"perenne"};
 function vueConcept(slug){
   if(ANCIENS[slug]){ location.replace(`#/concept/${ANCIENS[slug]}`); return ""; }
   const c = D.parSlug[slug];
@@ -689,6 +715,7 @@ function vueConcept(slug){
   const attrs = (c.concept_attribut||[]).filter(a=>a.attribut!=="lien" && a.attribut!=="aussi_dans");
   if(attrs.length) h += `<h2>${t("caracteristiques")}</h2><dl class="attributs">` + attrs.map(a=>`<dt>${t("attr_"+a.attribut)}</dt><dd>${valeurAttribut(a)}</dd>`).join("") + `</dl>`;
   if(c.famille_slug==="configuration") h += `<p class="note"><a href="#/configurations">${t("cfg_voir")}</a></p>`;
+  if(["coordination","dimensions-de-la-coordination","logique-de-coordination","gradient-de-couplage"].includes(slug)) h += `<p class="note"><a href="#/exemple-revue">${t("ex_revue_voir")}</a></p>`;
   const ills = (c.concept_illustration||[]).filter(x=>x.illustration).sort((a,b)=>(b.principal-a.principal)||(a.illustration.diapositive-b.illustration.diapositive));
   if(ills.length){
     h += `<h2>${ills.length>1?t("schemas"):t("schema")}</h2>` + ills.map(x=>figure(x.illustration)).join("");
@@ -706,7 +733,7 @@ function vueConcept(slug){
   if(GRADIENTS.includes(slug)) h += grilleGradient(slug);
   if(c.famille_slug==="role" || slug==="parcours-narratif" || ["engagement","competence","performance","bilan","realisation","reception"].includes(slug)) h += tableauParcours(slug);
   if(c.terme_ecarte?.length){
-    h += `<h2>${t("termes_ecartes")}</h2><ul>` + c.terme_ecarte.map(t=>`<li><b>${esc(t.terme)}</b>${t.raison?" : "+esc(t.raison):""}</li>`).join("") + `</ul>`;
+    h += `<h2>${t("termes_ecartes")}</h2><ul>` + c.terme_ecarte.map(e=>`<li><b>${esc(e.terme)}</b>${e.date_ecart?" ("+t("abandonne_le",{d:dateLongue(e.date_ecart)})+")":""}${e.raison?" : "+esc(e.raison):""}</li>`).join("") + `</ul>`;
   }
   h += `</div><aside><div class="bascule" id="mini-mode"><button data-m="tout" class="actif">${t("mini_tout")}</button><button data-m="hier">${t("mini_hier")}</button><button data-m="lat">${t("mini_lat")}</button></div><div id="mini"></div><p class="note" style="margin:6px 0 14px"><a href="#/graphe/${slug}">${t("explorer")}</a></p>`;
   if(c.concept_auteur?.length){
@@ -888,14 +915,15 @@ function vueRecherche(q){
   const n = norm(q);
   const res = D.concepts.filter(c=>norm(c.libelle).includes(n)||norm(c.resume).includes(n));
   res.sort((a,b)=>(norm(b.libelle).includes(n))-(norm(a.libelle).includes(n)));
-  return `<h1>${t("recherche",{q:esc(q)})}</h1><ul class="resultats">${res.map(c=>`<li>${pastille(c.famille_slug)}${lien(c.slug)} <span class="note">${esc(D.famille[c.famille_slug]?.libelle)}</span><br><span class="com">${esc(c.resume)}</span></li>`).join("")||`<li>${t("aucun_resultat")}</li>`}</ul>`;
+  const rv = renvois(D.concepts.filter(c=>(c.terme_ecarte||[]).some(e=>e.date_ecart && norm(e.terme).includes(n))));
+  return `<h1>${t("recherche",{q:esc(q)})}</h1><ul class="resultats">${rv}${res.map(c=>`<li>${pastille(c.famille_slug)}${lien(c.slug)} <span class="note">${esc(D.famille[c.famille_slug]?.libelle)}</span><br><span class="com">${esc(c.resume)}</span></li>`).join("")||`<li>${t("aucun_resultat")}</li>`}</ul>`;
 }
 
 function router(){
   const h = decodeURIComponent(location.hash.replace(/^#\/?/,""));
   const [v, arg] = [h.split("/")[0], h.split("/").slice(1).join("/")];
   const el = document.getElementById("vue");
-  document.querySelectorAll("nav a, nav summary").forEach(a=>a.classList.toggle("actif", a.dataset.v===(v||"accueil") || (a.tagName==="SUMMARY" && ["artefacts","configurations"].includes(v))));
+  document.querySelectorAll("nav a, nav summary").forEach(a=>a.classList.toggle("actif", a.dataset.v===(v||"accueil") || (a.tagName==="SUMMARY" && ["artefacts","configurations","exemple-revue"].includes(v))));
   document.getElementById("menu-exemples").open = false;
   window.scrollTo(0,0);
   if(v==="concept"){
@@ -912,6 +940,7 @@ function router(){
   else if(v==="references") el.innerHTML = vueReferences();
   else if(v==="artefacts") el.innerHTML = vueArtefacts();
   else if(v==="configurations") el.innerHTML = vueConfigurations();
+  else if(v==="exemple-revue") el.innerHTML = vueExempleRevue();
   else if(v==="schemas"){ el.innerHTML = vueSchemas(); el.querySelectorAll("[data-ancre]").forEach(a=>a.onclick=e=>{ e.preventDefault(); document.getElementById(a.dataset.ancre).scrollIntoView({behavior:"smooth"}); }); }
   else if(v==="famille") el.innerHTML = vueFamille(arg);
   else if(v==="recherche") el.innerHTML = vueRecherche(arg);
