@@ -716,7 +716,9 @@ function arbreFamille(cs){
   const enf = {}; const racines = [];
   for(const c of cs){ let p = parent(c.slug); if(!(p && dans.has(p))){ const q = aussiSous(c).find(x=>dans.has(x)); if(q) p = q; } if(p && dans.has(p) && p!==c.slug) (enf[p] ??= []).push(c); else racines.push(c); }
   const alpha = triConcepts;
-  racines.sort(alpha); Object.values(enf).forEach(l=>l.sort(alpha));
+  const PRIO_T = {sous_type_de:0, pole_de:1, composante_de:2, position_narrative_de:3, face_de:4};
+  const prioVers = (c,p)=>{ const r = D.relations.find(r=>r.source_slug===c.slug && r.cible_slug===p && PRIO_T[r.type_slug]!==undefined); return r ? PRIO_T[r.type_slug] : 5; };
+  racines.sort(alpha); for(const [p,l] of Object.entries(enf)) l.sort((x,y)=>(prioVers(x,p)-prioVers(y,p)) || alpha(x,y));
   const vus = new Set();
   const item = c=>{
     if(vus.has(c.slug)) return ""; vus.add(c.slug);
