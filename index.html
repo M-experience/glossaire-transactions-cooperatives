@@ -692,7 +692,7 @@ function conceptsDuBloc(fam){
   return res;
 }
 function vuePresentation(){
-  let h = `<h1>${t("acc_titre")}</h1>
+  let h = `<h1>${t("titre_long")}</h1>
   <p class="intro">${t("acc_intro")}</p>
   <p><a class="bouton" href="#/concepts">${t("acc_parcourir")} →</a></p>`;
   const vue = (D.illustrations||[]).find(i=>i.fichier==="slide12.webp") || D.concepts.flatMap(c=>c.concept_illustration||[]).map(x=>x.illustration).find(i=>i?.fichier==="slide12.webp");
@@ -701,7 +701,7 @@ function vuePresentation(){
   return h;
 }
 function vueAccueil(){
-  let h = `<h1>${t("acc_titre")}</h1>`;
+  let h = "";
   let ouvertes = null; try{ ouvertes = JSON.parse(localStorage.getItem("familles-ouvertes")); }catch(e){}
   h += `<p class="note">${t("compte",{c:D.concepts.length,r:D.relations.length})} · <a href="#" id="tout-deplier">${t("deplier")}</a> · <a href="#" id="tout-replier">${t("replier")}</a></p><div class="familles">`;
   for(const f of D.familles){
