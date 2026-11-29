@@ -709,6 +709,7 @@ function grouperRelations(slug){
     else continue;
     (groupes[cle] ??= []).push({autre, com});
   }
+  for(const l of Object.values(groupes)) l.sort((a,b)=>{ const x=D.parSlug[a.autre], y=D.parSlug[b.autre]; return x&&y ? triConcepts(x,y) : 0; });
   return groupes;
 }
 
