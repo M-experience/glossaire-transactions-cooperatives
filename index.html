@@ -414,7 +414,7 @@ async function api(chemin){
 async function charger(){
   const [familles, concepts, relations, references, exemples, illustrations] = await Promise.all([
     api("famille?select=*&order=ordre"),
-    api("concept?select=*,concept_auteur(nature,commentaire,auteur(slug,nom)),concept_reference(role,localisation,reference(cle,citation,type,url)),definition(texte,version,date_version,est_courante,note),terme_ecarte(id,terme,raison,date_ecart),concept_illustration(principal,illustration(fichier,titre,legende,diapositive)),concept_attribut(attribut,valeur,ordre)&order=ordre"),
+    api("concept?select=*,concept_auteur(nature,commentaire,auteur(slug,nom)),concept_reference(role,localisation,reference(cle,citation,type,url,url_hal)),definition(texte,version,date_version,est_courante,note),terme_ecarte(id,terme,raison,date_ecart),concept_illustration(principal,illustration(fichier,titre,legende,diapositive)),concept_attribut(attribut,valeur,ordre)&order=ordre"),
     api("v_relation?select=*&order=ordre"),
     api("reference?select=*&order=annee"),
     api("artefact_exemple?select=slug,libelle,commentaire,ordre,positionnement(position,libelle,commentaire,concept(slug))&order=ordre"),
@@ -645,6 +645,12 @@ function tableauParcours(courant){
   }
   return h + `</tbody></table></div><p class="note">${t("parc_note")}</p>`;
 }
+function liensRef(r){
+  const parts = [];
+  if(r.url) parts.push(telechargements(r.url));
+  if(r.url_hal) parts.push(`<a href="${esc(r.url_hal)}" target="_blank" rel="noopener">HAL</a>`);
+  return parts.join(" · ");
+}
 function telechargements(url){
   if(!url) return "";
   if(/\.pdf$/i.test(url)) return `<span class="telecharger">${t("telecharger")} <a href="${esc(url)}" target="_blank" rel="noopener">PDF</a> · <a href="${esc(url.replace(/\.pdf$/i,".pptx"))}" download>PowerPoint</a></span>`;
@@ -832,7 +838,7 @@ function vueConcept(slug){
     h += `<div class="encadre" style="margin-top:16px"><h3>${t("auteurs")}</h3><ul>` + c.concept_auteur.map(a=>`<li>${esc(a.auteur?.nom)} <span class="note">(${esc(t(a.nature))})</span>${a.commentaire?`<br><span class="com">${esc(a.commentaire)}</span>`:""}</li>`).join("") + `</ul></div>`;
   }
   if(c.concept_reference?.length){
-    h += `<div class="encadre"><h3>${t("references")}</h3><ul>` + c.concept_reference.map(r=>`<li>${esc(r.reference?.citation)} <span class="note">(${esc(t(r.role))}${r.localisation?", "+esc(r.localisation):""})</span>${r.reference?.url?`<br>${telechargements(r.reference.url)}`:""}</li>`).join("") + `</ul></div>`;
+    h += `<div class="encadre"><h3>${t("references")}</h3><ul>` + c.concept_reference.map(r=>`<li>${esc(r.reference?.citation)} <span class="note">(${esc(t(r.role))}${r.localisation?", "+esc(r.localisation):""})</span>${r.reference?.url||r.reference?.url_hal?`<br>${liensRef(r.reference)}`:""}</li>`).join("") + `</ul></div>`;
   }
   return h + `</aside></div>`;
 }
@@ -998,7 +1004,7 @@ function vueReferences(){
   let h = `<h1>${t("references")}</h1><ul class="resultats">`;
   for(const r of D.references){
     const cs = D.concepts.filter(c=>c.concept_reference?.some(x=>x.reference?.cle===r.cle && x.role!=="extrait de"));
-    h += `<li>${esc(r.citation)}${r.url?`<br>${telechargements(r.url)}`:""}${cs.length?`<br><span class="note">${t("ref_concepts")} ${cs.map(c=>lien(c.slug)).join(", ")}</span>`:""}</li>`;
+    h += `<li>${esc(r.citation)}${r.url||r.url_hal?`<br>${liensRef(r)}`:""}${cs.length?`<br><span class="note">${t("ref_concepts")} ${cs.map(c=>lien(c.slug)).join(", ")}</span>`:""}</li>`;
   }
   return h + `</ul>`;
 }
