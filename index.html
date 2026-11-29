@@ -503,7 +503,7 @@ function tableauDimensionsCooperation(){
   const val = (c,k)=>{ const a=(c.concept_attribut||[]).find(x=>x.attribut===k); return a?a.valeur:""; };
   const devient = (c,disp)=>{ const v = val(c,"devient"), lib = (D.parSlug[disp]?.libelle||"").toLowerCase();
     return lib && v.toLowerCase().startsWith(lib) ? `<a href="#/concept/${disp}">${esc(v.slice(0,lib.length))}</a>${esc(v.slice(lib.length))}` : esc(v); };
-  return `<h2>${t("dim_coop_titre")}</h2><div class="tableau"><table class="tableau-dim"><colgroup><col style="width:17%"><col style="width:13%"><col style="width:35%"><col style="width:35%"></colgroup><thead><tr><th>${t("dim_org_dimension")}</th><th>${t("attr_processus")}</th><th>${t("attr_produit_coop")}</th><th>${t("attr_devient")}</th></tr></thead><tbody>` +
+  return `<h2>${t("dim_coop_titre")}</h2><div class="tableau"><table class="tableau-dim"><colgroup><col style="width:18%"><col style="width:17%"><col style="width:32.5%"><col style="width:32.5%"></colgroup><thead><tr><th>${t("dim_org_dimension")}</th><th>${t("attr_processus")}</th><th>${t("attr_produit_coop")}</th><th>${t("attr_devient")}</th></tr></thead><tbody>` +
     dims.map(([s,proc,disp])=>{ const c=D.parSlug[s]; return `<tr><td><div class="dim-nom">${lien(s)}</div><div class="dim-l"><span class="dim-et">${t("attr_pole")}</span> ${esc(val(c,"pole"))}</div></td><td>${D.parSlug[proc]?`<a href="#/concept/${proc}">${esc(val(c,"processus"))}</a>`:esc(val(c,"processus"))}</td><td>${esc(val(c,"produit_coop"))}</td><td>${devient(c,disp)}</td></tr>`; }).join("") + `</tbody></table></div>`;
 }
 function tableauFacettesOrganisation(){
