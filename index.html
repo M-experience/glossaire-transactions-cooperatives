@@ -768,8 +768,11 @@ function arbreFamille(cs){
     const itemK = x=>item(x, kA.includes(x));
     if(!k) return `<li>${lien(c.slug)}${st}</li>`;
     const typeR = x=>D.relations.find(r=>r.source_slug===x.slug && r.cible_slug===c.slug && PRIO_T[r.type_slug]!==undefined);
-    const groupes = []; for(const x of k){ const r = typeR(x); const cle = r ? r.type_slug : "autre"; let g = groupes.find(g=>g.cle===cle); if(!g){ g = {cle, lib: r ? (r.libelle_inverse||r.libelle) : "", items: []}; groupes.push(g); } g.items.push(x); }
-    const corps = groupes.length > 1 ? groupes.map(g=>`<li class="grp">${esc(g.lib)}</li>` + g.items.map(itemK).join("")).join("") : k.map(itemK).join("");
+    const attrSous = x=>(x.concept_attribut||[]).some(a=>a.attribut==="attr_sous" && a.valeur.split(",").map(v=>v.trim()).includes(c.slug));
+    const kGris = k.filter(attrSous); const kN = k.filter(x=>!attrSous(x));
+    const groupes = []; for(const x of kN){ const r = typeR(x); const cle = r ? r.type_slug : "autre"; let g = groupes.find(g=>g.cle===cle); if(!g){ g = {cle, lib: r ? (r.libelle_inverse||r.libelle) : "", items: []}; groupes.push(g); } g.items.push(x); }
+    let corps = groupes.length > 1 ? groupes.map(g=>`<li class="grp">${esc(g.lib)}</li>` + g.items.map(itemK).join("")).join("") : kN.map(itemK).join("");
+    if(kGris.length) corps += `<li class="sep-attr" aria-hidden="true"></li>` + kGris.map(x=>{ const y=itemK(x); return y.startsWith('<li class="') ? y.replace('<li class="','<li class="attr ') : y.replace(/^<li/,'<li class="attr"'); }).join("");
     return `<li class="a-sous"><details class="sous"><summary><span class="fl" aria-hidden="true"></span>${lien(c.slug)}${st} <span class="compte">${k.length}</span></summary><ul>${corps}</ul></details></li>`;
   };
   const estAttr = c=>(c.concept_attribut||[]).some(a=>a.attribut==="rang_bloc" && a.valeur==="attribut");
@@ -867,7 +870,7 @@ function vueConcept(slug){
     if(autres.length) h += `<details class="versions"><summary>${t("versions_anterieures")} (${autres.length})</summary>` + autres.map(d=>`<div class="encadre"><p>${esc(d.texte)}</p><p class="note">${t("version",{v:d.version,d:esc(d.date_version)})}${d.note?" · "+esc(d.note):""}</p></div>`).join("") + `</details>`;
   }
   h += structureConcept(slug);
-  const attrs = (c.concept_attribut||[]).filter(a=>!["lien","aussi_dans","aussi_sous","configuration","rang_bloc","en_tete","cote"].includes(a.attribut));
+  const attrs = (c.concept_attribut||[]).filter(a=>!["lien","aussi_dans","aussi_sous","attr_sous","configuration","rang_bloc","en_tete","cote"].includes(a.attribut));
   if(attrs.length) h += `<h2>${t("caracteristiques")}</h2><dl class="attributs">` + attrs.map(a=>`<dt>${t("attr_"+a.attribut)}</dt><dd>${valeurAttribut(a)}</dd>`).join("") + `</dl>`;
   if(c.famille_slug==="configuration") h += `<p class="note"><a href="#/configurations">${t("cfg_voir")}</a></p>`;
   if(["organisation","dimensions-de-l-organisation"].includes(slug)) h += tableauDimensionsOrganisation();
