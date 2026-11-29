@@ -61,8 +61,9 @@ li.sep-attr{border-top:1px solid var(--ligne);margin:8px 0 6px;padding:0 !import
 li.attr a{color:var(--gris)}
 li.attr{font-size:.95em}
 li.renvoi{color:#55606e;font-size:.95em;list-style:none}
-.familles details.famille[data-f="notion"] > ul{columns:3 280px;column-gap:28px}
-.familles details.famille[data-f="notion"] > ul > li{break-inside:avoid}
+.familles details.famille[data-f="notion"] > .cols3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 28px;align-items:start;min-height:300px;padding-top:4px}
+.familles details.famille[data-f="notion"] > .cols3 > ul{list-style:none;padding-left:0;margin:0}
+.familles details.famille[data-f="notion"] > .cols3 > ul > li{margin:3px 0}
 .famille{margin:0;background:var(--carte);border:1px solid var(--ligne);border-radius:8px;padding:14px 16px}
 .famille h3{margin:0 0 2px;font-size:17px}
 .famille p{margin:0 0 8px;font-size:13px;color:var(--gris)}
@@ -714,7 +715,16 @@ function vueSchemas(){
   }
   return h;
 }
+function colonnesNotions(){
+  const d = document.querySelector('details.famille[data-f="notion"]'); if(!d) return;
+  const ul = d.querySelector(":scope > ul"); if(!ul) return;
+  const items = [...ul.children]; const n = window.innerWidth < 700 ? 1 : window.innerWidth < 1000 ? 2 : 3; const par = Math.ceil(items.length / n);
+  const box = document.createElement("div"); box.className = "cols3";
+  for(let i=0;i<n;i++){ const u = document.createElement("ul"); items.slice(i*par,(i+1)*par).forEach(li=>u.appendChild(li)); box.appendChild(u); }
+  ul.replaceWith(box);
+}
 function brancherAccueil(){
+  colonnesNotions();
   const sauver = ()=>{ try{ localStorage.setItem("familles-ouvertes", JSON.stringify([...document.querySelectorAll("details.famille[open]")].map(d=>d.dataset.f))); }catch(e){} };
   document.querySelectorAll("details.famille").forEach(d=>d.addEventListener("toggle", sauver));
   const tous = ouvrir => e=>{ e.preventDefault(); document.querySelectorAll("details.famille, details.sous").forEach(d=>d.open = ouvrir); sauver(); };
