@@ -500,7 +500,7 @@ function tableauDimensionsOrganisation(){
 function tableauFacettesOrganisation(){
   const lignes = [["semiose-performative","patrimonialisation-legitimee","Performative"],["semiose-narrative","self-collectif","Narrative"],["semiose-cognitive","registres-de-legitimation","Cognitive"]].filter(([,c])=>D.parSlug[c]);
   if(!lignes.length) return "";
-  const texte = c=>esc((c.resume||"").replace(/^Facette [a-zé]+ de l'organisation : /,""));
+  const texte = c=>{ const x=(c.resume||"").replace(/^Facette [a-zé]+ de l'organisation : /,""); return esc(x.charAt(0).toUpperCase()+x.slice(1)); };
   return `<h2>${t("fac_org_titre")}</h2><div class="tableau"><table class="tableau-dim"><colgroup><col style="width:25%"><col style="width:75%"></colgroup><thead><tr><th>${t("fac_org_facette")}</th><th>${t("fac_org_proposition")}</th></tr></thead><tbody>` +
     lignes.map(([f,c,nom])=>`<tr><td><div class="dim-nom"><a href="#/concept/${f}">${LANG==="fr"?nom:esc(D.parSlug[f]?.libelle||nom)}</a></div><div class="dim-l">${lien(c)}</div></td><td>${texte(D.parSlug[c])}</td></tr>`).join("") + `</tbody></table></div>`;
 }
