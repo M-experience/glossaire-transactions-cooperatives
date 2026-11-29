@@ -562,6 +562,14 @@ function miniHierarchique(slug, mode){
   });
   const cy = dessiner("mini", elements, slug, {name:"preset", positions:n=>pos[n.id()], fit:true, padding:22});
   if(cy.zoom() > 1.3){ cy.zoom(1.3); cy.center(); }
+  const ZMIN = 1;
+  if(cy.zoom() < ZMIN){
+    const coeur = mode==="lat" ? cy.$id(slug) : cy.nodes().filter(n=>hier.has(n.id()));
+    if(coeur.length > 1) cy.fit(coeur, 22);
+    if(cy.zoom() > 1.3) cy.zoom(1.3);
+    if(cy.zoom() < ZMIN || coeur.length <= 1){ cy.zoom(Math.max(ZMIN, Math.min(cy.zoom(), 1.3))); }
+    cy.center(coeur.length > 1 && cy.zoom() > ZMIN ? coeur : cy.$id(slug));
+  }
   if(mode==="lat"){ cy.style().selector("node.lateral").style({"opacity":1}).update(); return; }
   cy.style()
     .selector("edge.lat").style({"opacity":.35})
