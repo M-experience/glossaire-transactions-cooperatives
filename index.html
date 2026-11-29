@@ -6,13 +6,6 @@
 <title>Glossaire de la Sémiotique des Transactions Coopératives</title>
 <meta name="description" content="Glossaire dynamique des concepts de la Sémiotique des Transactions Coopératives (STC), Manuel Zacklad, Cnam, Dicen-IDF.">
 <link rel="canonical" href="https://transactions-cooperatives.zacklad.org/">
-<link rel="alternate" hreflang="fr" href="https://transactions-cooperatives.zacklad.org/">
-<link rel="alternate" hreflang="en" href="https://transactions-cooperatives.zacklad.org/?lang=en">
-<link rel="alternate" hreflang="es" href="https://transactions-cooperatives.zacklad.org/?lang=es">
-<link rel="alternate" hreflang="de" href="https://transactions-cooperatives.zacklad.org/?lang=de">
-<link rel="alternate" hreflang="pt" href="https://transactions-cooperatives.zacklad.org/?lang=pt">
-<link rel="alternate" hreflang="it" href="https://transactions-cooperatives.zacklad.org/?lang=it">
-<link rel="alternate" hreflang="x-default" href="https://transactions-cooperatives.zacklad.org/">
 <meta property="og:title" content="Glossaire de la Sémiotique des Transactions Coopératives">
 <meta property="og:description" content="Glossaire relationnel des concepts de la Sémiotique des Transactions Coopératives (STC), Manuel Zacklad, Cnam, Dicen-IDF.">
 <meta property="og:url" content="https://transactions-cooperatives.zacklad.org/">
@@ -365,6 +358,7 @@ ref_concepts:"Concetti:",recherche:"Ricerca: «{q}»",aucun_resultat:"Nessun ris
 
 };
 
+if(new URLSearchParams(location.search).has("lang")){ const m=document.createElement("meta"); m.name="robots"; m.content="noindex, follow"; document.head.appendChild(m); }
 let LANG = (()=>{ const q = new URLSearchParams(location.search).get("lang"); if(q && I18N[q]) return q; try{ const m = localStorage.getItem("langue"); if(m && I18N[m]) return m; }catch(e){} return "fr"; })();
 function t(k, v){ let s = (I18N[LANG] && I18N[LANG][k] !== undefined) ? I18N[LANG][k] : (I18N.fr[k] ?? k); if(v) for(const [a,b] of Object.entries(v)) s = s.replaceAll("{"+a+"}", b); return s; }
 const D0 = {}; const TRAD = {};

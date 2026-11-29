@@ -169,7 +169,7 @@ const auj = concepts.map(c => (c.updated_at || "").slice(0, 10)).sort().pop() ||
 const entree = (loc, chemin, lastmod) => `<url><loc>${loc}</loc><lastmod>${lastmod || auj}</lastmod>${LANGUES.map(x => `<xhtml:link rel="alternate" hreflang="${x}" href="${chemin(x)}"/>`).join("")}</url>`;
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${entree(`${BASE}/`, x => `${BASE}/?lang=${x}`, auj).replace(/hreflang="fr" href="[^"]+"/, `hreflang="fr" href="${BASE}/"`)}
+<url><loc>${BASE}/</loc><lastmod>${auj}</lastmod></url>
 ${urls.map(u => entree(u.chemin(u.l), u.chemin, u.lastmod)).join("\n")}
 </urlset>
 `;
