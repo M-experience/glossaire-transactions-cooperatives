@@ -746,9 +746,9 @@ function arbreFamille(cs){
   };
   const estAttr = c=>(c.concept_attribut||[]).some(a=>a.attribut==="rang_bloc" && a.valeur==="attribut");
   const principaux = racines.filter(c=>!estAttr(c)), annexes = racines.filter(estAttr);
-  const hP = principaux.map(item).join("");
+  const hP = principaux.map(c=>item(c)).join("");
   const hA = annexes.map(c=>{ const x=item(c); return x.startsWith('<li class="') ? x.replace('<li class="','<li class="attr ') : x.replace(/^<li/,'<li class="attr"'); }).join("");
-  const reste = cs.filter(c=>!vus.has(c.slug)).map(item).join("");
+  const reste = cs.filter(c=>!vus.has(c.slug)).map(c=>item(c)).join("");
   return hP + reste + (hA ? `<li class="sep-attr" aria-hidden="true"></li>` + hA : "");
 }
 function aussiDans(c){ const a = (c.concept_attribut||[]).find(x=>x.attribut==="aussi_dans"); return a ? a.valeur.split(",").map(v=>v.trim()).filter(Boolean) : []; }
