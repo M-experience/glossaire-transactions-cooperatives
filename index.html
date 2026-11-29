@@ -721,20 +721,27 @@ function triConcepts(x,y){
 function arbreFamille(cs){
   const dans = new Set(cs.map(c=>c.slug));
   const enf = {}; const racines = [];
-  for(const c of cs){ let p = parent(c.slug); if(!(p && dans.has(p))){ const q = aussiSous(c).find(x=>dans.has(x)); if(q) p = q; } if(p && dans.has(p) && p!==c.slug) (enf[p] ??= []).push(c); else racines.push(c); }
+  const enfA = {};
+  for(const c of cs){ let p = parent(c.slug); if(!(p && dans.has(p))){ const q = aussiSous(c).find(x=>dans.has(x)); if(q) p = q; } if(p && dans.has(p) && p!==c.slug) (enf[p] ??= []).push(c); else racines.push(c);
+    for(const q of aussiSous(c)) if(dans.has(q) && q!==p) (enfA[q] ??= []).push(c); }
   const alpha = triConcepts;
   const PRIO_T = {sous_type_de:0, pole_de:1, composante_de:2, position_narrative_de:3, face_de:4};
   const prioVers = (c,p)=>{ const r = D.relations.find(r=>r.source_slug===c.slug && r.cible_slug===p && PRIO_T[r.type_slug]!==undefined); return r ? PRIO_T[r.type_slug] : 5; };
-  racines.sort(alpha); for(const [p,l] of Object.entries(enf)) l.sort((x,y)=>(prioVers(x,p)-prioVers(y,p)) || alpha(x,y));
+  const relOrdre = (c,p)=>{ const r = D.relations.find(r=>r.source_slug===c.slug && r.cible_slug===p); return r?.ordre ?? 99; };
+  const enTete = c=>(c.concept_attribut||[]).some(a=>a.attribut==="en_tete") ? 0 : 1;
+  const triEnf = p=>(x,y)=>(enTete(x)-enTete(y)) || (prioVers(x,p)-prioVers(y,p)) || (aussiSous(x).includes(p)&&aussiSous(y).includes(p) ? relOrdre(x,p)-relOrdre(y,p) : 0) || alpha(x,y);
+  racines.sort(alpha); for(const [p,l] of Object.entries(enf)) l.sort(triEnf(p)); for(const [p,l] of Object.entries(enfA)) l.sort(triEnf(p));
   const vus = new Set();
-  const item = c=>{
-    if(vus.has(c.slug)) return ""; vus.add(c.slug);
+  const item = (c, force)=>{
+    if(!force && vus.has(c.slug)) return ""; vus.add(c.slug);
     const st = c.statut!=="stabilisé" ? ` <span class="note">(${esc(tStatut(c.statut))})</span>` : "";
-    const k = enf[c.slug];
+    const kA = enfA[c.slug]||[];
+    const k = enf[c.slug] || kA.length ? [...(enf[c.slug]||[]), ...kA].sort(triEnf(c.slug)) : null;
+    const itemK = x=>item(x, kA.includes(x));
     if(!k) return `<li>${lien(c.slug)}${st}</li>`;
     const typeR = x=>D.relations.find(r=>r.source_slug===x.slug && r.cible_slug===c.slug && PRIO_T[r.type_slug]!==undefined);
     const groupes = []; for(const x of k){ const r = typeR(x); const cle = r ? r.type_slug : "autre"; let g = groupes.find(g=>g.cle===cle); if(!g){ g = {cle, lib: r ? (r.libelle_inverse||r.libelle) : "", items: []}; groupes.push(g); } g.items.push(x); }
-    const corps = groupes.length > 1 ? groupes.map(g=>`<li class="grp">${esc(g.lib)}</li>` + g.items.map(item).join("")).join("") : k.map(item).join("");
+    const corps = groupes.length > 1 ? groupes.map(g=>`<li class="grp">${esc(g.lib)}</li>` + g.items.map(itemK).join("")).join("") : k.map(itemK).join("");
     return `<li class="a-sous"><details class="sous"><summary><span class="fl" aria-hidden="true"></span>${lien(c.slug)}${st} <span class="compte">${k.length}</span></summary><ul>${corps}</ul></details></li>`;
   };
   const estAttr = c=>(c.concept_attribut||[]).some(a=>a.attribut==="rang_bloc" && a.valeur==="attribut");
