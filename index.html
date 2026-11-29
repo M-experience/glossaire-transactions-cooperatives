@@ -424,7 +424,7 @@ const esc = s => (s??"").replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt
 const classeStatut = s => s==="stabilisé"?"stabilise":s==="en discussion"?"discussion":"provisoire";
 const badge = s => `<span class="statut ${classeStatut(s)}">${esc(tStatut(s))}</span>`;
 const lien = slug => { const c = D.parSlug[slug]; return c ? `<a href="#/concept/${slug}">${esc(c.libelle)}</a>` : esc(slug); };
-const TYPES_PARENT = ["pole_de","sous_type_de","composante_de","face_de"];
+const TYPES_PARENT = ["pole_de","sous_type_de","composante_de","position_narrative_de","face_de"];
 function parent(slug){
   const r1 = D.relations.find(r=>r.type_slug==="regroupe" && r.cible_slug===slug);
   if(r1) return r1.source_slug;
@@ -566,7 +566,7 @@ function miniHierarchique(slug, mode){
   const largeur = (document.getElementById("mini").clientWidth || 360);
   const parRang = Math.max(2, Math.min(enf.length, Math.floor((largeur - 30) / DX)));
   const typeVers = e=>{ if(aussiSous(D.parSlug[e]).includes(slug)) return "sous_type_de"; const r = D.relations.find(r=>r.source_slug===e && r.cible_slug===slug && TYPES_PARENT.includes(r.type_slug)); return r ? r.type_slug : "regroupe"; };
-  const PRIO = {sous_type_de:0, composante_de:1, pole_de:2, regroupe:3, face_de:4};
+  const PRIO = {sous_type_de:0, composante_de:1, position_narrative_de:1, pole_de:2, regroupe:3, face_de:4};
   const groupesEnf = {};
   enf.forEach(e=>(groupesEnf[typeVers(e)] ??= []).push(e));
   const clesG = Object.keys(groupesEnf).sort((a,b)=>(PRIO[a]??9)-(PRIO[b]??9));
@@ -625,7 +625,7 @@ function miniHierarchique(slug, mode){
 }
 function tableauParcours(courant){
   const R = D.relations;
-  const membres = side => R.filter(r=>r.type_slug==="composante_de" && r.cible_slug===side).map(r=>r.source_slug);
+  const membres = side => R.filter(r=>["composante_de","position_narrative_de"].includes(r.type_slug) && r.cible_slug===side).map(r=>r.source_slug);
   const cotes = {real: membres("self-realisation"), recep: membres("self-reception")};
   const moments = R.filter(r=>r.type_slug==="composante_de" && r.cible_slug==="parcours-narratif").map(r=>D.parSlug[r.source_slug]).filter(Boolean).sort((a,b)=>a.ordre-b.ordre);
   if(!moments.length || !cotes.real.length) return "";
