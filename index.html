@@ -464,7 +464,7 @@ const EX_REVUE = [
 ];
 function vueExempleRevue(){
   const cel = segs=>segs.map(([s,x])=>(D.parSlug[s]?lien(s):esc(s))+esc(x)).join("");
-  let h = `<h1>Un exemple : la préparation d'un numéro de revue</h1><p class="intro">La préparation d'un numéro thématique de revue scientifique montre les trois ${lien("dimensions-de-la-coordination")} à l'œuvre. Elles sont présentes à chaque étape ; ce qui change, c'est la forme prise dans chacune.</p>`;
+  let h = `<h1>Un exemple : la préparation d'un numéro de revue</h1><p class="intro">La préparation d'un numéro thématique de revue scientifique montre les trois <a href="#/concept/dimensions-de-la-coordination">dimensions de la coordination</a> à l'œuvre. Elles sont présentes à chaque étape ; ce qui change, c'est la forme prise dans chacune.</p>`;
   h += `<div class="tableau"><table><thead><tr><th>Étape</th><th>${lien("coordination-par-l-acces")}</th><th>${lien("coordination-relationnelle")}</th><th>${lien("coordination-interpretative")}</th><th>${lien("gradient-de-couplage")}</th></tr></thead><tbody>`;
   for(const [e,...cols] of EX_REVUE) h += `<tr><th>${esc(e)}</th>${cols.map(c=>`<td>${cel(c)}</td>`).join("")}</tr>`;
   h += `</tbody></table></div><ul>
