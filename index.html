@@ -180,6 +180,7 @@ details.famille ul{margin-top:4px}
 .langues .sous-menu button.actif{color:var(--rouge);font-weight:600}
 .avert-trad{max-width:1180px;margin:10px auto 0;padding:8px 24px;font-size:13px;color:#7a5b00;background:#fff7dd;border:1px solid #f1e2a8;border-radius:6px}
 footer{border-top:1px solid var(--ligne);font-size:12px;color:var(--gris);text-align:center;padding:18px}
+footer .lien-admin{color:var(--ligne);text-decoration:none;padding:0 4px}footer .lien-admin:hover{color:var(--gris)}
 .chargement{color:var(--gris)}
 dl.attributs{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:6px 16px;margin:8px 0 14px}
 dl.attributs dt{font-weight:600;color:#55606e}
@@ -219,7 +220,7 @@ dl.attributs dd{margin:0}
 <div id="avert-trad" class="avert-trad" hidden></div>
 <main id="vue"><p class="chargement">Chargement du glossaire…</p></main>
 <div id="visionneuse" hidden><button aria-label="Fermer">×</button><img alt=""><p></p></div>
-<footer><span data-i18n="pied">Manuel Zacklad · Cnam, Dicen-IDF · Glossaire en cours d'élaboration, version provisoire</span> · <a id="lien-liste" href="/concepts/">Liste des concepts</a></footer>
+<footer><span data-i18n="pied">Manuel Zacklad · Cnam, Dicen-IDF · Glossaire en cours d'élaboration, version provisoire</span> · <a id="lien-liste" href="/concepts/">Liste des concepts</a> <a href="/admin.html" class="lien-admin" title="Administration" rel="nofollow">·</a></footer>
 <noscript><p><a href="/concepts/">Liste des concepts du glossaire</a></p></noscript>
 
 <script>
@@ -1086,6 +1087,7 @@ function vueRecherche(q){
 
 function router(){
   const h = decodeURIComponent(location.hash.replace(/^#\/?/,""));
+  if(window.compterVisite) compterVisite("/" + location.search + (location.hash || "#/"));
   const [v, arg] = [h.split("/")[0], h.split("/").slice(1).join("/")];
   const el = document.getElementById("vue");
   document.querySelectorAll("nav a, nav summary").forEach(a=>a.classList.toggle("actif", a.dataset.v===(v||"accueil") || (a.tagName==="SUMMARY" && ["artefacts","configurations","exemple-revue"].includes(v))));
@@ -1132,5 +1134,6 @@ charger().then(()=>{ appliquerInterface(); router(); }).catch(err=>{
   document.getElementById("vue").innerHTML = `<h1>${t("erreur")}</h1><p class="note">${esc(String(err.message||err))}</p>`;
 });
 </script>
+<script src="/compteur.js"></script>
 </body>
 </html>

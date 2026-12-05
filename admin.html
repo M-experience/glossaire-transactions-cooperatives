@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Fréquentation · Glossaire de la STC</title>
+<link rel="icon" href="/favicon.svg">
+<style>
+:root{--rouge:#C4122C;--encre:#1d2330;--gris:#5b6372;--ligne:#e3e5ea;--fond:#fafaf8;--bleu:#2d6a9f;--vert:#2f6f4f}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--encre);background:var(--fond);line-height:1.5;font-size:14px}
+header{background:#fff;border-bottom:3px solid var(--rouge);padding:12px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header a{color:var(--encre);text-decoration:none}
+header .st{color:var(--rouge);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase}
+header .ti{font-family:"Source Serif 4",Georgia,serif;font-size:1.35rem;font-weight:600}
+header .outils{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+main{max-width:1180px;margin:0 auto;padding:20px 24px 40px}
+h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:1.15rem;margin:0 0 10px}
+select,button,input{font:inherit}
+select,input[type=password]{border:1px solid var(--ligne);border-radius:6px;padding:6px 8px;background:#fff}
+button{border:1px solid var(--rouge);color:var(--rouge);background:#fff;border-radius:6px;padding:6px 12px;cursor:pointer}
+button.plein{background:var(--rouge);color:#fff}
+label.case{display:flex;gap:6px;align-items:center;color:var(--gris);font-size:13px}
+.connexion{max-width:380px;margin:60px auto;background:#fff;border:1px solid var(--ligne);border-radius:12px;padding:24px}
+.connexion input{width:100%;margin:8px 0 12px}
+.erreur{color:var(--rouge);font-size:13px;min-height:1.2em}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:#fff;border:1px solid var(--ligne);border-radius:10px;padding:12px 14px}
+.kpi b{display:block;font-size:1.6rem;font-family:"Source Serif 4",Georgia,serif}
+.kpi span{color:var(--gris);font-size:12px}
+.carte{background:#fff;border:1px solid var(--ligne);border-radius:10px;padding:14px 16px;margin-bottom:16px;overflow:auto}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px}
+.grille .carte{margin-bottom:0}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--ligne);vertical-align:top}
+th{color:var(--gris);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.petit{color:var(--gris);font-size:12px;max-width:340px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.barre{height:6px;background:var(--rouge);opacity:.7;border-radius:3px;margin-top:3px}
+.legende{display:flex;gap:16px;font-size:12px;color:var(--gris);margin:4px 0 6px;flex-wrap:wrap}
+.legende i{display:inline-block;width:12px;height:3px;vertical-align:middle;margin-right:5px}
+.legende label{cursor:pointer}
+svg text{font-family:Inter,system-ui,sans-serif;fill:var(--gris);font-size:11px}
+.bulle{position:fixed;pointer-events:none;background:var(--encre);color:#fff;font-size:12px;padding:6px 9px;border-radius:6px;display:none;z-index:9;white-space:nowrap}
+.badge{display:inline-block;font-size:11px;padding:0 6px;border-radius:8px;background:#eef1f5;color:var(--gris)}
+.badge.rev{background:#e8f1ec;color:var(--vert)}
+.note{color:var(--gris);font-size:12px}
+</style>
+</head>
+<body>
+<header>
+  <a href="/"><div class="st">Sémiotique des transactions coopératives</div><div class="ti">Fréquentation du glossaire</div></a>
+  <div class="outils" id="outils" hidden>
+    <select id="periode"><option value="1">Dernières 24 h</option><option value="7">7 jours</option><option value="30" selected>30 jours</option><option value="90">90 jours</option><option value="365">1 an</option><option value="730">2 ans</option></select>
+    <label class="case"><input type="checkbox" id="robots"> inclure les robots</label>
+    <label class="case" title="Vos propres visites ne sont plus enregistrées depuis ce navigateur"><input type="checkbox" id="moi"> ne pas compter ce navigateur</label>
+    <button id="actualiser">Actualiser</button>
+    <button id="deconnexion">Déconnexion</button>
+  </div>
+</header>
+<main id="vue"></main>
+<div class="bulle" id="bulle"></div>
+<script>
+const FONCTION = "https://jfzyjxtvmambpntpwjrr.supabase.co/functions/v1/admin-stats";
+const CLE = "sb_publishable_UjuNUsU-SOe6E18QKl18Yg_mXimkrKz";
+const vue = document.getElementById("vue");
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const nf = n => Number(n || 0).toLocaleString("fr-FR");
+const dt = s => s ? new Date(s).toLocaleString("fr-FR", {day:"2-digit", month:"2-digit", year:"2-digit", hour:"2-digit", minute:"2-digit"}) : "";
+let jeton = null; try{ jeton = sessionStorage.getItem("jeton-admin"); }catch(e){}
+
+async function appel(corps){
+  const r = await fetch(FONCTION, {method:"POST", headers:{"Content-Type":"application/json", apikey:CLE}, body: JSON.stringify(corps)});
+  const j = await r.json().catch(()=>({erreur:"Réponse illisible."}));
+  if(!r.ok) throw Object.assign(new Error(j.erreur || "Erreur"), {statut:r.status});
+  return j;
+}
+
+async function ecranConnexion(){
+  document.getElementById("outils").hidden = true;
+  let configure = true;
+  try{ configure = (await appel({action:"etat"})).configure; }catch(e){}
+  vue.innerHTML = `<form class="connexion" id="f">
+    <h2>${configure ? "Accès administrateur" : "Définir le mot de passe administrateur"}</h2>
+    ${configure ? "" : `<p class="note">Aucun mot de passe n'est encore défini. Choisissez-en un (au moins 10 caractères) ; il ne pourra être défini qu'une seule fois depuis cette page.</p>`}
+    <input type="password" id="mdp" autocomplete="${configure ? "current-password" : "new-password"}" placeholder="Mot de passe" autofocus>
+    ${configure ? "" : `<input type="password" id="mdp2" autocomplete="new-password" placeholder="Confirmer le mot de passe">`}
+    <div class="erreur" id="err"></div>
+    <button class="plein" type="submit">${configure ? "Se connecter" : "Enregistrer"}</button>
+  </form>`;
+  document.getElementById("f").onsubmit = async e=>{
+    e.preventDefault();
+    const mdp = document.getElementById("mdp").value, err = document.getElementById("err");
+    if(!configure && mdp !== document.getElementById("mdp2").value){ err.textContent = "Les deux saisies diffèrent."; return; }
+    err.textContent = "…";
+    try{
+      const r = await appel({action: configure ? "connexion" : "definir", mot_de_passe: mdp});
+      jeton = r.jeton; try{ sessionStorage.setItem("jeton-admin", jeton); }catch(e){}
+      tableau();
+    }catch(x){ err.textContent = x.message; }
+  };
+}
+
+async function tableau(){
+  document.getElementById("outils").hidden = false;
+  try{ document.getElementById("moi").checked = !!localStorage.getItem("sans-compteur"); }catch(e){}
+  vue.innerHTML = `<p class="note">Chargement…</p>`;
+  let d;
+  try{ d = await appel({action:"donnees", jeton, jours: +document.getElementById("periode").value, robots: document.getElementById("robots").checked}); }
+  catch(x){ if(x.statut===401){ jeton = null; try{ sessionStorage.removeItem("jeton-admin"); }catch(e){} return ecranConnexion(); } vue.innerHTML = `<p class="erreur">${esc(x.message)}</p>`; return; }
+  const ipsRev = d.ips.filter(i=>i.jours>1).length;
+  let h = `<div class="kpis">
+    ${kpi(d.total, "pages vues")}${kpi(d.visiteurs, "navigateurs distincts")}${kpi(d.ip_distinctes, "adresses IP distinctes")}${kpi(d.sessions, "sessions")}
+    ${kpi(d.sessions ? (d.total/d.sessions).toFixed(1).replace(".",",") : "0", "pages par session")}${kpi(ipsRev, "IP revenues (plusieurs jours, top 100)")}${kpi(d.robots, "passages de robots")}
+  </div>`;
+  h += `<div class="carte"><h2>Fréquentation par jour</h2><div class="legende" id="leg-jour"></div><div id="g-jour"></div></div>`;
+  h += `<div class="grille">
+    <div class="carte"><h2>Répartition horaire (heure de Paris)</h2><div id="g-heure"></div></div>
+    <div class="carte"><h2>Pays</h2>${table(d.pays, [["Pays", x=>`${drapeau(x.code_pays)} ${esc(x.pays)}`], ["Pages", x=>nf(x.pages), "n"], ["IP", x=>nf(x.ips), "n"]], "pages")}</div>
+    <div class="carte"><h2>Villes</h2>${table(d.villes, [["Ville", x=>`${esc(x.ville)}<div class="note">${esc([x.region, x.pays].filter(Boolean).join(", "))}</div>`], ["Pages", x=>nf(x.pages), "n"], ["IP", x=>nf(x.ips), "n"]], "pages")}</div>
+    <div class="carte"><h2>Provenance</h2>${table(d.referents, [["Source", x=>esc(x.source)], ["Vues", x=>nf(x.vues), "n"]], "vues")}
+      <h2 style="margin-top:16px">Langue du navigateur</h2>${table(d.langues, [["Langue", x=>esc(x.langue)], ["Vues", x=>nf(x.vues), "n"]], "vues")}</div>
+  </div>`;
+  h += `<div class="carte" style="margin-top:16px"><h2>Pages les plus consultées</h2>${table(d.pages, [["Page", x=>lienPage(x.chemin)], ["Vues", x=>nf(x.vues), "n"], ["IP", x=>nf(x.ips), "n"]], "vues")}</div>`;
+  h += `<div class="carte"><h2>Adresses IP</h2><p class="note">Une même adresse peut correspondre à plusieurs personnes (réseau d'une institution, d'un opérateur mobile) ; « navigateurs » compte les appareils distincts vus derrière l'adresse.</p>
+    ${table(d.ips, [["Adresse", x=>`<code>${esc(x.ip)}</code> ${x.jours>1?`<span class="badge rev">revenue</span>`:""}`], ["Lieu", x=>esc([x.ville, x.pays].filter(Boolean).join(", "))], ["Réseau", x=>`<span class="note">${esc(x.organisation)}</span>`],
+      ["Pages", x=>nf(x.pages), "n"], ["Navig.", x=>nf(x.visiteurs), "n"], ["Jours", x=>nf(x.jours), "n"], ["Première", x=>dt(x.premiere), "n"], ["Dernière", x=>dt(x.derniere), "n"]])}</div>`;
+  h += `<div class="carte"><h2>Dernières pages vues</h2>${table(d.recentes, [["Date", x=>dt(x.ts), "n"], ["IP", x=>`<code>${esc(x.ip)}</code>${x.est_robot?` <span class="badge">robot</span>`:""}`], ["Lieu", x=>esc([x.ville, x.pays].filter(Boolean).join(", "))],
+      ["Page", x=>lienPage(x.chemin)], ["Provenance", x=>esc(x.referent ? x.referent.replace(/^https?:\/\//,"").slice(0,60) : "")], ["Navigateur", x=>`<span title="${esc(x.user_agent)}">${esc(navig(x.user_agent))}</span>`]])}</div>`;
+  vue.innerHTML = h;
+  courbes(d.par_jour);
+  barres(d.par_heure);
+}
+
+const kpi = (v, l) => `<div class="kpi"><b>${typeof v==="number" ? nf(v) : esc(v)}</b><span>${esc(l)}</span></div>`;
+function table(lignes, cols, barreCle){
+  if(!lignes || !lignes.length) return `<p class="note">Aucune donnée pour la période.</p>`;
+  const max = barreCle ? Math.max(...lignes.map(x=>x[barreCle]||0)) : 0;
+  return `<table><thead><tr>${cols.map(c=>`<th class="${c[2]||""}">${esc(c[0])}</th>`).join("")}</tr></thead><tbody>` +
+    lignes.map(x=>`<tr>${cols.map((c,i)=>`<td class="${c[2]||""}">${c[1](x)}${i===0 && max ? `<div class="barre" style="width:${Math.max(2, 100*(x[barreCle]||0)/max)}%"></div>` : ""}</td>`).join("")}</tr>`).join("") + `</tbody></table>`;
+}
+function drapeau(cc){ return cc && cc.length===2 ? String.fromCodePoint(...[...cc.toUpperCase()].map(c=>0x1F1E6 + c.charCodeAt(0) - 65)) : ""; }
+function lienPage(c){
+  if(!c) return "";
+  let lib = c;
+  const m = c.match(/#\/concept\/([^?#]+)/) || c.match(/\/concept\/([^/]+)\/?$/);
+  if(m) lib = "Concept : " + decodeURIComponent(m[1]);
+  else if(/#\/?$/.test(c) || c==="/") lib = "Accueil";
+  const href = c.startsWith("/") ? c : "/" + c;
+  return `<a href="${esc(href)}" target="_blank" rel="noopener" style="color:var(--rouge);text-decoration:none">${esc(lib)}</a>${lib!==c?` <span class="note">${esc(c)}</span>`:""}`;
+}
+function navig(ua){
+  ua = ua || "";
+  const os = /iPhone|iPad/.test(ua) ? "iOS" : /Android/.test(ua) ? "Android" : /Mac OS X/.test(ua) ? "macOS" : /Windows/.test(ua) ? "Windows" : /Linux/.test(ua) ? "Linux" : "";
+  const b = /Edg\//.test(ua) ? "Edge" : /Firefox\//.test(ua) ? "Firefox" : /Chrome\//.test(ua) ? "Chrome" : /Safari\//.test(ua) ? "Safari" : (ua.match(/^[A-Za-z-]+/)||[""])[0];
+  return [b, os].filter(Boolean).join(" · ");
+}
+
+const bulle = document.getElementById("bulle");
+function montrer(e, html){ bulle.innerHTML = html; bulle.style.display = "block"; bulle.style.left = Math.min(e.clientX + 12, innerWidth - bulle.offsetWidth - 8) + "px"; bulle.style.top = (e.clientY + 12) + "px"; }
+function cacher(){ bulle.style.display = "none"; }
+
+const SERIES = [["pages","Pages vues","#C4122C"],["visiteurs","Navigateurs distincts","#2d6a9f"],["ips","Adresses IP distinctes","#2f6f4f"],["sessions","Sessions","#b5821b"]];
+let seriesActives = new Set(["pages","visiteurs","ips"]);
+function courbes(donnees){
+  const leg = document.getElementById("leg-jour");
+  leg.innerHTML = SERIES.map(([k,l,c])=>`<label><input type="checkbox" data-k="${k}" ${seriesActives.has(k)?"checked":""}> <i style="background:${c}"></i>${l}</label>`).join("");
+  leg.querySelectorAll("input").forEach(i=>i.onchange=()=>{ i.checked ? seriesActives.add(i.dataset.k) : seriesActives.delete(i.dataset.k); courbes(donnees); });
+  const box = document.getElementById("g-jour"), W = Math.max(box.clientWidth, 600), H = 260, m = {g:40, d:12, h:10, b:28};
+  const n = donnees.length, act = SERIES.filter(s=>seriesActives.has(s[0]));
+  const max = Math.max(1, ...donnees.flatMap(x=>act.map(s=>x[s[0]]||0)));
+  const pas = Math.pow(10, Math.floor(Math.log10(max))); const haut = Math.ceil(max / pas) * pas;
+  const X = i => m.g + (n<=1 ? (W-m.g-m.d)/2 : i * (W - m.g - m.d) / (n - 1)), Y = v => H - m.b - (v / haut) * (H - m.h - m.b);
+  let s = `<svg width="100%" viewBox="0 0 ${W} ${H}" style="display:block">`;
+  for(let k=0;k<=4;k++){ const v = haut*k/4, y = Y(v); s += `<line x1="${m.g}" x2="${W-m.d}" y1="${y}" y2="${y}" stroke="#eef0f3"/><text x="${m.g-6}" y="${y+4}" text-anchor="end">${nf(Math.round(v))}</text>`; }
+  const etiq = Math.ceil(n / 10);
+  donnees.forEach((x,i)=>{ if(i % etiq === 0 || i===n-1){ const d = new Date(x.jour + "T12:00"); s += `<text x="${X(i)}" y="${H-8}" text-anchor="middle">${d.toLocaleDateString("fr-FR",{day:"2-digit",month:"2-digit"})}</text>`; } });
+  for(const [k,,c] of act){
+    s += `<polyline fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round" points="${donnees.map((x,i)=>`${X(i)},${Y(x[k]||0)}`).join(" ")}"/>`;
+    if(n <= 60) s += donnees.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(x[k]||0)}" r="2.5" fill="${c}"/>`).join("");
+  }
+  donnees.forEach((x,i)=>{ const l = n<=1 ? W : (W-m.g-m.d)/(n-1); s += `<rect data-i="${i}" x="${X(i)-l/2}" y="${m.h}" width="${l}" height="${H-m.h-m.b}" fill="transparent"/>`; });
+  box.innerHTML = s + `</svg>`;
+  box.querySelectorAll("rect[data-i]").forEach(r=>{ r.onmousemove = e=>{ const x = donnees[+r.dataset.i]; montrer(e, `<b>${new Date(x.jour+"T12:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})}</b><br>` + act.map(([k,l])=>`${l} : ${nf(x[k])}`).join("<br>")); }; r.onmouseleave = cacher; });
+}
+function barres(donnees){
+  const box = document.getElementById("g-heure"), W = Math.max(box.clientWidth, 300), H = 200, m = {g:34, d:6, h:8, b:22};
+  const max = Math.max(1, ...donnees.map(x=>x.pages)), l = (W - m.g - m.d) / 24;
+  let s = `<svg width="100%" viewBox="0 0 ${W} ${H}" style="display:block">`;
+  for(let k=0;k<=2;k++){ const v = Math.round(max*k/2), y = H - m.b - (v/max)*(H-m.h-m.b); s += `<line x1="${m.g}" x2="${W-m.d}" y1="${y}" y2="${y}" stroke="#eef0f3"/><text x="${m.g-5}" y="${y+4}" text-anchor="end">${nf(v)}</text>`; }
+  donnees.forEach(x=>{ const hb = (x.pages/max)*(H-m.h-m.b); s += `<rect data-h="${x.h}" data-v="${x.pages}" x="${m.g + x.h*l + 1}" y="${H-m.b-hb}" width="${l-2}" height="${hb}" fill="#C4122C" opacity=".75" rx="2"/>`; if(x.h % 3 === 0) s += `<text x="${m.g + x.h*l + l/2}" y="${H-6}" text-anchor="middle">${x.h} h</text>`; });
+  box.innerHTML = s + `</svg>`;
+  box.querySelectorAll("rect[data-h]").forEach(r=>{ r.onmousemove = e=>montrer(e, `${r.dataset.h} h - ${+r.dataset.h+1} h : ${nf(r.dataset.v)} pages`); r.onmouseleave = cacher; });
+}
+
+document.getElementById("periode").onchange = tableau;
+document.getElementById("robots").onchange = tableau;
+document.getElementById("actualiser").onclick = tableau;
+document.getElementById("moi").onchange = e=>{ try{ e.target.checked ? localStorage.setItem("sans-compteur","1") : localStorage.removeItem("sans-compteur"); }catch(x){} };
+document.getElementById("deconnexion").onclick = ()=>{ jeton = null; try{ sessionStorage.removeItem("jeton-admin"); }catch(e){} ecranConnexion(); };
+let redim; addEventListener("resize", ()=>{ clearTimeout(redim); redim = setTimeout(()=>{ if(jeton && document.getElementById("g-jour")) tableau(); }, 300); });
+jeton ? tableau() : ecranConnexion();
+</script>
+</body>
+</html>

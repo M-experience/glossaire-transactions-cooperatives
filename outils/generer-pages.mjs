@@ -101,6 +101,7 @@ ${alt}
 ${corps}
 </main>
 <footer>${esc(t(l, "pied"))} · <a href="${urlListe(l)}">${esc(PLUS[l].tous)}</a></footer>
+<script src="/compteur.js" data-auto defer></script>
 </body>
 </html>
 `;
@@ -174,5 +175,5 @@ ${urls.map(u => entree(u.chemin(u.l), u.chemin, u.lastmod)).join("\n")}
 </urlset>
 `;
 ecrire("sitemap.xml", sitemap);
-ecrire("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\n`);
+ecrire("robots.txt", `User-agent: *\nAllow: /\nDisallow: /admin.html\n\nSitemap: ${BASE}/sitemap.xml\n`);
 console.log(`${n} pages de concepts, ${LANGUES.length} index, sitemap de ${urls.length + 1} adresses`);
