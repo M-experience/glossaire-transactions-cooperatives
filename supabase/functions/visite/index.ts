@@ -5,6 +5,24 @@ const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SE
 const ROBOT = /bot|crawl|spider|slurp|bingpreview|facebookexternalhit|headless|lighthouse|google-inspectiontool|python|curl|wget|axios|node-fetch/i;
 const coupe = (s: unknown, n: number) => (typeof s === "string" ? s.slice(0, n) : null);
 
+async function geolocaliser(ip: string): Promise<Record<string, string | null> | null> {
+  const essais: [string, (g: any) => Record<string, string | null> | null][] = [
+    [`https://ipwho.is/${ip}?lang=fr`, g => g?.success ? { pays: g.country, code_pays: g.country_code, region: g.region, ville: g.city, organisation: g.connection?.org || g.connection?.isp || null } : null],
+    [`https://ipapi.co/${ip}/json/`, g => g && !g.error && g.country_name ? { pays: g.country_name, code_pays: g.country_code, region: g.region, ville: g.city, organisation: g.org || null } : null],
+    [`http://ip-api.com/json/${ip}?lang=fr&fields=status,country,countryCode,regionName,city,isp,org`, g => g?.status === "success" ? { pays: g.country, code_pays: g.countryCode, region: g.regionName, ville: g.city, organisation: g.org || g.isp || null } : null],
+    [`https://get.geojs.io/v1/ip/geo/${ip}.json`, g => g?.country ? { pays: g.country, code_pays: g.country_code, region: g.region || null, ville: g.city || null, organisation: g.organization_name || null } : null],
+  ];
+  for (const [url, lire] of essais) {
+    try {
+      const r = await fetch(url, { signal: AbortSignal.timeout(2500), headers: { "User-Agent": "glossaire-stc/1.0" } });
+      const g = lire(await r.json());
+      if (g) return g;
+      console.log("geo vide", url.split("/")[2], r.status);
+    } catch (e) { console.log("geo erreur", url.split("/")[2], String(e)); }
+  }
+  return null;
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   if (req.method !== "POST") return new Response("", { status: 405, headers: CORS });
@@ -18,11 +36,7 @@ Deno.serve(async (req) => {
         .gte("ts", new Date(Date.now() - 30 * 864e5).toISOString()).order("ts", { ascending: false }).limit(1);
       if (prev && prev.length) geo = prev[0];
       else {
-        try {
-          const r = await fetch(`https://ipwho.is/${encodeURIComponent(ip)}?lang=fr`, { signal: AbortSignal.timeout(2500) });
-          const g = await r.json();
-          if (g && g.success) geo = { pays: g.country ?? null, code_pays: g.country_code ?? null, region: g.region ?? null, ville: g.city ?? null, organisation: g.connection?.org || g.connection?.isp || null };
-        } catch (_) { /* géolocalisation facultative */ }
+        geo = await geolocaliser(ip) ?? geo;
       }
     }
     await db.from("visite").insert({

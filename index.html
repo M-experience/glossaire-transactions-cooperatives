@@ -1087,7 +1087,7 @@ function vueRecherche(q){
 
 function router(){
   const h = decodeURIComponent(location.hash.replace(/^#\/?/,""));
-  if(window.compterVisite) compterVisite("/" + location.search + (location.hash || "#/"));
+  if(window.compterVisite){ const lg = new URLSearchParams(location.search).get("lang"); compterVisite("/" + (lg ? `?lang=${lg}` : "") + (location.hash || "#/")); }
   const [v, arg] = [h.split("/")[0], h.split("/").slice(1).join("/")];
   const el = document.getElementById("vue");
   document.querySelectorAll("nav a, nav summary").forEach(a=>a.classList.toggle("actif", a.dataset.v===(v||"accueil") || (a.tagName==="SUMMARY" && ["artefacts","configurations","exemple-revue"].includes(v))));
