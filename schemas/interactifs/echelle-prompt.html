@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La réalisation d'un prompt : une échelle à trois raisons - Glossaire de la STC</title>
+<meta name="description" content="Schéma interactif : l'échelle de décision de Rasmussen adaptée à la réalisation d'un prompt, avec cinq répartitions des contributions entre organisme et agent (théorie de la coopération agentique).">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--rouge:#C4122C;--encre:#1d2330;--gris:#5b6372;--ligne:#e3e5ea;--fond:#fafaf8}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--encre);background:var(--fond);line-height:1.55}
+a{color:var(--rouge);text-decoration:none}
+a:hover{text-decoration:underline}
+header{background:#fff;border-bottom:3px solid var(--rouge)}
+.bandeau{max-width:980px;margin:0 auto;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.titre{font-family:"Source Serif 4",Georgia,serif;font-size:20px;font-weight:600;color:var(--encre)}
+.titre small{display:block;font-family:Inter,sans-serif;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--rouge)}
+main{max-width:980px;margin:0 auto;padding:16px 24px 48px}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600}
+h1{font-size:28px;margin:18px 0 8px}
+h2{font-size:21px;margin:32px 0 10px}
+.intro{font-size:16px;color:var(--gris);max-width:760px}
+.cadre{background:#fff;border:1px solid var(--ligne);border-radius:8px;padding:16px;margin:18px 0}
+.boutons{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.boutons button{font:inherit;font-size:14px;border:1px solid var(--ligne);background:#fff;border-radius:6px;padding:6px 12px;cursor:pointer;color:var(--encre)}
+.boutons button.actif{background:var(--encre);color:#fff;border-color:var(--encre)}
+.legende{display:flex;flex-wrap:wrap;gap:18px;font-size:13px;color:var(--gris);margin:10px 0 4px}
+.legende svg{vertical-align:-3px;margin-right:4px}
+#cap{font-size:15px;margin:8px 0 0;min-height:48px}
+svg text{font-family:Inter,system-ui,sans-serif}
+.t{font-size:14px;font-weight:500}
+.ts{font-size:12px;fill:#5b6372}
+.org rect{fill:#E1F5EE;stroke:#0F6E56}.org text{fill:#085041}
+.age rect{fill:#EEEDFE;stroke:#534AB7}.age text{fill:#3C3489}
+.par rect{fill:#FAEEDA;stroke:#854F0B}.par text{fill:#633806}
+.non rect{fill:#F1EFE8;stroke:#888780}.non text{fill:#444441}
+.arr{stroke:#888780;stroke-width:1.5;fill:none}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:14px}
+th,td{border:1px solid var(--ligne);padding:9px 10px;vertical-align:top;text-align:left}
+th{font-weight:600;background:#f4f4f1}
+dl dt{font-weight:600;margin-top:14px}
+dl dd{margin:4px 0 0 0;color:var(--encre)}
+.note{font-size:13px;color:var(--gris)}
+</style>
+</head>
+<body>
+<header><div class="bandeau">
+<a class="titre" href="/"><small>Glossaire</small>Sémiotique des Transactions Coopératives</a>
+<nav><a href="/#/schemas">Schémas</a> · <a href="./">Schémas interactifs</a></nav>
+</div></header>
+<main>
+<h1>La réalisation d'un prompt : une échelle à trois raisons</h1>
+<p class="intro">L'échelle de décision de Rasmussen, adaptée à la réalisation d'un prompt, situe les contributions de l'organisme et de l'agent dans la coopération agentique. Ses trois niveaux correspondent aux trois raisons de la STC : le parcours complet par le sommet relève de la raison conceptuelle, le raccourci par les règles de la raison pratique, le raccourci par les automatismes de la raison sensible. Choisissez une répartition des contributions.</p>
+
+<div class="cadre">
+<div class="boutons">
+<button onclick="appliquer(0)" id="b0">Délégation par spécification</button>
+<button onclick="appliquer(1)" id="b1">Coopération exploratoire</button>
+<button onclick="appliquer(2)" id="b2">Prompt typifié</button>
+<button onclick="appliquer(3)" id="b3">Relance réflexe</button>
+<button onclick="appliquer(4)" id="b4">Agent autonome</button>
+</div>
+<svg width="100%" viewBox="0 0 680 490" role="img" aria-labelledby="st sd">
+<title id="st">Échelle de réalisation d'un prompt</title>
+<desc id="sd">Huit moments disposés en échelle sur trois bandes : raison conceptuelle en haut, pratique au milieu, sensible en bas, avec deux raccourcis et une boucle de reprise par l'organisme.</desc>
+<defs><marker id="fleche" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect x="20" y="28" width="640" height="156" rx="8" fill="#f1f1ee"/>
+<rect x="20" y="192" width="640" height="136" rx="8" fill="#f5f5f2"/>
+<rect x="20" y="336" width="640" height="100" rx="8" fill="#f8f8f6"/>
+<text class="ts" x="340" y="150" text-anchor="middle">Raison conceptuelle</text>
+<text class="ts" x="340" y="215" text-anchor="middle">Raison pratique</text>
+<text class="ts" x="340" y="352" text-anchor="middle">Raison sensible</text>
+<g id="a-ll"><line x1="125" y1="368" x2="125" y2="276" class="arr" marker-end="url(#fleche)"/></g>
+<g id="a-lh"><line x1="125" y1="228" x2="125" y2="166" class="arr" marker-end="url(#fleche)"/></g>
+<g id="a-top"><path d="M125 118 L125 62 L253 62" class="arr" marker-end="url(#fleche)"/><path d="M425 62 L555 62 L555 118" class="arr" marker-end="url(#fleche)"/></g>
+<g id="a-rh"><line x1="555" y1="166" x2="555" y2="203" class="arr" marker-end="url(#fleche)"/><line x1="555" y1="251" x2="555" y2="266" class="arr" marker-end="url(#fleche)"/></g>
+<g id="a-rl"><line x1="555" y1="314" x2="555" y2="368" class="arr" marker-end="url(#fleche)"/></g>
+<g id="a-scp"><line id="l-scp" x1="212" y1="256" x2="468" y2="290" stroke="#888780" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#fleche)"/></g>
+<g id="a-scs"><line id="l-scs" x1="212" y1="400" x2="468" y2="400" stroke="#888780" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#fleche)"/></g>
+<path d="M555 416 L555 454 L28 454 L28 252 L38 252" fill="none" stroke="#888780" stroke-width="0.8" marker-end="url(#fleche)"/>
+<text class="ts" x="340" y="474" text-anchor="middle">Reprise par l'organisme : valeur effectuée</text>
+<g id="n-dec" class="org"><rect x="40" y="370" width="170" height="44" rx="8" stroke-width="0.8"/><text class="t" x="125" y="392" text-anchor="middle" dominant-baseline="central">Déclencher</text></g>
+<g id="n-per" class="org"><rect x="40" y="230" width="170" height="44" rx="8" stroke-width="0.8"/><text class="t" x="125" y="252" text-anchor="middle" dominant-baseline="central">Percevoir, typifier</text></g>
+<g id="n-pro" class="org"><rect x="40" y="120" width="170" height="44" rx="8" stroke-width="0.8"/><text class="t" x="125" y="142" text-anchor="middle" dominant-baseline="central">Problématiser</text></g>
+<g id="n-val" class="org"><rect x="255" y="40" width="170" height="44" rx="8" stroke-width="0.8"/><text class="t" x="340" y="62" text-anchor="middle" dominant-baseline="central">Valuer</text></g>
+<g id="n-prj" class="org"><rect x="470" y="120" width="170" height="44" rx="8" stroke-width="0.8"/><text class="t" x="555" y="142" text-anchor="middle" dominant-baseline="central">Projeter le résultat</text></g>
+<g id="n-spe" class="org"><rect x="470" y="205" width="170" height="44" rx="8" stroke-width="0.8"/><text class="t" x="555" y="227" text-anchor="middle" dominant-baseline="central">Spécifier la tâche</text></g>
+<g id="n-com" class="org"><rect x="470" y="268" width="170" height="44" rx="8" stroke-width="0.8"/><text class="t" x="555" y="290" text-anchor="middle" dominant-baseline="central">Composer le prompt</text></g>
+<g id="n-ope" class="age"><rect x="470" y="370" width="170" height="44" rx="8" stroke-width="0.8"/><text class="t" x="555" y="392" text-anchor="middle" dominant-baseline="central">Opérations</text></g>
+</svg>
+<div class="legende">
+<span><svg width="16" height="16"><rect x="1" y="1" width="14" height="14" rx="3" fill="#E1F5EE" stroke="#0F6E56"/></svg>Organisme</span>
+<span><svg width="16" height="16"><rect x="1" y="1" width="14" height="14" rx="3" fill="#EEEDFE" stroke="#534AB7"/></svg>Agent</span>
+<span><svg width="16" height="16"><rect x="1.5" y="1.5" width="13" height="13" rx="3" fill="#FAEEDA" stroke="#854F0B" stroke-width="2" stroke-dasharray="3 2"/></svg>Partagé</span>
+<span><svg width="16" height="16" style="opacity:.3"><rect x="1" y="1" width="14" height="14" rx="3" fill="#F1EFE8" stroke="#888780"/></svg>Non mobilisé</span>
+</div>
+<p id="cap"></p>
+</div>
+
+<h2>Tâche, moments, contributions</h2>
+<p>Les étapes de l'échelle ne sont pas des tâches mais des <b>moments</b> de la réalisation du prompt ; ce qui se répartit entre l'organisme et l'agent, ce sont les <b>contributions</b> à chaque moment. Le terme de <b>tâche</b> est réservé à ce qui est confié à l'agent (objectif, contraintes, ressources, critères), qui constitue son environnement de tâche.</p>
+
+<h2>Les moments de l'échelle</h2>
+<table>
+<tr><th>Moment</th><th>Raison</th><th>Définition</th></tr>
+<tr><td>Déclencher</td><td>Sensible</td><td>Ce qui met en mouvement la réalisation du prompt : un besoin, un événement, un signal</td></tr>
+<tr><td>Percevoir, typifier</td><td>Pratique</td><td>Saisir la situation et la reconnaître comme relevant d'un type déjà connu</td></tr>
+<tr><td>Problématiser</td><td>Conceptuelle</td><td>Constituer la situation en problème, au sens de l'enquête deweyenne</td></tr>
+<tr><td>Valuer</td><td>Conceptuelle</td><td>Fixer la valeur visée, c'est-à-dire ce qui vaut d'être obtenu</td></tr>
+<tr><td>Projeter le résultat</td><td>Conceptuelle</td><td>Anticiper l'artefact attendu et ses conséquences</td></tr>
+<tr><td>Spécifier la tâche</td><td>Pratique</td><td>Définir ce qui sera confié à l'agent : objectif, contraintes, ressources, critères</td></tr>
+<tr><td>Composer le prompt</td><td>Pratique</td><td>Mettre la spécification en forme de signes prescriptifs adressés à l'agent</td></tr>
+<tr><td>Opérations</td><td>-</td><td>Du côté de l'agent : production de l'artefact sans actualisation d'un schème incorporé</td></tr>
+<tr><td>Reprise</td><td>Sensible</td><td>L'organisme éprouve l'artefact produit : c'est le moment de la valeur effectuée</td></tr>
+</table>
+<p class="note">Le raccourci par la raison pratique passe directement d'une situation typifiée à un prompt déjà constitué ; le raccourci par la raison sensible passe directement d'une réaction en situation à une relance, portée par un schème incorporé.</p>
+
+<h2>Les cinq répartitions des contributions</h2>
+<dl>
+<dt>Délégation par spécification</dt>
+<dd>Répartition dans laquelle l'organisme assure seul tous les moments de la réalisation du prompt, de la problématisation à la composition, et confie à l'agent une tâche entièrement spécifiée ; l'agent n'intervient que par ses opérations. Elle suppose une valeur visée et des critères de réussite fixés d'avance ; la qualité du résultat dépend entièrement de la spécification.</dd>
+<dt>Coopération exploratoire</dt>
+<dd>Répartition dans laquelle l'organisme et l'agent contribuent ensemble à la problématisation, à la projection du résultat, à la spécification et à la composition du prompt, sans que la procédure ni le résultat soient fixés d'avance ; la valuation reste à l'organisme. Le problème lui-même se construit dans la conversation opératoire.</dd>
+<dt>Prompt typifié</dt>
+<dd>Répartition dans laquelle l'organisme reconnaît la situation comme relevant d'un type connu et mobilise un prompt déjà constitué pour ce type de situation, sans repasser par la problématisation ni par la valuation. Le prompt typifié est un artefact capacitant : une valeur effectuée naguère qui redevient valeur visée.</dd>
+<dt>Relance réflexe</dt>
+<dd>Répartition dans laquelle l'organisme réagit directement à l'artefact produit par une brève consigne de correction ou de poursuite, sans formuler de nouvelle spécification. La relance procède de la raison sensible et repose sur un schème incorporé ; l'agent n'en a pas d'équivalent.</dd>
+<dt>Agent autonome</dt>
+<dd>Répartition dans laquelle l'agent, déclenché par un événement, typifie lui-même la situation, compose ses propres prompts et opère ; l'organisme fixe la valeur visée en amont et reprend le résultat en aval. Le déclenchement de l'agent est un signal, non une perception qualitative.</dd>
+</dl>
+<p>Dans toutes les répartitions, la valuation, au moment même ou en amont, et la reprise restent à l'organisme : elles marquent la limite de ce qui est délégable.</p>
+<p class="note">Source : Manuel Zacklad, « De la STC à la théorie de la coopération agentique », document de travail, décembre 2026. Schéma adapté de l'échelle de décision de J. Rasmussen.</p>
+</main>
+<script>
+const N=['dec','per','pro','val','prj','spe','com','ope'];
+const S=[
+{m:{dec:'o',per:'o',pro:'o',val:'o',prj:'o',spe:'o',com:'o',ope:'a'},a:['ll','lh','top','rh','rl'],sc:null,c:"Délégation par spécification : l'organisme assure seul tous les moments jusqu'à la composition du prompt et confie à l'agent une tâche entièrement spécifiée."},
+{m:{dec:'o',per:'o',pro:'s',val:'o',prj:'s',spe:'s',com:'s',ope:'a'},a:['ll','lh','top','rh','rl'],sc:null,c:"Coopération exploratoire : problématisation, projection, spécification et composition sont partagées ; la valuation reste à l'organisme."},
+{m:{dec:'o',per:'o',pro:'-',val:'-',prj:'-',spe:'-',com:'o',ope:'a'},a:['ll','scp','rl'],sc:['scp','#0F6E56'],c:"Prompt typifié : la situation, reconnue comme relevant d'un type connu, appelle un prompt déjà constitué ; le sommet de l'échelle n'est pas parcouru."},
+{m:{dec:'o',per:'-',pro:'-',val:'-',prj:'-',spe:'-',com:'-',ope:'a'},a:['scs'],sc:['scs','#0F6E56'],c:"Relance réflexe : l'organisme réagit directement à l'artefact produit, par un schème incorporé."},
+{m:{dec:'a',per:'a',pro:'-',val:'o',prj:'-',spe:'-',com:'a',ope:'a'},a:['ll','scp','rl'],sc:['scp','#534AB7'],c:"Agent autonome : l'agent typifie l'événement et compose ses prompts par la raison pratique ; l'organisme fixe la valeur visée en amont et reprend le résultat."}
+];
+const TOUS=['ll','lh','top','rh','rl','scp','scs'];
+const CL={o:'org',a:'age',s:'par','-':'non'};
+function appliquer(i){
+const s=S[i];
+N.forEach(n=>{const g=document.getElementById('n-'+n),r=g.querySelector('rect'),v=s.m[n];
+g.setAttribute('class',CL[v]);g.style.opacity=v==='-'?0.3:1;
+r.setAttribute('stroke-dasharray',v==='s'?'6 4':'none');r.setAttribute('stroke-width',v==='s'?'2':'0.8');});
+TOUS.forEach(k=>{document.getElementById('a-'+k).style.opacity=s.a.includes(k)?1:0.15;});
+['scp','scs'].forEach(k=>document.getElementById('l-'+k).setAttribute('stroke','#888780'));
+if(s.sc)document.getElementById('l-'+s.sc[0]).setAttribute('stroke',s.sc[1]);
+document.getElementById('cap').textContent=s.c;
+for(let j=0;j<5;j++)document.getElementById('b'+j).classList.toggle('actif',j===i);
+}
+appliquer(0);
+</script>
+</body>
+</html>
