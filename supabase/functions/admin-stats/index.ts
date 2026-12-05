@@ -51,8 +51,9 @@ Deno.serve(async (req) => {
   }
   if (b.action === "donnees") {
     if (!(await jetonValide(b.jeton, c))) return rep({ erreur: "Session expirée." }, 401);
-    const jours = Math.min(Math.max(parseInt(b.jours) || 30, 1), 730);
-    const { data, error } = await db.rpc("stats_visites", { jours, robots: !!b.robots });
+    const jours = Math.min(Math.max(parseInt(b.jours) || 30, 1), 3650);
+    const grain = ["day", "week", "month", "year"].includes(b.grain) ? b.grain : "day";
+    const { data, error } = await db.rpc("stats_visites", { jours, robots: !!b.robots, grain });
     if (error) return rep({ erreur: error.message }, 500);
     return rep(data);
   }

@@ -53,7 +53,8 @@ svg text{font-family:Inter,system-ui,sans-serif;fill:var(--gris);font-size:11px}
 <header>
   <a href="/"><div class="st">Sémiotique des transactions coopératives</div><div class="ti">Fréquentation du glossaire</div></a>
   <div class="outils" id="outils" hidden>
-    <select id="periode"><option value="1">Dernières 24 h</option><option value="7">7 jours</option><option value="30" selected>30 jours</option><option value="90">90 jours</option><option value="365">1 an</option><option value="730">2 ans</option></select>
+    <select id="grain" title="Unité des courbes"><option value="day">Par jour</option><option value="week">Par semaine</option><option value="month">Par mois</option><option value="year">Par année</option></select>
+    <select id="periode"><option value="1">Dernières 24 h</option><option value="7">7 jours</option><option value="30" selected>30 jours</option><option value="90">90 jours</option><option value="365">1 an</option><option value="730">2 ans</option><option value="3650">Depuis le début</option></select>
     <label class="case"><input type="checkbox" id="robots"> inclure les robots</label>
     <label class="case" title="Vos propres visites ne sont plus enregistrées depuis ce navigateur"><input type="checkbox" id="moi"> ne pas compter ce navigateur</label>
     <button id="actualiser">Actualiser</button>
@@ -108,16 +109,16 @@ async function tableau(){
   try{ document.getElementById("moi").checked = !!localStorage.getItem("sans-compteur"); }catch(e){}
   vue.innerHTML = `<p class="note">Chargement…</p>`;
   let d;
-  try{ d = await appel({action:"donnees", jeton, jours: +document.getElementById("periode").value, robots: document.getElementById("robots").checked}); }
+  try{ d = await appel({action:"donnees", jeton, jours: +document.getElementById("periode").value, grain: document.getElementById("grain").value, robots: document.getElementById("robots").checked}); }
   catch(x){ if(x.statut===401){ jeton = null; try{ sessionStorage.removeItem("jeton-admin"); }catch(e){} return ecranConnexion(); } vue.innerHTML = `<p class="erreur">${esc(x.message)}</p>`; return; }
   const ipsRev = d.ips.filter(i=>i.jours>1).length;
   let h = `<div class="kpis">
     ${kpi(d.total, "pages vues")}${kpi(d.visiteurs, "navigateurs distincts")}${kpi(d.ip_distinctes, "adresses IP distinctes")}${kpi(d.sessions, "sessions")}
     ${kpi(d.sessions ? (d.total/d.sessions).toFixed(1).replace(".",",") : "0", "pages par session")}${kpi(ipsRev, "IP revenues (plusieurs jours, top 100)")}${kpi(d.robots, "passages de robots")}
   </div>`;
-  h += `<div class="carte"><h2>Fréquentation par jour</h2><div class="legende" id="leg-jour"></div><div id="g-jour"></div></div>`;
+  h += `<div class="carte"><h2>Fréquentation ${({day:"par jour",week:"par semaine",month:"par mois",year:"par année"})[d.grain]}</h2><div class="legende" id="leg-jour"></div><div id="g-jour"></div></div>`;
   h += `<div class="grille">
-    <div class="carte"><h2>Répartition horaire (heure de Paris)</h2><div id="g-heure"></div></div>
+    <div class="carte"><h2>Répartition horaire (heure de Paris)</h2><div id="g-heure"></div><h2 style="margin-top:14px">Jours de la semaine</h2><div id="g-semaine"></div></div>
     <div class="carte"><h2>Pays</h2>${table(d.pays, [["Pays", x=>`${drapeau(x.code_pays)} ${esc(x.pays)}`], ["Pages", x=>nf(x.pages), "n"], ["IP", x=>nf(x.ips), "n"]], "pages")}</div>
     <div class="carte"><h2>Villes</h2>${table(d.villes, [["Ville", x=>`${esc(x.ville)}<div class="note">${esc([x.region, x.pays].filter(Boolean).join(", "))}</div>`], ["Pages", x=>nf(x.pages), "n"], ["IP", x=>nf(x.ips), "n"]], "pages")}</div>
     <div class="carte"><h2>Provenance</h2>${table(d.referents, [["Source", x=>esc(x.source)], ["Vues", x=>nf(x.vues), "n"]], "vues")}
@@ -130,8 +131,11 @@ async function tableau(){
   h += `<div class="carte"><h2>Dernières pages vues</h2>${table(d.recentes, [["Date", x=>dt(x.ts), "n"], ["IP", x=>`<code>${esc(x.ip)}</code>${x.est_robot?` <span class="badge">robot</span>`:""}`], ["Lieu", x=>esc([x.ville, x.pays].filter(Boolean).join(", "))],
       ["Page", x=>lienPage(x.chemin)], ["Provenance", x=>esc(x.referent ? x.referent.replace(/^https?:\/\//,"").slice(0,60) : "")], ["Navigateur", x=>`<span title="${esc(x.user_agent)}">${esc(navig(x.user_agent))}</span>`]])}</div>`;
   vue.innerHTML = h;
+  GRAIN = d.grain;
   courbes(d.par_jour);
-  barres(d.par_heure);
+  barres("g-heure", d.par_heure.map(x=>({k:x.h, v:x.pages, lib: x.h % 3 === 0 ? `${x.h} h` : "", bulle:`${x.h} h - ${x.h+1} h`})));
+  const JS = ["lun.","mar.","mer.","jeu.","ven.","sam.","dim."];
+  barres("g-semaine", d.par_jour_semaine.map(x=>({k:x.j, v:x.pages, lib: JS[x.j-1], bulle: JS[x.j-1]})), 150);
 }
 
 const kpi = (v, l) => `<div class="kpi"><b>${typeof v==="number" ? nf(v) : esc(v)}</b><span>${esc(l)}</span></div>`;
@@ -162,6 +166,14 @@ const bulle = document.getElementById("bulle");
 function montrer(e, html){ bulle.innerHTML = html; bulle.style.display = "block"; bulle.style.left = Math.min(e.clientX + 12, innerWidth - bulle.offsetWidth - 8) + "px"; bulle.style.top = (e.clientY + 12) + "px"; }
 function cacher(){ bulle.style.display = "none"; }
 
+let GRAIN = "day";
+function libPeriode(j, long){
+  const d = new Date(j + "T12:00");
+  if(GRAIN==="year") return String(d.getFullYear());
+  if(GRAIN==="month") return d.toLocaleDateString("fr-FR", long ? {month:"long", year:"numeric"} : {month:"short", year:"2-digit"});
+  if(GRAIN==="week") return (long ? "Semaine du " : "") + d.toLocaleDateString("fr-FR", long ? {day:"numeric", month:"long", year:"numeric"} : {day:"2-digit", month:"2-digit"});
+  return d.toLocaleDateString("fr-FR", long ? {weekday:"long", day:"numeric", month:"long"} : {day:"2-digit", month:"2-digit"});
+}
 const SERIES = [["pages","Pages vues","#C4122C"],["visiteurs","Navigateurs distincts","#2d6a9f"],["ips","Adresses IP distinctes","#2f6f4f"],["sessions","Sessions","#b5821b"]];
 let seriesActives = new Set(["pages","visiteurs","ips"]);
 function courbes(donnees){
@@ -176,26 +188,27 @@ function courbes(donnees){
   let s = `<svg width="100%" viewBox="0 0 ${W} ${H}" style="display:block">`;
   for(let k=0;k<=4;k++){ const v = haut*k/4, y = Y(v); s += `<line x1="${m.g}" x2="${W-m.d}" y1="${y}" y2="${y}" stroke="#eef0f3"/><text x="${m.g-6}" y="${y+4}" text-anchor="end">${nf(Math.round(v))}</text>`; }
   const etiq = Math.ceil(n / 10);
-  donnees.forEach((x,i)=>{ if(i % etiq === 0 || i===n-1){ const d = new Date(x.jour + "T12:00"); s += `<text x="${X(i)}" y="${H-8}" text-anchor="middle">${d.toLocaleDateString("fr-FR",{day:"2-digit",month:"2-digit"})}</text>`; } });
+  donnees.forEach((x,i)=>{ if(i % etiq === 0 || i===n-1){ s += `<text x="${X(i)}" y="${H-8}" text-anchor="middle">${libPeriode(x.jour)}</text>`; } });
   for(const [k,,c] of act){
     s += `<polyline fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round" points="${donnees.map((x,i)=>`${X(i)},${Y(x[k]||0)}`).join(" ")}"/>`;
     if(n <= 60) s += donnees.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(x[k]||0)}" r="2.5" fill="${c}"/>`).join("");
   }
   donnees.forEach((x,i)=>{ const l = n<=1 ? W : (W-m.g-m.d)/(n-1); s += `<rect data-i="${i}" x="${X(i)-l/2}" y="${m.h}" width="${l}" height="${H-m.h-m.b}" fill="transparent"/>`; });
   box.innerHTML = s + `</svg>`;
-  box.querySelectorAll("rect[data-i]").forEach(r=>{ r.onmousemove = e=>{ const x = donnees[+r.dataset.i]; montrer(e, `<b>${new Date(x.jour+"T12:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})}</b><br>` + act.map(([k,l])=>`${l} : ${nf(x[k])}`).join("<br>")); }; r.onmouseleave = cacher; });
+  box.querySelectorAll("rect[data-i]").forEach(r=>{ r.onmousemove = e=>{ const x = donnees[+r.dataset.i]; montrer(e, `<b>${libPeriode(x.jour, true)}</b><br>` + act.map(([k,l])=>`${l} : ${nf(x[k])}`).join("<br>")); }; r.onmouseleave = cacher; });
 }
-function barres(donnees){
-  const box = document.getElementById("g-heure"), W = Math.max(box.clientWidth, 300), H = 200, m = {g:34, d:6, h:8, b:22};
-  const max = Math.max(1, ...donnees.map(x=>x.pages)), l = (W - m.g - m.d) / 24;
+function barres(id, donnees, H = 200){
+  const box = document.getElementById(id), W = Math.max(box.clientWidth, 300), m = {g:34, d:6, h:8, b:22};
+  const max = Math.max(1, ...donnees.map(x=>x.v)), l = (W - m.g - m.d) / donnees.length;
   let s = `<svg width="100%" viewBox="0 0 ${W} ${H}" style="display:block">`;
   for(let k=0;k<=2;k++){ const v = Math.round(max*k/2), y = H - m.b - (v/max)*(H-m.h-m.b); s += `<line x1="${m.g}" x2="${W-m.d}" y1="${y}" y2="${y}" stroke="#eef0f3"/><text x="${m.g-5}" y="${y+4}" text-anchor="end">${nf(v)}</text>`; }
-  donnees.forEach(x=>{ const hb = (x.pages/max)*(H-m.h-m.b); s += `<rect data-h="${x.h}" data-v="${x.pages}" x="${m.g + x.h*l + 1}" y="${H-m.b-hb}" width="${l-2}" height="${hb}" fill="#C4122C" opacity=".75" rx="2"/>`; if(x.h % 3 === 0) s += `<text x="${m.g + x.h*l + l/2}" y="${H-6}" text-anchor="middle">${x.h} h</text>`; });
+  donnees.forEach((x,i)=>{ const hb = (x.v/max)*(H-m.h-m.b); s += `<rect data-i="${i}" x="${m.g + i*l + 1}" y="${H-m.b-hb}" width="${Math.max(1,l-2)}" height="${Math.max(hb,0)}" fill="#C4122C" opacity=".75" rx="2"/>`; if(x.lib) s += `<text x="${m.g + i*l + l/2}" y="${H-6}" text-anchor="middle">${x.lib}</text>`; });
   box.innerHTML = s + `</svg>`;
-  box.querySelectorAll("rect[data-h]").forEach(r=>{ r.onmousemove = e=>montrer(e, `${r.dataset.h} h - ${+r.dataset.h+1} h : ${nf(r.dataset.v)} pages`); r.onmouseleave = cacher; });
+  box.querySelectorAll("rect[data-i]").forEach(r=>{ const x = donnees[+r.dataset.i]; r.onmousemove = e=>montrer(e, `${x.bulle} : ${nf(x.v)} pages`); r.onmouseleave = cacher; });
 }
 
 document.getElementById("periode").onchange = tableau;
+document.getElementById("grain").onchange = ()=>{ const p = document.getElementById("periode"), mini = {day:1, week:90, month:365, year:3650}[document.getElementById("grain").value]; if(+p.value < mini) p.value = String(mini); tableau(); };
 document.getElementById("robots").onchange = tableau;
 document.getElementById("actualiser").onclick = tableau;
 document.getElementById("moi").onchange = e=>{ try{ e.target.checked ? localStorage.setItem("sans-compteur","1") : localStorage.removeItem("sans-compteur"); }catch(x){} };
