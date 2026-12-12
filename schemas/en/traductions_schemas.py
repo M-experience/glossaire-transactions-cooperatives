@@ -2,7 +2,7 @@
 # Terminology follows TERMINOLOGIE.md. Line breaks are chosen per language.
 K = """The same gesture takes on its meaning in the conversational situation
 Level 1 - Elementary gestures
-Material gestures
+Physical gestures
 transforming objects and milieu
 Semiosic gestures
 producing codified forms
@@ -154,7 +154,7 @@ Organization
 makes explicit and stabilizes the institutional
 configurations that legitimize the arrangement
 Conversation
-material and semiosic gestures
+physical and semiosic gestures
 Cooperation
 value production (work, self, milieu)
 under a contributive, competitive
@@ -166,7 +166,7 @@ of the situation""".split("\n")
 
 ES = """El mismo gesto adquiere su significación en la situación conversacional
 Nivel 1 - Gestos elementales
-Gestos materiales
+Gestos físicos
 transformar objetos y medio
 Gestos semiósicos
 producir formas codificadas
@@ -318,7 +318,7 @@ Organización
 explicita y estabiliza las configuraciones
 institucionales que legitiman el agenciamiento
 Conversación
-gestos materiales y semiósicos
+gestos físicos y semiósicos
 Cooperación
 producción de valor (obra, self, medio)
 según un régimen contributivo,
@@ -330,7 +330,7 @@ de la situación""".split("\n")
 
 DE = """Dieselbe Geste erhält ihre Bedeutung in der Konversationssituation
 Ebene 1 - Elementare Gesten
-Materielle Gesten
+Physische Gesten
 Objekte und Milieu umgestalten
 Semiosische Gesten
 kodifizierte Formen hervorbringen
@@ -482,7 +482,7 @@ Organisation
 expliziert und stabilisiert die institutionellen
 Konfigurationen, die das Gefüge legitimieren
 Konversation
-materielle und semiosische Gesten
+physische und semiosische Gesten
 Kooperation
 Wertproduktion (Werk, Self, Milieu)
 in einem kontributiven, kompetitiven
@@ -494,7 +494,7 @@ Lesart der Situation""".split("\n")
 
 PT = """O mesmo gesto adquire sua significação na situação conversacional
 Nível 1 - Gestos elementares
-Gestos materiais
+Gestos físicos
 transformar objetos e meio
 Gestos semiósicos
 produzir formas codificadas
@@ -646,7 +646,7 @@ Organização
 explicita e estabiliza as configurações
 institucionais que legitimam o agenciamento
 Conversa
-gestos materiais e semiósicos
+gestos físicos e semiósicos
 Cooperação
 produção de valor (obra, self, meio)
 segundo um regime contributivo,
@@ -658,7 +658,7 @@ da situação""".split("\n")
 
 IT = """Uno stesso gesto acquisisce la sua significazione nella situazione conversazionale
 Livello 1 - Gesti elementari
-Gesti materiali
+Gesti fisici
 trasformare oggetti e milieu
 Gesti semiosici
 produrre forme codificate
@@ -810,7 +810,7 @@ Organizzazione
 esplicita e stabilizza le configurazioni
 istituzionali che legittimano l’agencement
 Conversazione
-gesti materiali e semiosici
+gesti fisici e semiosici
 Cooperazione
 produzione di valore (opera, self, milieu)
 secondo un regime contributivo,

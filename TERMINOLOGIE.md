@@ -7,7 +7,7 @@ Choix arbitrés par M. Zacklad : *œuvre* = **work** ; *dispositif* conservé en
 |---|---|---|---|
 | Sémiotique des Transactions Coopératives (STC) | Semiotics of Cooperative Transactions (STC) | Semiótica de las Transacciones Cooperativas (STC) | Sigle STC conservé |
 | communication axiogène | axiogenic communication | comunicación axiogénica | |
-| geste ; geste matériel ; geste sémiosique | gesture ; material gesture ; semiosic gesture | gesto ; gesto material ; gesto semiósico | |
+| geste ; geste physique ; geste sémiosique | gesture ; physical gesture ; semiosic gesture | gesto ; gesto físico ; gesto semiósico | « geste physique » remplace « geste matériel » (12 décembre 2026) |
 | artefact médiateur | mediating artifact | artefacto mediador | Graphie américaine *artifact* |
 | substrat | substrate | sustrato | |
 | conversation ordinaire / rituelle / inventive | ordinary / ritual / inventive conversation | conversación ordinaria / ritual / inventiva | |
