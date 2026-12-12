@@ -69,8 +69,8 @@ Persistence
 ephemeral ↔ persistent
 Depends on the substrate: the voice vanishes with
 the gesture, the document or the cake outlive it.
-Materiality
-material ↔ semiosic
+Causality
+physical ↔ semiosic
 Acts through force, or through the interpretation
 of a sign.
 In blue
@@ -233,8 +233,8 @@ Perennidad
 efímero ↔ perenne
 Según el sustrato: la voz desaparece con el gesto,
 el documento o el pastel le sobreviven.
-Materialidad
-material ↔ semiósico
+Causalidad
+físico ↔ semiósico
 Actúa por la fuerza, o por la interpretación
 de un signo.
 En azul
@@ -397,8 +397,8 @@ Dauerhaftigkeit
 flüchtig ↔ dauerhaft
 Je nach Substrat: die Stimme vergeht mit der Geste,
 das Dokument oder der Kuchen überdauern sie.
-Materialität
-materiell ↔ semiosisch
+Kausalität
+physisch ↔ semiosisch
 Wirkt durch Kraft oder durch die Interpretation
 eines Zeichens.
 Blau
@@ -561,8 +561,8 @@ Perenidade
 efêmero ↔ perene
 Segundo o substrato: a voz desaparece com o gesto,
 o documento ou o bolo sobrevivem a ele.
-Materialidade
-material ↔ semiósico
+Causalidade
+físico ↔ semiósico
 Age pela força, ou pela interpretação
 de um signo.
 Em azul
@@ -725,8 +725,8 @@ Perennità
 effimero ↔ perenne
 Secondo il substrato: la voce scompare con il gesto,
 il documento o la torta gli sopravvivono.
-Materialità
-materiale ↔ semiosico
+Causalità
+fisico ↔ semiosico
 Agisce mediante la forza, o mediante l’interpretazione
 di un segno.
 In blu

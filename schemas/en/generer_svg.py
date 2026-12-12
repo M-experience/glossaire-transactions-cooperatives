@@ -115,7 +115,7 @@ def card(x, y, title, poles, col, desc):
 b = card(10, 14, "Finality", "enabling ↔ value-bearing", BLUE, ["The work is the value-bearing artifact."])
 b += card(812, 14, "Symbolicity", "profane ↔ symbolic", BLUE, ["From the profane, in Durkheim’s sense, to what", "ritual reactualizes."])
 b += card(10, 250, "Persistence", "ephemeral ↔ persistent", RED, ["Depends on the substrate: the voice vanishes with", "the gesture, the document or the cake outlive it."])
-b += card(812, 250, "Materiality", "material ↔ semiosic", RED, ["Acts through force, or through the interpretation", "of a sign."])
+b += card(812, 250, "Causality", "physical ↔ semiosic", RED, ["Acts through force, or through the interpretation", "of a sign."])
 b += text(10, 524, [[("In blue", True), (", value dynamics. ", False), ("In red", True), (", the artifact’s mode of existence, directly linked to gestures.", False)]], 24, anchor="start")
 b = b.replace('<tspan font-weight="700">In blue</tspan>', f'<tspan font-weight="700" fill="{BLUE}">In blue</tspan>').replace('<tspan font-weight="700">In red</tspan>', f'<tspan font-weight="700" fill="{RED}">In red</tspan>')
 S["slide09"] = svg(1600, 545, b, "#faf8f3")

@@ -29,7 +29,7 @@ Choix arbitrés par M. Zacklad : *œuvre* = **work** ; *dispositif* conservé en
 | gradient de finalité (capacitant ↔ porteur de valeur) | finality gradient (enabling ↔ value-bearing) | gradiente de finalidad (capacitante ↔ portador de valor) | |
 | gradient de symbolicité (profane ↔ symbolique) | symbolicity gradient (profane ↔ symbolic) | gradiente de simbolicidad (profano ↔ simbólico) | |
 | gradient de pérennité (éphémère ↔ pérenne) | persistence gradient (ephemeral ↔ persistent) | gradiente de perennidad (efímero ↔ perenne) | |
-| gradient de matérialité (matérielle ↔ sémiosique) | materiality gradient (material ↔ semiosic) | gradiente de materialidad (material ↔ semiósico) | |
+| dimension de la causalité (physique ↔ sémiosique) | causality dimension (physical ↔ semiosic) | dimensión de la causalidad (físico ↔ semiósico) | Remplace « matérialité » (12 décembre 2026) |
 | dynamique de la valeur ; mode d'existence de l'artefact | value dynamics ; artifact's mode of existence | dinámica del valor ; modo de existencia del artefacto | |
 | régime contributif / concurrentiel / antagoniste | contributive / competitive / antagonistic regime | régimen contributivo / competitivo / antagónico | |
 | synchrone en présence / à distance ; asynchrone | synchronous co-present / remote ; asynchronous | sincrónico presencial / a distancia ; asincrónico | |
@@ -52,7 +52,7 @@ Choix arbitrés par M. Zacklad : *œuvre* = **work** ; *dispositif* conservé en
 | finalité (capacitant ↔ porteur de valeur) | Finalität (befähigend ↔ werttragend) | finalidade (capacitante ↔ portador de valor) | finalità (abilitante ↔ portatore di valore) |
 | symbolicité (profane ↔ symbolique) | Symbolizität (profan ↔ symbolisch) | simbolicidade (profano ↔ simbólico) | simbolicità (profano ↔ simbolico) |
 | pérennité (éphémère ↔ pérenne) | Dauerhaftigkeit (flüchtig ↔ dauerhaft) | perenidade (efêmero ↔ perene) | perennità (effimero ↔ perenne) |
-| matérialité (matérielle ↔ sémiosique) | Materialität (materiell ↔ semiosisch) | materialidade (material ↔ semiósico) | materialità (materiale ↔ semiosico) |
+| causalité (physique ↔ sémiosique) | Kausalität (physisch ↔ semiosisch) | causalidade (físico ↔ semiósico) | causalità (fisico ↔ semiosico) |
 | subjectivation ; territorialisation | Subjektivierung ; Territorialisierung | subjetivação ; territorialização | soggettivazione ; territorializzazione |
 | consommatoire | konsumatorisch | consumatório | consumatorio |
 | raison sensible / pratique / conceptuelle | sinnliche / praktische / begriffliche Vernunft | razão sensível / prática / conceitual | ragione sensibile / pratica / concettuale |
