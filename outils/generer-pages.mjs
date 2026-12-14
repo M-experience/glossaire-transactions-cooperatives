@@ -146,7 +146,7 @@ for (const l of LANGUES) {
     const jsonld = { "@context": "https://schema.org", "@type": "DefinedTerm", "@id": urlConcept(l, c.slug), name: c.libelle, description: defTexte || c.resume || undefined,
       url: urlConcept(l, c.slug), inLanguage: l, termCode: c.slug, inDefinedTermSet: ensemble(l) };
     ecrire(`${prefixe(l).slice(1) ? prefixe(l).slice(1) + "/" : ""}concept/${c.slug}/index.html`,
-      gabarit(l, { titre: `${c.libelle} · ${t(l, "titre")}`, description, canonique: urlConcept(l, c.slug), alt: alternates(x => urlConcept(x, c.slug)), jsonld, corps }));
+      gabarit(l, { titre: `${c.libelle} · ${t(l, "titre_long")}`, description, canonique: urlConcept(l, c.slug), alt: alternates(x => urlConcept(x, c.slug)), jsonld, corps }));
     urls.push({ chemin: x => urlConcept(x, c.slug), lastmod: (c.updated_at || "").slice(0, 10), l });
     n++;
   }

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Glossaire de la Sémiotique des Transactions Coopératives</title>
-<meta name="description" content="Glossaire dynamique des concepts de la Sémiotique des Transactions Coopératives (STC), Manuel Zacklad, Cnam, Dicen-IDF.">
+<meta name="description" content="Glossaire de la Sémiotique des Transactions Coopératives (STC) de Manuel Zacklad (Cnam, Dicen-IDF) : transaction coopérative, coopération, coordination, artefact médiateur, dispositif, conversation, organisation.">
 <link rel="canonical" href="https://transactions-cooperatives.zacklad.org/">
 <meta property="og:title" content="Glossaire de la Sémiotique des Transactions Coopératives">
 <meta property="og:description" content="Glossaire relationnel des concepts de la Sémiotique des Transactions Coopératives (STC), Manuel Zacklad, Cnam, Dicen-IDF.">
@@ -218,7 +218,12 @@ dl.attributs dd{margin:0}
   </div>
 </header>
 <div id="avert-trad" class="avert-trad" hidden></div>
-<main id="vue"><p class="chargement">Chargement du glossaire…</p></main>
+<main id="vue"><div class="intro-statique">
+<h1>Glossaire de la Sémiotique des Transactions Coopératives (STC)</h1>
+<p>La Sémiotique des Transactions Coopératives (STC), développée par Manuel Zacklad (Cnam, Dicen-IDF), est une théorie de l'action collective en sciences de l'information et de la communication. Elle analyse les transactions coopératives, la coopération et la coordination, le rôle des artefacts médiateurs, des dispositifs et des conversations, ainsi que les organisations et les configurations institutionnelles. Ce glossaire relationnel présente les concepts de la STC, leurs définitions et leurs relations.</p>
+<p>Notions principales : <a href="/concept/transaction-cooperative/">Transaction coopérative</a> · <a href="/concept/situation-transactionnelle/">Situation transactionnelle</a> · <a href="/concept/cooperation/">Coopération</a> · <a href="/concept/coordination/">Coordination</a> · <a href="/concept/dimensions-de-la-coordination/">Dimensions de la coordination</a> · <a href="/concept/organisation/">Organisation</a> · <a href="/concept/configuration-institutionnelle/">Configuration institutionnelle</a> · <a href="/concept/artefact-mediateur/">Artefact médiateur</a> · <a href="/concept/dimensions-de-l-artefact/">Dimensions de l'artefact médiateur</a> · <a href="/concept/dispositif/">Dispositif</a> · <a href="/concept/conversation/">Conversation</a> · <a href="/concept/geste/">Geste</a> · <a href="/concept/communication/">Communication</a> · <a href="/concept/semiose-praxeologique/">Sémiose praxéologique</a> · <a href="/concept/self/">Self</a>.</p>
+<p><a href="/concepts/">Liste complète des concepts de la STC</a></p>
+</div></main>
 <div id="visionneuse" hidden><button aria-label="Fermer">×</button><img alt=""><p></p></div>
 <footer><span data-i18n="pied">Manuel Zacklad · Cnam, Dicen-IDF · Glossaire en cours d'élaboration, version provisoire</span> · <a id="lien-liste" href="/concepts/">Liste des concepts</a> · <a href="/admin.html" class="lien-admin" rel="nofollow">Administration</a></footer>
 <noscript><p><a href="/concepts/">Liste des concepts du glossaire</a></p></noscript>
@@ -1097,7 +1102,7 @@ function router(){
     el.innerHTML = vueConcept(arg);
     const c = D.parSlug[arg];
     if(c){
-      document.title = `${c.libelle} · ${t("titre")}`;
+      document.title = `${c.libelle} · ${t("titre_long")}`;
       miniHierarchique(arg);
     }
     return;
