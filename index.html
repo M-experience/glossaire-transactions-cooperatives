@@ -1075,8 +1075,12 @@ function initGraphe(focus){
 function vueReferences(){
   let h = `<h1>${t("references")}</h1><ul class="resultats">`;
   for(const r of D.references){
-    const cs = D.concepts.filter(c=>c.concept_reference?.some(x=>x.reference?.cle===r.cle && x.role!=="extrait de"));
-    h += `<li>${esc(r.citation)}${r.url||r.url_hal?`<br>${liensRef(r)}`:""}${cs.length?`<br><span class="note">${t("ref_concepts")} ${cs.map(c=>lien(c.slug)).join(", ")}</span>`:""}</li>`;
+    const cs = D.concepts.filter(c=>c.concept_reference?.some(x=>x.reference?.cle===r.cle)).sort(triConcepts);
+    const liste = cs.map(c=>lien(c.slug)).join(", ");
+    const bloc = !cs.length ? "" : cs.length > 30
+      ? `<details class="note"><summary>${t("ref_concepts")} ${cs.length}</summary>${liste}</details>`
+      : `<br><span class="note">${t("ref_concepts")} ${liste}</span>`;
+    h += `<li>${esc(r.citation)}${r.url||r.url_hal?`<br>${liensRef(r)}`:""}${bloc}</li>`;
   }
   return h + `</ul>`;
 }
