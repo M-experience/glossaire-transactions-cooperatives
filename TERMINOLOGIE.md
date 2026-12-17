@@ -28,7 +28,7 @@ Choix arbitrés par M. Zacklad : *œuvre* = **work** ; *dispositif* conservé en
 | artefact virtualisant / capacitant / porteur de valeur / évaluatif | virtualizing / enabling / value-bearing / evaluative artifact | artefacto virtualizante / capacitante / portador de valor / evaluativo | |
 | gradient de finalité (capacitant ↔ porteur de valeur) | finality gradient (enabling ↔ value-bearing) | gradiente de finalidad (capacitante ↔ portador de valor) | |
 | gradient de symbolicité (profane ↔ symbolique) | symbolicity gradient (profane ↔ symbolic) | gradiente de simbolicidad (profano ↔ simbólico) | |
-| gradient de pérennité (éphémère ↔ pérenne) | persistence gradient (ephemeral ↔ persistent) | gradiente de perennidad (efímero ↔ perenne) | |
+| dimension des modes de présence (présence en acte ↔ présence réactivable) | modes of presence dimension (enacted ↔ reactivatable presence) | dimensión de los modos de presencia (presencia en acto ↔ presencia reactivable) | Remplace « pérennité » (17 décembre 2026) ; éphémère / pérenne qualifient le substrat |
 | dimension de la causalité (physique ↔ sémiosique) | causality dimension (physical ↔ semiosic) | dimensión de la causalidad (físico ↔ semiósico) | Remplace « matérialité » (12 décembre 2026) |
 | dynamique de la valeur ; mode d'existence de l'artefact | value dynamics ; artifact's mode of existence | dinámica del valor ; modo de existencia del artefacto | |
 | régime contributif / concurrentiel / antagoniste | contributive / competitive / antagonistic regime | régimen contributivo / competitivo / antagónico | |
@@ -51,7 +51,7 @@ Choix arbitrés par M. Zacklad : *œuvre* = **work** ; *dispositif* conservé en
 | parcours narratif | narrativer Verlauf | percurso narrativo | percorso narrativo |
 | finalité (capacitant ↔ porteur de valeur) | Finalität (befähigend ↔ werttragend) | finalidade (capacitante ↔ portador de valor) | finalità (abilitante ↔ portatore di valore) |
 | symbolicité (profane ↔ symbolique) | Symbolizität (profan ↔ symbolisch) | simbolicidade (profano ↔ simbólico) | simbolicità (profano ↔ simbolico) |
-| pérennité (éphémère ↔ pérenne) | Dauerhaftigkeit (flüchtig ↔ dauerhaft) | perenidade (efêmero ↔ perene) | perennità (effimero ↔ perenne) |
+| présence (présence en acte ↔ présence réactivable) | Präsenz (Präsenz im Vollzug ↔ reaktivierbare Präsenz) | presença (presença em ato ↔ presença reativável) | presenza (presenza in atto ↔ presenza riattivabile) |
 | causalité (physique ↔ sémiosique) | Kausalität (physisch ↔ semiosisch) | causalidade (físico ↔ semiósico) | causalità (fisico ↔ semiosico) |
 | subjectivation ; territorialisation | Subjektivierung ; Territorialisierung | subjetivação ; territorialização | soggettivazione ; territorializzazione |
 | consommatoire | konsumatorisch | consumatório | consumatorio |
