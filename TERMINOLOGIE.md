@@ -32,6 +32,7 @@ Choix arbitrés par M. Zacklad : *œuvre* = **work** ; *dispositif* conservé en
 | dimension de la causalité (physique ↔ sémiosique) | causality dimension (physical ↔ semiosic) | dimensión de la causalidad (físico ↔ semiósico) | Remplace « matérialité » (12 décembre 2026) |
 | dynamique de la valeur ; mode d'existence de l'artefact | value dynamics ; artifact's mode of existence | dinámica del valor ; modo de existencia del artefacto | |
 | régime contributif / concurrentiel / antagoniste | contributive / competitive / antagonistic regime | régimen contributivo / competitivo / antagónico | |
+| gradient de valuation (valuation préalable ↔ valuation au bilan) | valuation gradient (prior valuation ↔ valuation at review) | gradiente de valuación (valuación previa ↔ valuación en el balance) | Ajouté le 19 décembre 2026 ; *valuation* au sens de Dewey ; transversal aux trois pôles, comme le gradient d'autorité |
 | synchrone en présence / à distance ; asynchrone | synchronous co-present / remote ; asynchronous | sincrónico presencial / a distancia ; asincrónico | |
 | dispositif d'information et de communication | information and communication dispositif | dispositivo de información y comunicación | *dispositif* conservé en anglais |
 | documentarisation ; ritualisation | documentarization ; ritualization | documentarización ; ritualización | |
@@ -57,5 +58,6 @@ Choix arbitrés par M. Zacklad : *œuvre* = **work** ; *dispositif* conservé en
 | consommatoire | konsumatorisch | consumatório | consumatorio |
 | raison sensible / pratique / conceptuelle | sinnliche / praktische / begriffliche Vernunft | razão sensível / prática / conceitual | ragione sensibile / pratica / concettuale |
 | communication axiogène | axiogene Kommunikation | comunicação axiogênica | comunicazione axiogena |
+| valuation (préalable ↔ au bilan) | Valuation (vorgängig ↔ in der Bilanz) | valoração (prévia ↔ no balanço) | valutazione (preventiva ↔ a bilancio) |
 
 Portugais : variante brésilienne (artefato, efêmero), majoritaire dans les sciences de l'information et de la communication lusophones.
