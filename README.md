@@ -1,6 +1,8 @@
 # Glossaire de la Sémiotique des Transactions Coopératives
 
-Glossaire relationnel des concepts de la STC (Manuel Zacklad, Cnam, Dicen-IDF).
+**Pour consulter le glossaire : [transactions-cooperatives.zacklad.org](https://transactions-cooperatives.zacklad.org)**
+
+Ce dépôt contient le code source du site. Glossaire relationnel des concepts de la STC (Manuel Zacklad, Cnam, Dicen-IDF).
 
 - Site : https://transactions-cooperatives.zacklad.org
 - Données : base Supabase `glossaire-stc` (lecture publique, écriture réservée)
