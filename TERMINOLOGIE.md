@@ -1,7 +1,7 @@
 # Table terminologique de la STC (français, anglais, espagnol)
 
 Traductions de travail, établies le 8 novembre 2026. Le français reste la langue de référence.
-Choix arbitrés par M. Zacklad : *œuvre* = **work** ; *dispositif* conservé en anglais ; *commanditaire* = **project owner**.
+Choix de traduction : *œuvre* = **work** ; *dispositif* conservé en anglais ; *commanditaire* = **project owner**.
 
 | Français | English | Español | Remarque |
 |---|---|---|---|
@@ -16,7 +16,7 @@ Choix arbitrés par M. Zacklad : *œuvre* = **work** ; *dispositif* conservé en
 | sémiose praxéologique / narrative / cognitive / performative | praxeological / narrative / cognitive / performative semiosis | semiosis praxeológica / narrativa / cognitiva / performativa | |
 | création, subjectivation, territorialisation | creation, subjectivation, territorialization | creación, subjetivación, territorialización | |
 | self | self | self | Terme de Mead conservé |
-| œuvre | work | obra | Arbitrage de l'auteur |
+| œuvre | work | obra | |
 | milieu ; milieu-constituant | milieu ; constituent milieu | medio ; medio constituyente | |
 | raison sensible / pratique / conceptuelle | sensible / practical / conceptual reason | razón sensible / práctica / conceptual | |
 | parcours narratif (transactionnel) | narrative (transactional) trajectory | recorrido narrativo (transaccional) | Usage des traductions de Greimas |
@@ -24,7 +24,7 @@ Choix arbitrés par M. Zacklad : *œuvre* = **work** ; *dispositif* conservé en
 | réalisation (accomplissement) ; réception (usage et appropriation) | realization (accomplishment) ; reception (use and appropriation) | realización (cumplimiento) ; recepción (uso y apropiación) | |
 | évaluation ; rétribution | evaluation ; retribution | evaluación ; retribución | |
 | consommatoire | consummatory | consumatorio | Terme de Dewey |
-| commanditaire ; entrepreneur ; réalisateur ; bénéficiaire | project owner ; entrepreneur ; performer ; beneficiary | comitente ; emprendedor ; realizador ; beneficiario | *project owner* : arbitrage de l'auteur |
+| commanditaire ; entrepreneur ; réalisateur ; bénéficiaire | project owner ; entrepreneur ; performer ; beneficiary | comitente ; emprendedor ; realizador ; beneficiario | |
 | artefact virtualisant / capacitant / porteur de valeur / évaluatif | virtualizing / enabling / value-bearing / evaluative artifact | artefacto virtualizante / capacitante / portador de valor / evaluativo | |
 | gradient de finalité (capacitant ↔ porteur de valeur) | finality gradient (enabling ↔ value-bearing) | gradiente de finalidad (capacitante ↔ portador de valor) | |
 | gradient de symbolicité (profane ↔ symbolique) | symbolicity gradient (profane ↔ symbolic) | gradiente de simbolicidad (profano ↔ simbólico) | |
