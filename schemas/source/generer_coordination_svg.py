@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Schéma des trois dimensions et neuf formes de coordination -> schemas/coordination.svg"""
+"""Schéma des trois dimensions et neuf modes de coordination -> schemas/coordination.svg"""
 import os
 from xml.sax.saxutils import escape as E
 
@@ -30,26 +30,26 @@ MODES = [
               ("Même temps, sans partage du lieu", "Synchrone à distance", "téléphone, visiophonie, direct"),
               ("Échange différé", "Asynchrone", "textes, documents, messages, archives")],
       disp="Dispositif d’accès", ex=["lieux et salles, agendas, visiophonie,", "messageries, plateformes, espaces documentaires"]),
- dict(titre=["Coordination", "relationnelle"], dom="SELFS · SUBJECTIVATION", crit="ce que le commanditaire fait de la position d’entrepreneur",
+ dict(titre=["Coordination", "relationnelle"], dom="SELFS · SUBJECTIVATION", crit="qui conduit la réalisation, arbitre et en répond",
       trait="#b0413e", fond="#f6dcdc", clair="#fbeeee",
-      formes=[("Garde l’engagement, transfère la réalisation", "Direction", "contrat de travail"),
-              ("Transfère l’engagement", "Délégation", "contrat d’entreprise, mandat"),
-              ("Positions tenues en commun", "Partage", "pacte, charte, statuts coopératifs")],
+      formes=[("Le commanditaire conduit et arbitre", "Supervision", "contrat de travail"),
+              ("Le réalisateur conduit et en répond", "Délégation", "contrat d’entreprise, mandat"),
+              ("Les partenaires conduisent et arbitrent ensemble", "Collégialité", "pacte, charte, statuts coopératifs")],
       disp="Dispositif relationnel", ex=["liens interpersonnels, affiliatifs, positionnels :", "organigrammes, contrats, statuts, délégations"]),
- dict(titre=["Coordination", "interprétative"], dom="ARTEFACTS MÉDIATEURS", crit="registre de la sémiose cognitive",
+ dict(titre=["Coordination", "cognitive"], dom="ARTEFACTS MÉDIATEURS", crit="registre de la sémiose cognitive",
       trait="#2e5f92", fond="#d6e5f6", clair="#edf3fb",
-      formes=[("Raison sensible", "Conscience mutuelle", "signaux, regards, rythme (awareness)"),
+      formes=[("Raison sensible", "Coordination sensible", "signaux, regards, rythme (awareness)"),
               ("Raison pratique", "Typification", "routines, check-lists, livrables"),
               ("Raison conceptuelle", "Conceptualisation", "modèles, spécifications, récits")],
-      disp="Dispositif interprétatif", ex=["procédures, référentiels, spécifications,", "tableaux de bord, maquettes, prototypes"]),
+      disp="Dispositif cognitif", ex=["procédures, référentiels, spécifications,", "tableaux de bord, maquettes, prototypes"]),
 ]
 
 W, X0, CW, G = 1700, 40, 510, 45
 b = t(40, 56, "Les trois dimensions de la coordination dans la STC", 28, 700, anc="start")
-b += t(40, 86, "Trois dimensions toujours présentes ensemble, neuf formes, un dispositif conversationnel", 17, 400, GRIS, anc="start")
+b += t(40, 86, "Trois dimensions toujours présentes ensemble, neuf modes, un dispositif conversationnel", 17, 400, GRIS, anc="start")
 YB = 108
 b += r(40, YB, 1620, 34, "#efece6", "none", 8, 0)
-b += ct(850, YB + 17, "Coordination : la valeur patrimonialisée, mobilisée comme cadre, et le travail d’articulation qui l’actualise", 15, 600, GRIS)
+b += ct(850, YB + 17, "Coordination : les gestes et les dispositifs qui règlent les conditions dans lesquelles des contributions interdépendantes s’articulent", 15, 600, GRIS)
 
 YC, HEAD, CARD_H, CARD_G = YB + 56, 132, 92, 12
 COL_H = HEAD + 3 * CARD_H + 2 * CARD_G + 24
@@ -58,7 +58,7 @@ for i, m in enumerate(MODES):
     b += r(x, YC, CW, COL_H, m["clair"], m["trait"], 16, 2)
     b += t(x + CW / 2, YC + 30, m["dom"], 12.5, 700, m["trait"], extra=' letter-spacing="1.5"')
     b += ct(x + CW / 2, YC + 66, m["titre"], 21, 700, m["trait"], 1.2)
-    b += t(x + CW / 2, YC + 116, f"Critère des formes : {m['crit']}", 13.5, 400, GRIS)
+    b += t(x + CW / 2, YC + 116, f"Critère des modes : {m['crit']}", 13.5, 400, GRIS)
     relationnel = i == 1
     cw = CW - 24
     for j, (sur, nom, ex) in enumerate(m["formes"]):
@@ -83,7 +83,7 @@ for i, m in enumerate(MODES):
     b += t(x + CW / 2, YD + 120, m["ex"], 13, 400, GRIS, lh=1.4)
 
 YF = YD + 186 + 34
-b += t(40, YF, "Dans chaque dimension, les formes ne s’excluent pas ; les trois dimensions sont toujours présentes ensemble dans une situation de coordination.", 14, 400, INK, anc="start")
+b += t(40, YF, "Dans chaque dimension, les modes ne s’excluent pas ; les trois dimensions sont toujours présentes ensemble dans une situation de coordination.", 14, 400, INK, anc="start")
 b += t(40, YF + 24, "D’après M. Zacklad, Les trois dimensions de la coordination dans la STC (2026)", 13, 400, GRIS, anc="start")
 H = YF + 44
 svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family="{FONT}">'
