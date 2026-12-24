@@ -37,6 +37,19 @@ Choix de traduction : *œuvre* = **work** ; *dispositif* conservé en anglais ; 
 | dispositif d'information et de communication | information and communication dispositif | dispositivo de información y comunicación | *dispositif* conservé en anglais |
 | documentarisation ; ritualisation | documentarization ; ritualization | documentarización ; ritualización | |
 | métacommunication ; transmédiation | metacommunication ; transmediation | metacomunicación ; transmediación | |
+| valeur visée ; valeur effectuée | intended value ; effectuated value | | Ne pas dire *realized value* (confusion avec *realization*) ; 24 décembre 2026 |
+| visée reprise ; visée formulée | taken-up aim ; formulated aim | | 24 décembre 2026 |
+| monde constitué | constituted world | | Paire avec *constituent milieu* ; 24 décembre 2026 |
+| expérience de la valeur effectuée | experience of the effectuated value | | Dewey, *doing and undergoing* ; 24 décembre 2026 |
+| coopération procédurale / par le résultat attendu / exploratoire | procedural cooperation / cooperation by expected result / exploratory cooperation | | 24 décembre 2026 |
+| supervision, délégation, collégialité | supervision, delegation, collegiality | | 24 décembre 2026 |
+| coordination sensible, par typification, par conceptualisation | sensible coordination, coordination by typification, by conceptualization | | Correspond à *mutual awareness* (CSCW) ; 24 décembre 2026 |
+| agencement | arrangement | | Ne pas dire *assemblage* ; 24 décembre 2026 |
+| dimension poïétique / subjectivante / territorialisante | poietic / subjectivating / territorializing dimension | | 24 décembre 2026 |
+| lien interpersonnel / affiliatif / positionnel | interpersonal / affiliative / positional tie | | 24 décembre 2026 |
+| patrimonialisation | patrimonialization | | 24 décembre 2026 |
+| évaluateur | evaluator | | 24 décembre 2026 |
+| gradient d'explicitation ; gradient de couplage | explicitation gradient ; coupling gradient | | 24 décembre 2026 |
 
 ## Allemand, portugais, italien (traductions de travail, 8 novembre 2026)
 
