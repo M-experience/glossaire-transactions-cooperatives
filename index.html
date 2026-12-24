@@ -381,6 +381,7 @@ function appliquerLangue(){
   const illus = i => i && ({...i, titre:tr("illustration",i.fichier,"titre",i.titre), legende:tr("illustration",i.fichier,"legende",i.legende)});
   const concepts = clone(D0.concepts).map(c=>({...c,
     libelle:tr("concept",c.slug,"libelle",c.libelle), resume:tr("concept",c.slug,"resume",c.resume),
+    definition:(c.definition||[]).map(d=>d.est_courante ? {...d, texte:tr("definition",c.slug,"texte",d.texte), note:d.note ? tr("definition",c.slug,"note",d.note) : d.note} : d),
     concept_auteur:(c.concept_auteur||[]).map(a=>({...a, commentaire:tr("concept_auteur",`${c.slug}|${a.auteur?.slug}|${a.nature}`,"commentaire",a.commentaire)})),
     terme_ecarte:(c.terme_ecarte||[]).map(x=>({...x, raison:tr("terme_ecarte",x.id,"raison",x.raison)})),
     concept_illustration:(c.concept_illustration||[]).map(x=>({...x, illustration:illus(x.illustration)})),
@@ -1089,9 +1090,11 @@ function vueRecherche(q){
   const n = norm(q);
   const syn = c=>norm((c.concept_attribut||[]).find(a=>a.attribut==="synonymes")?.valeur||"");
   const res = D.concepts.filter(c=>norm(c.libelle).includes(n)||syn(c).includes(n)||norm(c.resume).includes(n));
-  res.sort((a,b)=>((norm(b.libelle).includes(n)||syn(b).includes(n)))-((norm(a.libelle).includes(n)||syn(a).includes(n))));
-  const rv = renvois(D.concepts.filter(c=>(c.terme_ecarte||[]).some(e=>e.date_ecart && norm(e.terme).includes(n))));
-  return `<h1>${t("recherche",{q:esc(q)})}</h1><ul class="resultats">${rv}${res.map(c=>`<li>${pastille(c.famille_slug)}${lien(c.slug)} <span class="note">${esc(D.famille[c.famille_slug]?.libelle)}</span><br><span class="com">${esc(c.resume)}</span></li>`).join("")||`<li>${t("aucun_resultat")}</li>`}</ul>`;
+  // libellé exact, puis début du libellé, puis libellé ou synonyme, puis résumé
+  const rang = c=>{ const l = norm(c.libelle); return l===n ? 0 : l.startsWith(n) ? 1 : (l.includes(n)||syn(c).includes(n)) ? 2 : 3; };
+  res.sort((a,b)=>rang(a)-rang(b));
+  const rv = renvois(D.concepts.map(c=>({...c, terme_ecarte:(c.terme_ecarte||[]).filter(e=>norm(e.terme).includes(n))})));
+  return `<h1>${t("recherche",{q:esc(q)})}</h1><ul class="resultats">${res.map(c=>`<li>${pastille(c.famille_slug)}${lien(c.slug)} <span class="note">${esc(D.famille[c.famille_slug]?.libelle)}</span><br><span class="com">${esc(c.resume)}</span></li>`).join("")||(rv?"":`<li>${t("aucun_resultat")}</li>`)}</ul>${rv?`<details class="versions"${res.length?"":" open"}><summary>${t("termes_ecartes")}</summary><ul class="resultats">${rv}</ul></details>`:""}`;
 }
 
 function router(){
