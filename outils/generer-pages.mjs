@@ -74,7 +74,8 @@ dl{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:6px 16px}dt{fo
 .rel h3{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:#5b6372;margin:14px 0 4px}.rel ul,.liste ul{margin:0;padding-left:18px}
 .bouton{display:inline-block;margin:18px 0;padding:9px 16px;border:1px solid #C4122C;border-radius:8px}
 footer{max-width:860px;margin:30px auto;padding:0 24px 30px;color:#5b6372;font-size:.85rem}
-.langues a{margin-right:10px}`;
+.langues a{margin-right:10px}
+a.lien-def{color:inherit;text-decoration:underline dotted 1px;text-decoration-color:#b9a0a4;text-underline-offset:3px}a.lien-def:hover{color:#C4122C}`;
 
 function gabarit(l, { titre, description, canonique, alt, jsonld, corps }) {
   return `<!DOCTYPE html>
@@ -117,11 +118,45 @@ function ecrire(rel, contenu) {
 // pages des concepts disparus ou renommés : on repart de zéro à chaque génération
 for (const l of LANGUES) fs.rmSync(path.join(RACINE, prefixe(l).slice(1), "concept"), { recursive: true, force: true });
 
+// Liens automatiques vers les concepts dans les résumés et définitions
+function creerLieur(concepts, libFr, urlDe){
+  const cle = s => s.toLowerCase().replace(/[’']/g,"'").split(/[\s\u00a0\-]+/).filter(Boolean).map(w=>w.replace(/(s|x)$/,"")).join(" ");
+  const echap = s => s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+  const table = new Map();
+  for(const c of concepts){
+    if(c.famille_slug==="pole-gradient" || c.statut==="ecarte") continue;
+    const attrs = c.concept_attribut || c.attributs || [];
+    if(attrs.some(a=>a.attribut==="lien_auto" && /^non/i.test(a.valeur||""))) continue;
+    const syn = (attrs.find(a=>a.attribut==="synonymes")?.valeur||"").split(/[,;]/);
+    for(const t of [c.libelle, libFr(c.slug), ...syn]){
+      const s = (t||"").trim(); if(s.length < 4) continue;
+      const k = cle(s); if(!table.has(k)) table.set(k, {slug:c.slug, terme:s});
+    }
+  }
+  const termes = [...table.values()].map(x=>x.terme).sort((a,b)=>b.length-a.length);
+  if(!termes.length) return (texte)=>esc(texte);
+  const motif = termes.map(s=>s.split(/[\s\u00a0\-]+/).filter(Boolean).map(w=>echap(w.replace(/(s|x)$/i,"")).replace(/['’]/g,"['’]")+"(?:s|x)?").join("[\\s\\u00a0\\-]+")).join("|");
+  const re = new RegExp(`(?<![\\p{L}\\p{N}])(?:${motif})(?![\\p{L}\\p{N}])`, "giu");
+  return (texte, courant, resumeDe)=>{
+    if(!texte) return "";
+    const vus = new Set([courant]); let h = "", i = 0;
+    for(const m of texte.matchAll(re)){
+      const x = table.get(cle(m[0])); if(!x || vus.has(x.slug)) continue;
+      vus.add(x.slug);
+      const titre = resumeDe ? resumeDe(x.slug) : "";
+      h += esc(texte.slice(i, m.index)) + `<a class="lien-def" href="${urlDe(x.slug)}"${titre?` title="${esc(titre)}"`:""}>${esc(m[0])}</a>`;
+      i = m.index + m[0].length;
+    }
+    return h + esc(texte.slice(i));
+  };
+}
+const libFrDe = Object.fromEntries(concepts.map(c => [c.slug, c.libelle]));
 let n = 0;
 const urls = [];
 for (const l of LANGUES) {
   const { fam, cs, parSlug, rels } = donnees(l);
   const lien = slug => (parSlug[slug] ? `<a href="${urlConcept(l, slug)}">${esc(parSlug[slug].libelle)}</a>` : esc(slug));
+  const lier = creerLieur(cs, s => libFrDe[s], s => urlConcept(l, s));
   for (const c of cs) {
     const def = (c.definition || []).filter(d => d.est_courante).sort((a, b) => b.version - a.version)[0];
     const defTexte = def ? (l === "fr" ? def.texte : TRAD[l][`definition|${c.slug}|texte`] ?? def.texte) : null;
@@ -134,9 +169,9 @@ for (const l of LANGUES) {
     let corps = `<p class="fil"><a href="${urlListe(l)}">${esc(t(l, "nav_concepts"))}</a> › ${esc(f?.libelle ?? "")}</p>
 <h1>${esc(c.libelle)}</h1>
 <span class="statut">${esc(t(l, c.statut))}</span>`;
-    if (c.resume) corps += `\n<div class="resume"><p>${esc(c.resume)}</p></div>`;
-    if (defTexte) corps += `\n<h2>${esc(t(l, "definition"))}</h2>\n<div class="def"><p>${esc(defTexte)}</p></div>`;
-    const attrs = c.attributs.filter(a => !["lien", "aussi_dans", "aussi_sous", "attr_sous", "configuration", "rang_bloc", "en_tete", "cote"].includes(a.attribut));
+    if (c.resume) corps += `\n<div class="resume"><p>${lier(c.resume, c.slug)}</p></div>`;
+    if (defTexte) corps += `\n<h2>${esc(t(l, "definition"))}</h2>\n<div class="def"><p>${lier(defTexte, c.slug)}</p></div>`;
+    const attrs = c.attributs.filter(a => !["lien", "aussi_dans", "aussi_sous", "attr_sous", "configuration", "rang_bloc", "en_tete", "cote", "lien_auto"].includes(a.attribut));
     if (attrs.length) corps += `\n<h2>${esc(t(l, "caracteristiques"))}</h2>\n<dl>` + attrs.map(a => `<dt>${esc(t(l, "attr_" + a.attribut))}</dt><dd>${esc(a.valeur).replace(/\n/g, "<br>")}</dd>`).join("") + `</dl>`;
     const g = Object.entries(groupes);
     if (g.length) corps += `\n<h2>${esc(t(l, "relations"))}</h2>\n<div class="rel">` + g.map(([lab, sl]) => `<h3>${esc(lab)}</h3><ul>${[...new Set(sl)].map(s => `<li>${lien(s)}</li>`).join("")}</ul>`).join("") + `</div>`;

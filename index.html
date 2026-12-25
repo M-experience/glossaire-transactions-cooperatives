@@ -79,6 +79,8 @@ li.renvoi{color:#55606e;font-size:.95em;list-style:none}
 .rel li{margin:2px 0}
 .com{color:var(--gris);font-size:13px}
 .encadre{background:#fff;border:1px solid var(--ligne);border-radius:8px;padding:14px 16px;margin-bottom:16px}
+a.lien-def{color:inherit;text-decoration:underline dotted 1px;text-decoration-color:#b9a0a4;text-underline-offset:3px}a.lien-def:hover{color:var(--rouge);text-decoration-color:var(--rouge)}
+.bascule-liens{display:inline-flex;gap:6px;align-items:center;font-size:12px;color:var(--gris);margin:-6px 0 12px;cursor:pointer}
 .encadre h3{margin:0 0 8px;font-size:16px}
 #mini,#graphe{background:#fff;border:1px solid var(--ligne);border-radius:8px}
 #mini{height:380px}
@@ -434,6 +436,47 @@ async function charger(){
 const esc = s => (s??"").replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const classeStatut = s => s==="stabilisé"?"stabilise":s==="en discussion"?"discussion":"provisoire";
 const badge = s => `<span class="statut ${classeStatut(s)}">${esc(tStatut(s))}</span>`;
+// Liens automatiques vers les concepts dans les résumés et définitions
+function creerLieur(concepts, libFr, urlDe){
+  const cle = s => s.toLowerCase().replace(/[’']/g,"'").split(/[\s\u00a0\-]+/).filter(Boolean).map(w=>w.replace(/(s|x)$/,"")).join(" ");
+  const echap = s => s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+  const table = new Map();
+  for(const c of concepts){
+    if(c.famille_slug==="pole-gradient" || c.statut==="ecarte") continue;
+    const attrs = c.concept_attribut || c.attributs || [];
+    if(attrs.some(a=>a.attribut==="lien_auto" && /^non/i.test(a.valeur||""))) continue;
+    const syn = (attrs.find(a=>a.attribut==="synonymes")?.valeur||"").split(/[,;]/);
+    for(const t of [c.libelle, libFr(c.slug), ...syn]){
+      const s = (t||"").trim(); if(s.length < 4) continue;
+      const k = cle(s); if(!table.has(k)) table.set(k, {slug:c.slug, terme:s});
+    }
+  }
+  const termes = [...table.values()].map(x=>x.terme).sort((a,b)=>b.length-a.length);
+  if(!termes.length) return (texte)=>esc(texte);
+  const motif = termes.map(s=>s.split(/[\s\u00a0\-]+/).filter(Boolean).map(w=>echap(w.replace(/(s|x)$/i,"")).replace(/['’]/g,"['’]")+"(?:s|x)?").join("[\\s\\u00a0\\-]+")).join("|");
+  const re = new RegExp(`(?<![\\p{L}\\p{N}])(?:${motif})(?![\\p{L}\\p{N}])`, "giu");
+  return (texte, courant, resumeDe)=>{
+    if(!texte) return "";
+    const vus = new Set([courant]); let h = "", i = 0;
+    for(const m of texte.matchAll(re)){
+      const x = table.get(cle(m[0])); if(!x || vus.has(x.slug)) continue;
+      vus.add(x.slug);
+      const titre = resumeDe ? resumeDe(x.slug) : "";
+      h += esc(texte.slice(i, m.index)) + `<a class="lien-def" href="${urlDe(x.slug)}"${titre?` title="${esc(titre)}"`:""}>${esc(m[0])}</a>`;
+      i = m.index + m[0].length;
+    }
+    return h + esc(texte.slice(i));
+  };
+}
+const LIB_LIENS = {fr:"Liens vers les autres concepts", en:"Links to other concepts", es:"Enlaces a otros conceptos", de:"Links zu anderen Begriffen", pt:"Ligações para outros conceitos", it:"Collegamenti ad altri concetti"};
+let LIENS_DEF = (()=>{ try{ return localStorage.getItem("liens-def")!=="non"; }catch(e){ return true; } })();
+let LIEUR = null, LIEUR_LANG = null;
+function lier(texte, courant){
+  if(!LIENS_DEF) return esc(texte);
+  if(!LIEUR || LIEUR_LANG!==LANG){ const fr = Object.fromEntries((D0.concepts||[]).map(c=>[c.slug,c.libelle])); LIEUR = creerLieur(D.concepts, s=>fr[s], s=>`#/concept/${s}`); LIEUR_LANG = LANG; }
+  const court = s=>{ const r = D.parSlug[s]?.resume||""; return r.length>220 ? r.slice(0,217)+"…" : r; };
+  return LIEUR(texte, courant, court);
+}
 const lien = slug => { const c = D.parSlug[slug]; return c ? `<a href="#/concept/${slug}">${esc(c.libelle)}</a>` : esc(slug); };
 const TYPES_PARENT = ["pole_de","sous_type_de","composante_de","position_narrative_de","face_de"];
 function parent(slug){
@@ -901,15 +944,16 @@ function vueConcept(slug){
   let h = `<div class="fil"><a href="#/concepts">${t("nav_concepts")}</a> › ${pastille(c.famille_slug)}<a href="#/famille/${c.famille_slug}">${esc(f?.libelle)}</a>${asc.length?`<br>${t("remonter")} ${asc.map(lien).join(" › ")} › <b>${esc(c.libelle)}</b>`:""}</div>
   <div class="fiche"><div>
   <h1>${esc(c.libelle)}</h1>${badge(c.statut)}`;
-  if(c.resume) h += `<div class="resume">${esc(c.resume)}</div>${(c.definition||[]).length ? "" : `<p class="note">${t("resume_note")}</p>`}`;
+  if(c.resume) h += `<div class="resume">${lier(c.resume, slug)}</div>${(c.definition||[]).length ? "" : `<p class="note">${t("resume_note")}</p>`}`;
+  if(c.resume || defs.length) h += `<label class="bascule-liens"><input type="checkbox" id="bascule-liens" ${LIENS_DEF?"checked":""}> ${LIB_LIENS[LANG]||LIB_LIENS.fr}</label>`;
   const defC = defs.find(d=>d.est_courante) || defs[0];
   if(defC){
-    h += `<h2>${t("definition")}</h2><div class="encadre"><p>${esc(defC.texte)}</p><p class="note">${t("version",{v:defC.version,d:esc(defC.date_version)})}${defC.est_courante?" · "+t("version_courante"):""}${defC.note?" · "+esc(defC.note):""}</p></div>`;
+    h += `<h2>${t("definition")}</h2><div class="encadre"><p>${lier(defC.texte, slug)}</p><p class="note">${t("version",{v:defC.version,d:esc(defC.date_version)})}${defC.est_courante?" · "+t("version_courante"):""}${defC.note?" · "+esc(defC.note):""}</p></div>`;
     const autres = defs.filter(d=>d!==defC);
     if(autres.length) h += `<details class="versions"><summary>${t("versions_anterieures")} (${autres.length})</summary>` + autres.map(d=>`<div class="encadre"><p>${esc(d.texte)}</p><p class="note">${t("version",{v:d.version,d:esc(d.date_version)})}${d.note?" · "+esc(d.note):""}</p></div>`).join("") + `</details>`;
   }
   h += structureConcept(slug);
-  const attrs = (c.concept_attribut||[]).filter(a=>!["lien","aussi_dans","aussi_sous","attr_sous","configuration","rang_bloc","en_tete","cote"].includes(a.attribut));
+  const attrs = (c.concept_attribut||[]).filter(a=>!["lien","aussi_dans","aussi_sous","attr_sous","configuration","rang_bloc","en_tete","cote","lien_auto"].includes(a.attribut));
   if(attrs.length) h += `<h2>${t("caracteristiques")}</h2><dl class="attributs">` + attrs.map(a=>`<dt>${t("attr_"+a.attribut)}</dt><dd>${valeurAttribut(a)}</dd>`).join("") + `</dl>`;
   if(c.famille_slug==="configuration") h += `<p class="note"><a href="#/configurations">${t("cfg_voir")}</a></p>`;
   if(["organisation","dimensions-de-l-organisation"].includes(slug)) h += tableauDimensionsOrganisation();
@@ -1166,6 +1210,7 @@ document.getElementById("recherche").addEventListener("input", e=>{
   location.hash = q ? `#/recherche/${encodeURIComponent(q)}` : "#/concepts";
 });
 window.addEventListener("hashchange", router);
+document.addEventListener("change", e=>{ if(e.target && e.target.id==="bascule-liens"){ LIENS_DEF = e.target.checked; try{ localStorage.setItem("liens-def", LIENS_DEF?"oui":"non"); }catch(x){} const y = scrollY; router(); scrollTo(0,y); } });
 document.addEventListener("click", e=>{
   const im = e.target.closest("[data-zoom]"); const v = document.getElementById("visionneuse");
   if(im){ v.querySelector("img").src = im.dataset.zoom; v.querySelector("p").textContent = im.dataset.titre; v.hidden = false; return; }
