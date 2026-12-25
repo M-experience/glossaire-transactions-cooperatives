@@ -28,8 +28,8 @@ b += t(40, 98, "Une boucle en cinq moments, du monde constitué au monde constit
 
 YA, HA, YB, HB, YC, HC = 130, 232, 446, 372, 902, 200
 b += carte(40, YA, 620, HA, "1. Valeur visée", [
-    "visée reprise du monde constitué :", "cadre habilitant et contraignant,",
-    "adapté au préalable ou chemin faisant ;", "ou visée formulée à l’engagement"])
+    "une part reprise du monde constitué", "et une part formulée à l’engagement,",
+    "combinées en proportions variables ;", "toute reprise est actualisée"])
 b += carte(840, YA, 620, HA, "2. Performance", [
     "accomplissement collectif", "deux faces : réalisation et réception",
     "trois processus indissociables : création,", "subjectivation, territorialisation"], "#f1eef9", DISP, 3, DISP)

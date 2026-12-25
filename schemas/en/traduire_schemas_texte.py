@@ -119,10 +119,10 @@ D’après M. Zacklad, typologie des configurations institutionnelles (version 9
 La performance transforme la valeur visée en valeur effectuée|Performance transforms intended value into effectuated value
 Une boucle en cinq moments, du monde constitué au monde constitué|A loop in five moments, from constituted world to constituted world
 1. Valeur visée|1. Intended value
-visée reprise du monde constitué :|aim taken up from the constituted world:
-cadre habilitant et contraignant,|an enabling and constraining frame,
-adapté au préalable ou chemin faisant ;|adapted beforehand or along the way;
-ou visée formulée à l’engagement|or aim formulated during commitment
+une part reprise du monde constitué|a part taken up from the constituted world
+et une part formulée à l’engagement,|and a part formulated during commitment,
+combinées en proportions variables ;|combined in varying proportions;
+toute reprise est actualisée|every taking-up is updated
 2. Performance|2. Performance
 accomplissement collectif|collective accomplishment
 deux faces : réalisation et réception|two faces: realization and reception
