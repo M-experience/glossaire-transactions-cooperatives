@@ -80,6 +80,7 @@ li.renvoi{color:#55606e;font-size:.95em;list-style:none}
 .rel li{margin:2px 0}
 .com{color:var(--gris);font-size:13px}
 .encadre{background:#fff;border:1px solid var(--ligne);border-radius:8px;padding:14px 16px;margin-bottom:16px}
+.lien-liste-haut{margin:0 0 18px}.lien-liste-haut a{display:inline-block;background:var(--rouge);color:#fff;font-weight:600;padding:9px 16px;border-radius:8px}.lien-liste-haut a:hover{text-decoration:none;opacity:.9}
 a.lien-def{color:inherit;text-decoration:underline dotted 1px;text-decoration-color:#b9a0a4;text-underline-offset:3px}a.lien-def:hover{color:var(--rouge);text-decoration-color:var(--rouge)}
 .bascule-liens{display:inline-flex;gap:6px;align-items:center;font-size:12px;color:var(--gris);margin:-6px 0 12px;cursor:pointer}
 .encadre h3{margin:0 0 8px;font-size:16px}
@@ -1212,7 +1213,7 @@ function router(){
   else if(v==="schemas"){ el.innerHTML = vueSchemas(); el.querySelectorAll("[data-ancre]").forEach(a=>a.onclick=e=>{ e.preventDefault(); document.getElementById(a.dataset.ancre).scrollIntoView({behavior:"smooth"}); }); }
   else if(v==="famille") el.innerHTML = vueFamille(arg);
   else if(v==="recherche") el.innerHTML = vueRecherche(arg);
-  else if(v==="concepts"){ el.innerHTML = vueAccueil(); brancherAccueil(); }
+  else if(v==="concepts"){ const LL = {fr:"Liste alphabétique de tous les concepts", en:"Alphabetical list of all concepts", es:"Lista alfabética de todos los conceptos", de:"Alphabetische Liste aller Begriffe", pt:"Lista alfabética de todos os conceitos", it:"Elenco alfabetico di tutti i concetti"}; el.innerHTML = `<p class="lien-liste-haut"><a href="${LANG==="fr"?"":"/"+LANG}/concepts/">→ ${LL[LANG]||LL.fr}</a></p>` + vueAccueil(); brancherAccueil(); }
   else el.innerHTML = vuePresentation();
 }
 
