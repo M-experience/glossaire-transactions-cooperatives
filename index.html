@@ -1213,7 +1213,7 @@ function router(){
   else if(v==="schemas"){ el.innerHTML = vueSchemas(); el.querySelectorAll("[data-ancre]").forEach(a=>a.onclick=e=>{ e.preventDefault(); document.getElementById(a.dataset.ancre).scrollIntoView({behavior:"smooth"}); }); }
   else if(v==="famille") el.innerHTML = vueFamille(arg);
   else if(v==="recherche") el.innerHTML = vueRecherche(arg);
-  else if(v==="concepts"){ const LL = {fr:"Liste alphabétique de tous les concepts", en:"Alphabetical list of all concepts", es:"Lista alfabética de todos los conceptos", de:"Alphabetische Liste aller Begriffe", pt:"Lista alfabética de todos os conceitos", it:"Elenco alfabetico di tutti i concetti"}; el.innerHTML = `<p class="lien-liste-haut"><a href="${LANG==="fr"?"":"/"+LANG}/concepts/">→ ${LL[LANG]||LL.fr}</a></p>` + vueAccueil(); brancherAccueil(); }
+  else if(v==="concepts"){ const LL = {fr:"Liste complète des concepts, par famille", en:"Complete list of concepts, by family", es:"Lista completa de los conceptos, por familia", de:"Vollständige Liste der Begriffe, nach Familie", pt:"Lista completa dos conceitos, por família", it:"Elenco completo dei concetti, per famiglia"}; el.innerHTML = `<p class="lien-liste-haut"><a href="${LANG==="fr"?"":"/"+LANG}/concepts/">→ ${LL[LANG]||LL.fr}</a></p>` + vueAccueil(); brancherAccueil(); }
   else el.innerHTML = vuePresentation();
 }
 
