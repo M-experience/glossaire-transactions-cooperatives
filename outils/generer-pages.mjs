@@ -101,7 +101,7 @@ ${alt}
 <main>
 ${corps}
 </main>
-<footer>${esc(t(l, "pied"))} · <a href="${urlListe(l)}">${esc(PLUS[l].tous)}</a></footer>
+<footer>${esc(t(l, "pied"))} · <a href="${urlListe(l)}">${esc(PLUS[l].tous)}</a><br><small>${esc(t(l, "pied_ia"))}</small></footer>
 <script src="/compteur.js" data-auto defer></script>
 </body>
 </html>
