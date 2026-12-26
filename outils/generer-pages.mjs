@@ -109,7 +109,7 @@ ${corps}
 }
 
 const ensemble = l => ({ "@type": "DefinedTermSet", "@id": `${urlListe(l)}#glossaire`, name: t(l, "titre_long"), url: urlListe(l), inLanguage: l,
-  author: { "@type": "Person", name: "Manuel Zacklad", affiliation: { "@type": "Organization", name: "Cnam, Dicen-IDF" } } });
+  author: { "@type": "Person", name: "Manuel Zacklad", affiliation: { "@type": "Organization", name: "Cnam, Dicen" } } });
 
 function ecrire(rel, contenu) {
   const f = path.join(RACINE, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, contenu);
