@@ -30,6 +30,7 @@ body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--encre);backgrou
 a{color:var(--rouge);text-decoration:none}
 a:hover{text-decoration:underline}
 header{background:#fff;border-bottom:3px solid var(--rouge)}
+.retour{position:fixed;left:18px;bottom:22px;z-index:50;width:44px;height:44px;border-radius:50%;border:1px solid var(--ligne);background:#fff;color:var(--rouge);font-size:22px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12)}.retour:hover{background:var(--rouge);color:#fff;border-color:var(--rouge)}
 .bandeau{max-width:1180px;margin:0 auto;padding:18px 24px;display:flex;gap:24px;align-items:center;flex-wrap:wrap}
 .titre{font-family:"Source Serif 4",Georgia,serif;font-size:22px;font-weight:600;color:var(--encre)}
 .titre small{display:block;font-family:Inter,sans-serif;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--rouge)}
@@ -219,6 +220,7 @@ dl.attributs dd{margin:0}
     </nav>
   </div>
 </header>
+<button id="retour" class="retour" type="button" hidden aria-label="Retour" title="Retour">←</button>
 <div id="avert-trad" class="avert-trad" hidden></div>
 <main id="vue"><div class="intro-statique">
 <h1>Glossaire de la Sémiotique des Transactions Coopératives (STC)</h1>
@@ -1175,8 +1177,16 @@ function vueRecherche(q){
   return `<h1>${t("recherche",{q:esc(q)})}</h1><ul class="resultats">${res.map(c=>`<li>${pastille(c.famille_slug)}${lien(c.slug)} <span class="note">${esc(D.famille[c.famille_slug]?.libelle)}</span><br><span class="com">${esc(c.resume)}</span></li>`).join("")||(rv?"":`<li>${t("aucun_resultat")}</li>`)}</ul>${rv?`<details class="versions"${res.length?"":" open"}><summary>${t("termes_ecartes")}</summary><ul class="resultats">${rv}</ul></details>`:""}`;
 }
 
+let PREMIER_ROUTAGE = true;
+function majRetour(){
+  let i = history.state && typeof history.state.i === "number" ? history.state.i : null;
+  if(i === null){ let m = 0; try{ m = +sessionStorage.getItem("hist-max") || 0; }catch(e){} i = PREMIER_ROUTAGE ? 0 : m + 1; try{ history.replaceState({i}, ""); sessionStorage.setItem("hist-max", String(i)); }catch(e){} }
+  else { try{ const m = +sessionStorage.getItem("hist-max") || 0; if(i > m) sessionStorage.setItem("hist-max", String(i)); }catch(e){} }
+  const b = document.getElementById("retour"); if(b){ b.hidden = !(i > 0); b.title = b.ariaLabel = ({fr:"Retour",en:"Back",es:"Volver",de:"Zurück",pt:"Voltar",it:"Indietro"})[LANG] || "Retour"; }
+}
 function router(){
   const h = decodeURIComponent(location.hash.replace(/^#\/?/,""));
+  majRetour(); PREMIER_ROUTAGE = false;
   if(window.compterVisite){ const lg = new URLSearchParams(location.search).get("lang"); compterVisite("/" + (lg ? `?lang=${lg}` : "") + (location.hash || "#/")); }
   const [v, arg] = [h.split("/")[0], h.split("/").slice(1).join("/")];
   const el = document.getElementById("vue");
@@ -1210,6 +1220,7 @@ document.getElementById("recherche").addEventListener("input", e=>{
   location.hash = q ? `#/recherche/${encodeURIComponent(q)}` : "#/concepts";
 });
 window.addEventListener("hashchange", router);
+document.getElementById("retour").addEventListener("click", ()=>history.back());
 document.addEventListener("change", e=>{ if(e.target && e.target.id==="bascule-liens"){ LIENS_DEF = e.target.checked; try{ localStorage.setItem("liens-def", LIENS_DEF?"oui":"non"); }catch(x){} const y = scrollY; router(); scrollTo(0,y); } });
 document.addEventListener("click", e=>{
   const im = e.target.closest("[data-zoom]"); const v = document.getElementById("visionneuse");
