@@ -1154,7 +1154,8 @@ function initGraphe(focus){
   else setTimeout(()=>cadrer(cy.nodes(), 30), 50);
 }
 function vueReferences(){
-  let h = `<h1>${t("references")}</h1><ul class="resultats">`;
+  const PUB = {fr:"La plupart des textes sur la STC sont rassemblés sur le site des publications de Manuel Zacklad :", en:"Most of the texts on the STC are gathered on Manuel Zacklad's publications website:", es:"La mayoría de los textos sobre la STC están reunidos en el sitio de publicaciones de Manuel Zacklad:", de:"Die meisten Texte zur STC sind auf der Publikationsseite von Manuel Zacklad versammelt:", pt:"A maior parte dos textos sobre a STC está reunida no sítio de publicações de Manuel Zacklad:", it:"La maggior parte dei testi sulla STC è raccolta sul sito delle pubblicazioni di Manuel Zacklad:"};
+  let h = `<h1>${t("references")}</h1><p class="intro">${PUB[LANG]||PUB.fr} <a href="https://publications.zacklad.org/" target="_blank" rel="noopener">publications.zacklad.org</a></p><ul class="resultats">`;
   for(const r of D.references){
     const cs = D.concepts.filter(c=>c.concept_reference?.some(x=>x.reference?.cle===r.cle)).sort(triConcepts);
     const liste = cs.map(c=>lien(c.slug)).join(", ");
