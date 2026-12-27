@@ -57,7 +57,7 @@ dl dd{margin:4px 0 0 0;color:var(--encre)}
 
 <div class="cadre">
 <div class="boutons">
-<button onclick="appliquer(0)" id="b0">Délégation par spécification</button>
+<button onclick="appliquer(0)" id="b0">Délégation par le résultat</button>
 <button onclick="appliquer(1)" id="b1">Coopération exploratoire</button>
 <button onclick="appliquer(2)" id="b2">Prompt typifié</button>
 <button onclick="appliquer(3)" id="b3">Relance réflexe</button>
@@ -120,7 +120,7 @@ dl dd{margin:4px 0 0 0;color:var(--encre)}
 
 <h2>Les cinq répartitions des contributions</h2>
 <dl>
-<dt>Délégation par spécification</dt>
+<dt>Délégation par le résultat</dt>
 <dd>Répartition dans laquelle l'organisme assure seul tous les moments de la réalisation du prompt, de la problématisation à la composition, et confie à l'agent une tâche entièrement spécifiée ; l'agent n'intervient que par ses opérations. Elle suppose une valeur visée et des critères de réussite fixés d'avance ; la qualité du résultat dépend entièrement de la spécification.</dd>
 <dt>Coopération exploratoire</dt>
 <dd>Répartition dans laquelle l'organisme et l'agent contribuent ensemble à la problématisation, à la projection du résultat, à la spécification et à la composition du prompt, sans que la procédure ni le résultat soient fixés d'avance ; la valuation reste à l'organisme. Le problème lui-même se construit dans la conversation opératoire.</dd>
@@ -137,7 +137,7 @@ dl dd{margin:4px 0 0 0;color:var(--encre)}
 <script>
 const N=['dec','per','pro','val','prj','spe','com','ope'];
 const S=[
-{m:{dec:'o',per:'o',pro:'o',val:'o',prj:'o',spe:'o',com:'o',ope:'a'},a:['ll','lh','top','rh','rl'],sc:null,c:"Délégation par spécification : l'organisme assure seul tous les moments jusqu'à la composition du prompt et confie à l'agent une tâche entièrement spécifiée."},
+{m:{dec:'o',per:'o',pro:'o',val:'o',prj:'o',spe:'o',com:'o',ope:'a'},a:['ll','lh','top','rh','rl'],sc:null,c:"Délégation par le résultat : l'organisme assure seul tous les moments jusqu'à la composition du prompt et confie à l'agent une tâche entièrement spécifiée."},
 {m:{dec:'o',per:'o',pro:'s',val:'o',prj:'s',spe:'s',com:'s',ope:'a'},a:['ll','lh','top','rh','rl'],sc:null,c:"Coopération exploratoire : problématisation, projection, spécification et composition sont partagées ; la valuation reste à l'organisme."},
 {m:{dec:'o',per:'o',pro:'-',val:'-',prj:'-',spe:'-',com:'o',ope:'a'},a:['ll','scp','rl'],sc:['scp','#0F6E56'],c:"Prompt typifié : la situation, reconnue comme relevant d'un type connu, appelle un prompt déjà constitué ; le sommet de l'échelle n'est pas parcouru."},
 {m:{dec:'o',per:'-',pro:'-',val:'-',prj:'-',spe:'-',com:'-',ope:'a'},a:['scs'],sc:['scs','#0F6E56'],c:"Relance réflexe : l'organisme réagit directement à l'artefact produit, par un schème incorporé."},
