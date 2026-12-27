@@ -30,7 +30,7 @@ body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--encre);backgrou
 a{color:var(--rouge);text-decoration:none}
 a:hover{text-decoration:underline}
 header{background:#fff;border-bottom:3px solid var(--rouge)}
-.retour{position:absolute;left:-18px;top:23px;z-index:5;width:30px;height:30px;margin:0;border-radius:50%;border:1px solid var(--ligne);background:#fff;color:var(--rouge);font-size:16px;line-height:1;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.1)}.retour:hover{background:var(--rouge);color:#fff;border-color:var(--rouge)}
+.retour{position:absolute;left:-18px;top:23px;z-index:5;width:30px;height:30px;margin:0;border-radius:50%;border:1px solid var(--ligne);background:#fff;color:var(--rouge);font-size:16px;line-height:1;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.1)}.retour:hover{background:var(--rouge);color:#fff;border-color:var(--rouge)}.avancer{top:59px}
 .bandeau{max-width:1180px;margin:0 auto;padding:18px 24px;display:flex;gap:24px;align-items:center;flex-wrap:wrap}
 .titre{font-family:"Source Serif 4",Georgia,serif;font-size:22px;font-weight:600;color:var(--encre)}
 .titre small{display:block;font-family:Inter,sans-serif;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--rouge)}
@@ -223,7 +223,7 @@ dl.attributs dd{margin:0}
   </div>
 </header>
 <div id="avert-trad" class="avert-trad" hidden></div>
-<main id="vue"><button id="retour" class="retour" type="button" hidden aria-label="Retour" title="Retour">←</button><div class="intro-statique">
+<main id="vue"><button id="retour" class="retour" type="button" hidden aria-label="Retour" title="Retour">←</button><button id="avancer" class="retour avancer" type="button" hidden aria-label="Avancer" title="Avancer">→</button><div class="intro-statique">
 <h1>Glossaire de la Sémiotique des Transactions Coopératives (STC)</h1>
 <p>La Sémiotique des Transactions Coopératives (STC), développée par Manuel Zacklad (Cnam, Dicen), est une théorie de l'action collective en sciences de l'information et de la communication. Elle analyse les transactions coopératives, la coopération et la coordination, le rôle des artefacts médiateurs, des dispositifs et des conversations, ainsi que les organisations et les configurations institutionnelles. Ce glossaire relationnel présente les concepts de la STC, leurs définitions et leurs relations.</p>
 <p>Notions principales : <a href="/concept/transaction-cooperative/">Transaction coopérative</a> · <a href="/concept/situation-transactionnelle/">Situation transactionnelle</a> · <a href="/concept/cooperation/">Coopération</a> · <a href="/concept/coordination/">Coordination</a> · <a href="/concept/dimensions-de-la-coordination/">Dimensions de la coordination</a> · <a href="/concept/organisation/">Organisation</a> · <a href="/concept/configuration-institutionnelle/">Configuration institutionnelle</a> · <a href="/concept/artefact-mediateur/">Artefact médiateur</a> · <a href="/concept/dimensions-de-l-artefact/">Dimensions de l'artefact médiateur</a> · <a href="/concept/dispositif/">Dispositif</a> · <a href="/concept/conversation/">Conversation</a> · <a href="/concept/geste/">Geste</a> · <a href="/concept/communication/">Communication</a> · <a href="/concept/semiose-praxeologique/">Sémiose praxéologique</a> · <a href="/concept/self/">Self</a>.</p>
@@ -1180,15 +1180,27 @@ function vueRecherche(q){
 }
 
 let PREMIER_ROUTAGE = true;
-function majRetour(){
-  let i = history.state && typeof history.state.i === "number" ? history.state.i : null;
-  if(i === null){ let m = 0; try{ m = +sessionStorage.getItem("hist-max") || 0; }catch(e){} i = PREMIER_ROUTAGE ? 0 : m + 1; try{ history.replaceState({i}, ""); sessionStorage.setItem("hist-max", String(i)); }catch(e){} }
-  else { try{ const m = +sessionStorage.getItem("hist-max") || 0; if(i > m) sessionStorage.setItem("hist-max", String(i)); }catch(e){} }
-  const b = document.getElementById("retour"); if(b){ b.hidden = !(i > 0); document.body.classList.toggle("avec-retour", i > 0); b.title = b.ariaLabel = ({fr:"Retour",en:"Back",es:"Volver",de:"Zurück",pt:"Voltar",it:"Indietro"})[LANG] || "Retour"; }
+function navGlossaire(lang, initial){
+  var L = ({fr:["Retour","Avancer"],en:["Back","Forward"],es:["Volver","Avanzar"],de:["Zurück","Vorwärts"],pt:["Voltar","Avançar"],it:["Indietro","Avanti"]})[lang] || ["Retour","Avancer"];
+  var i = 0, max = 0;
+  try{
+    var ss = sessionStorage, st = history.state, cur = +ss.getItem("nav-cur") || 0; max = +ss.getItem("nav-max") || 0;
+    if(st && typeof st.nav === "number"){ i = st.nav; }
+    else {
+      var interne = !initial; try{ if(initial && document.referrer && new URL(document.referrer).host === location.host) interne = true; }catch(e){}
+      i = interne ? cur + 1 : 0; max = i;
+      history.replaceState(Object.assign({}, st || {}, {nav:i}), ""); ss.setItem("nav-max", String(max));
+    }
+    if(i > max){ max = i; ss.setItem("nav-max", String(max)); }
+    ss.setItem("nav-cur", String(i));
+  }catch(e){}
+  var b = document.getElementById("retour"), f = document.getElementById("avancer");
+  if(b){ b.hidden = !(i > 0); b.title = L[0]; b.setAttribute("aria-label", L[0]); }
+  if(f){ f.hidden = !(i < max); f.title = L[1]; f.setAttribute("aria-label", L[1]); }
 }
 function router(){
   const h = decodeURIComponent(location.hash.replace(/^#\/?/,""));
-  majRetour(); PREMIER_ROUTAGE = false;
+  navGlossaire(LANG, PREMIER_ROUTAGE); PREMIER_ROUTAGE = false;
   if(window.compterVisite){ const lg = new URLSearchParams(location.search).get("lang"); compterVisite("/" + (lg ? `?lang=${lg}` : "") + (location.hash || "#/")); }
   const [v, arg] = [h.split("/")[0], h.split("/").slice(1).join("/")];
   const el = document.getElementById("vue");
@@ -1224,7 +1236,9 @@ document.getElementById("recherche").addEventListener("input", e=>{
 window.addEventListener("hashchange", router);
 const BOUTON_RETOUR = document.getElementById("retour");
 BOUTON_RETOUR.addEventListener("click", ()=>history.back());
-new MutationObserver(()=>{ const v = document.getElementById("vue"); if(v && v.firstChild !== BOUTON_RETOUR) v.prepend(BOUTON_RETOUR); }).observe(document.getElementById("vue"), {childList:true});
+const BOUTON_AVANCER = document.getElementById("avancer");
+BOUTON_AVANCER.addEventListener("click", ()=>history.forward());
+new MutationObserver(()=>{ const v = document.getElementById("vue"); if(v && v.firstChild !== BOUTON_RETOUR) v.prepend(BOUTON_RETOUR, BOUTON_AVANCER); }).observe(document.getElementById("vue"), {childList:true});
 document.addEventListener("change", e=>{ if(e.target && e.target.id==="bascule-liens"){ LIENS_DEF = e.target.checked; try{ localStorage.setItem("liens-def", LIENS_DEF?"oui":"non"); }catch(x){} const y = scrollY; router(); scrollTo(0,y); } });
 document.addEventListener("click", e=>{
   const im = e.target.closest("[data-zoom]"); const v = document.getElementById("visionneuse");
