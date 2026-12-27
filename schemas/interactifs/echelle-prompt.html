@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>La réalisation d'un prompt : une échelle à trois raisons - Glossaire de la STC</title>
-<meta name="description" content="Schéma interactif : l'échelle de décision de Rasmussen adaptée à la réalisation d'un prompt, avec cinq répartitions des contributions entre organisme et agent (théorie de la coopération agentique).">
+<meta name="description" content="Schéma interactif : l'échelle de décision de Rasmussen adaptée à la réalisation d'un prompt, avec six répartitions des contributions entre organisme et agent (théorie de la coopération agentique).">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -33,6 +33,7 @@ h2{font-size:21px;margin:32px 0 10px}
 svg text{font-family:Inter,system-ui,sans-serif}
 .t{font-size:14px;font-weight:500}
 .ts{font-size:12px;fill:#5b6372}
+.ex{font-size:10.5px;font-style:italic;opacity:.85}
 .org rect{fill:#E1F5EE;stroke:#0F6E56}.org text{fill:#085041}
 .age rect{fill:#EEEDFE;stroke:#534AB7}.age text{fill:#3C3489}
 .par rect{fill:#FAEEDA;stroke:#854F0B}.par text{fill:#633806}
@@ -59,13 +60,14 @@ dl dd{margin:4px 0 0 0;color:var(--encre)}
 <div class="boutons">
 <button onclick="appliquer(0)" id="b0">Délégation par le résultat</button>
 <button onclick="appliquer(1)" id="b1">Coopération exploratoire</button>
+<button onclick="appliquer(5)" id="b5">Tâche typifiée</button>
 <button onclick="appliquer(2)" id="b2">Prompt typifié</button>
 <button onclick="appliquer(3)" id="b3">Relance réflexe</button>
 <button onclick="appliquer(4)" id="b4">Agent autonome</button>
 </div>
 <svg width="100%" viewBox="0 0 680 490" role="img" aria-labelledby="st sd">
 <title id="st">Échelle de réalisation d'un prompt</title>
-<desc id="sd">Huit moments disposés en échelle sur trois bandes : raison conceptuelle en haut, pratique au milieu, sensible en bas, avec deux raccourcis et une boucle de reprise par l'organisme.</desc>
+<desc id="sd">Huit moments, illustrés par la rédaction d’un compte rendu de réunion, disposés en échelle sur trois bandes : raison conceptuelle en haut, pratique au milieu, sensible en bas, avec trois raccourcis et une boucle de reprise par l'organisme.</desc>
 <defs><marker id="fleche" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
 <rect x="20" y="28" width="640" height="156" rx="8" fill="#f1f1ee"/>
 <rect x="20" y="192" width="640" height="136" rx="8" fill="#f5f5f2"/>
@@ -76,20 +78,22 @@ dl dd{margin:4px 0 0 0;color:var(--encre)}
 <g id="a-ll"><line x1="125" y1="368" x2="125" y2="276" class="arr" marker-end="url(#fleche)"/></g>
 <g id="a-lh"><line x1="125" y1="228" x2="125" y2="166" class="arr" marker-end="url(#fleche)"/></g>
 <g id="a-top"><path d="M125 118 L125 62 L253 62" class="arr" marker-end="url(#fleche)"/><path d="M425 62 L555 62 L555 118" class="arr" marker-end="url(#fleche)"/></g>
-<g id="a-rh"><line x1="555" y1="166" x2="555" y2="203" class="arr" marker-end="url(#fleche)"/><line x1="555" y1="251" x2="555" y2="266" class="arr" marker-end="url(#fleche)"/></g>
+<g id="a-rh1"><line x1="555" y1="166" x2="555" y2="203" class="arr" marker-end="url(#fleche)"/></g>
+<g id="a-rh2"><line x1="555" y1="251" x2="555" y2="266" class="arr" marker-end="url(#fleche)"/></g>
 <g id="a-rl"><line x1="555" y1="314" x2="555" y2="368" class="arr" marker-end="url(#fleche)"/></g>
+<g id="a-sct"><line id="l-sct" x1="212" y1="244" x2="468" y2="228" stroke="#888780" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#fleche)"/></g>
 <g id="a-scp"><line id="l-scp" x1="212" y1="256" x2="468" y2="290" stroke="#888780" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#fleche)"/></g>
 <g id="a-scs"><line id="l-scs" x1="212" y1="400" x2="468" y2="400" stroke="#888780" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#fleche)"/></g>
 <path d="M555 416 L555 454 L28 454 L28 252 L38 252" fill="none" stroke="#888780" stroke-width="0.8" marker-end="url(#fleche)"/>
 <text class="ts" x="340" y="474" text-anchor="middle">Reprise par l'organisme : valeur effectuée</text>
-<g id="n-dec" class="org"><rect x="40" y="370" width="170" height="44" rx="8" stroke-width="0.8"/><text class="t" x="125" y="392" text-anchor="middle" dominant-baseline="central">Déclencher</text></g>
-<g id="n-per" class="org"><rect x="40" y="230" width="170" height="44" rx="8" stroke-width="0.8"/><text class="t" x="125" y="252" text-anchor="middle" dominant-baseline="central">Percevoir, typifier</text></g>
-<g id="n-pro" class="org"><rect x="40" y="120" width="170" height="44" rx="8" stroke-width="0.8"/><text class="t" x="125" y="142" text-anchor="middle" dominant-baseline="central">Problématiser</text></g>
-<g id="n-val" class="org"><rect x="255" y="40" width="170" height="44" rx="8" stroke-width="0.8"/><text class="t" x="340" y="62" text-anchor="middle" dominant-baseline="central">Valuer</text></g>
-<g id="n-prj" class="org"><rect x="470" y="120" width="170" height="44" rx="8" stroke-width="0.8"/><text class="t" x="555" y="142" text-anchor="middle" dominant-baseline="central">Projeter le résultat</text></g>
-<g id="n-spe" class="org"><rect x="470" y="205" width="170" height="44" rx="8" stroke-width="0.8"/><text class="t" x="555" y="227" text-anchor="middle" dominant-baseline="central">Spécifier la tâche</text></g>
-<g id="n-com" class="org"><rect x="470" y="268" width="170" height="44" rx="8" stroke-width="0.8"/><text class="t" x="555" y="290" text-anchor="middle" dominant-baseline="central">Composer le prompt</text></g>
-<g id="n-ope" class="age"><rect x="470" y="370" width="170" height="44" rx="8" stroke-width="0.8"/><text class="t" x="555" y="392" text-anchor="middle" dominant-baseline="central">Opérations</text></g>
+<g id="n-dec" class="org"><rect x="40" y="370" width="170" height="44" rx="8" stroke-width="0.8"/><text class="t" x="125" y="387" text-anchor="middle" dominant-baseline="central">Déclencher</text><text class="ex" x="125" y="403" text-anchor="middle" dominant-baseline="central">une réunion vient de finir</text></g>
+<g id="n-per" class="org"><rect x="40" y="230" width="170" height="44" rx="8" stroke-width="0.8"/><text class="t" x="125" y="247" text-anchor="middle" dominant-baseline="central">Percevoir, typifier</text><text class="ex" x="125" y="263" text-anchor="middle" dominant-baseline="central">« c’est un compte rendu »</text></g>
+<g id="n-pro" class="org"><rect x="40" y="120" width="170" height="44" rx="8" stroke-width="0.8"/><text class="t" x="125" y="137" text-anchor="middle" dominant-baseline="central">Problématiser</text><text class="ex" x="125" y="153" text-anchor="middle" dominant-baseline="central">que faut-il en retenir ?</text></g>
+<g id="n-val" class="org"><rect x="255" y="40" width="170" height="44" rx="8" stroke-width="0.8"/><text class="t" x="340" y="57" text-anchor="middle" dominant-baseline="central">Valuer</text><text class="ex" x="340" y="73" text-anchor="middle" dominant-baseline="central">un CR utile aux absents</text></g>
+<g id="n-prj" class="org"><rect x="470" y="120" width="170" height="44" rx="8" stroke-width="0.8"/><text class="t" x="555" y="137" text-anchor="middle" dominant-baseline="central">Projeter le résultat</text><text class="ex" x="555" y="153" text-anchor="middle" dominant-baseline="central">2 pages, décisions en tête</text></g>
+<g id="n-spe" class="org"><rect x="470" y="205" width="170" height="44" rx="8" stroke-width="0.8"/><text class="t" x="555" y="222" text-anchor="middle" dominant-baseline="central">Spécifier la tâche</text><text class="ex" x="555" y="238" text-anchor="middle" dominant-baseline="central">notes jointes, plan, ton</text></g>
+<g id="n-com" class="org"><rect x="470" y="268" width="170" height="44" rx="8" stroke-width="0.8"/><text class="t" x="555" y="285" text-anchor="middle" dominant-baseline="central">Composer le prompt</text><text class="ex" x="555" y="301" text-anchor="middle" dominant-baseline="central">« Rédige le CR à partir… »</text></g>
+<g id="n-ope" class="age"><rect x="470" y="370" width="170" height="44" rx="8" stroke-width="0.8"/><text class="t" x="555" y="387" text-anchor="middle" dominant-baseline="central">Opérations</text><text class="ex" x="555" y="403" text-anchor="middle" dominant-baseline="central">génération du texte</text></g>
 </svg>
 <div class="legende">
 <span><svg width="16" height="16"><rect x="1" y="1" width="14" height="14" rx="3" fill="#E1F5EE" stroke="#0F6E56"/></svg>Organisme</span>
@@ -97,6 +101,7 @@ dl dd{margin:4px 0 0 0;color:var(--encre)}
 <span><svg width="16" height="16"><rect x="1.5" y="1.5" width="13" height="13" rx="3" fill="#FAEEDA" stroke="#854F0B" stroke-width="2" stroke-dasharray="3 2"/></svg>Partagé</span>
 <span><svg width="16" height="16" style="opacity:.3"><rect x="1" y="1" width="14" height="14" rx="3" fill="#F1EFE8" stroke="#888780"/></svg>Non mobilisé</span>
 </div>
+<p class="note">En italique dans les cases : un exemple, la rédaction d’un compte rendu de réunion.</p>
 <p id="cap"></p>
 </div>
 
@@ -116,14 +121,16 @@ dl dd{margin:4px 0 0 0;color:var(--encre)}
 <tr><td>Opérations</td><td>-</td><td>Du côté de l'agent : production de l'artefact sans actualisation d'un schème incorporé</td></tr>
 <tr><td>Reprise</td><td>Sensible</td><td>L'organisme éprouve l'artefact produit : c'est le moment de la valeur effectuée</td></tr>
 </table>
-<p class="note">Le raccourci par la raison pratique passe directement d'une situation typifiée à un prompt déjà constitué ; le raccourci par la raison sensible passe directement d'une réaction en situation à une relance, portée par un schème incorporé.</p>
+<p class="note">Deux raccourcis passent par la raison pratique : d'une situation typifiée à une spécification déjà constituée (tâche typifiée), ou directement à un prompt déjà constitué (prompt typifié) ; le raccourci par la raison sensible passe directement d'une réaction en situation à une relance, portée par un schème incorporé.</p>
 
-<h2>Les cinq répartitions des contributions</h2>
+<h2>Les six répartitions des contributions</h2>
 <dl>
 <dt>Délégation par le résultat</dt>
 <dd>Répartition dans laquelle l'organisme assure seul tous les moments de la réalisation du prompt, de la problématisation à la composition, et confie à l'agent une tâche entièrement spécifiée ; l'agent n'intervient que par ses opérations. Elle suppose une valeur visée et des critères de réussite fixés d'avance ; la qualité du résultat dépend entièrement de la spécification.</dd>
 <dt>Coopération exploratoire</dt>
 <dd>Répartition dans laquelle l'organisme et l'agent contribuent ensemble à la problématisation, à la projection du résultat, à la spécification et à la composition du prompt, sans que la procédure ni le résultat soient fixés d'avance ; la valuation reste à l'organisme. Le problème lui-même se construit dans la conversation opératoire.</dd>
+<dt>Tâche typifiée</dt>
+<dd>Répartition dans laquelle l'organisme reconnaît la situation comme relevant d'un type connu et reprend une spécification déjà constituée pour ce type de situation (gabarit de tâche, cahier des charges type), sans repasser par la problématisation, la valuation ni la projection du résultat ; il compose ensuite le prompt à neuf. Elle se distingue du prompt typifié, où la composition elle-même est reprise.</dd>
 <dt>Prompt typifié</dt>
 <dd>Répartition dans laquelle l'organisme reconnaît la situation comme relevant d'un type connu et mobilise un prompt déjà constitué pour ce type de situation, sans repasser par la problématisation ni par la valuation. Le prompt typifié est un artefact capacitant : une valeur effectuée naguère qui redevient valeur visée.</dd>
 <dt>Relance réflexe</dt>
@@ -137,13 +144,14 @@ dl dd{margin:4px 0 0 0;color:var(--encre)}
 <script>
 const N=['dec','per','pro','val','prj','spe','com','ope'];
 const S=[
-{m:{dec:'o',per:'o',pro:'o',val:'o',prj:'o',spe:'o',com:'o',ope:'a'},a:['ll','lh','top','rh','rl'],sc:null,c:"Délégation par le résultat : l'organisme assure seul tous les moments jusqu'à la composition du prompt et confie à l'agent une tâche entièrement spécifiée."},
-{m:{dec:'o',per:'o',pro:'s',val:'o',prj:'s',spe:'s',com:'s',ope:'a'},a:['ll','lh','top','rh','rl'],sc:null,c:"Coopération exploratoire : problématisation, projection, spécification et composition sont partagées ; la valuation reste à l'organisme."},
+{m:{dec:'o',per:'o',pro:'o',val:'o',prj:'o',spe:'o',com:'o',ope:'a'},a:['ll','lh','top','rh1','rh2','rl'],sc:null,c:"Délégation par le résultat : l'organisme assure seul tous les moments jusqu'à la composition du prompt et confie à l'agent une tâche entièrement spécifiée."},
+{m:{dec:'o',per:'o',pro:'s',val:'o',prj:'s',spe:'s',com:'s',ope:'a'},a:['ll','lh','top','rh1','rh2','rl'],sc:null,c:"Coopération exploratoire : problématisation, projection, spécification et composition sont partagées ; la valuation reste à l'organisme."},
 {m:{dec:'o',per:'o',pro:'-',val:'-',prj:'-',spe:'-',com:'o',ope:'a'},a:['ll','scp','rl'],sc:['scp','#0F6E56'],c:"Prompt typifié : la situation, reconnue comme relevant d'un type connu, appelle un prompt déjà constitué ; le sommet de l'échelle n'est pas parcouru."},
 {m:{dec:'o',per:'-',pro:'-',val:'-',prj:'-',spe:'-',com:'-',ope:'a'},a:['scs'],sc:['scs','#0F6E56'],c:"Relance réflexe : l'organisme réagit directement à l'artefact produit, par un schème incorporé."},
-{m:{dec:'a',per:'a',pro:'-',val:'o',prj:'-',spe:'-',com:'a',ope:'a'},a:['ll','scp','rl'],sc:['scp','#534AB7'],c:"Agent autonome : l'agent typifie l'événement et compose ses prompts par la raison pratique ; l'organisme fixe la valeur visée en amont et reprend le résultat."}
+{m:{dec:'a',per:'a',pro:'-',val:'o',prj:'-',spe:'-',com:'a',ope:'a'},a:['ll','scp','rl'],sc:['scp','#534AB7'],c:"Agent autonome : l'agent typifie l'événement et compose ses prompts par la raison pratique ; l'organisme fixe la valeur visée en amont et reprend le résultat."},
+{m:{dec:'o',per:'o',pro:'-',val:'-',prj:'-',spe:'o',com:'o',ope:'a'},a:['ll','sct','rh2','rl'],sc:['sct','#0F6E56'],c:"Tâche typifiée : la situation, reconnue comme relevant d'un type connu, appelle une spécification déjà constituée (gabarit, cahier des charges type) ; l'organisme compose le prompt à neuf."}
 ];
-const TOUS=['ll','lh','top','rh','rl','scp','scs'];
+const TOUS=['ll','lh','top','rh1','rh2','rl','sct','scp','scs'];
 const CL={o:'org',a:'age',s:'par','-':'non'};
 function appliquer(i){
 const s=S[i];
@@ -151,10 +159,10 @@ N.forEach(n=>{const g=document.getElementById('n-'+n),r=g.querySelector('rect'),
 g.setAttribute('class',CL[v]);g.style.opacity=v==='-'?0.3:1;
 r.setAttribute('stroke-dasharray',v==='s'?'6 4':'none');r.setAttribute('stroke-width',v==='s'?'2':'0.8');});
 TOUS.forEach(k=>{document.getElementById('a-'+k).style.opacity=s.a.includes(k)?1:0.15;});
-['scp','scs'].forEach(k=>document.getElementById('l-'+k).setAttribute('stroke','#888780'));
+['sct','scp','scs'].forEach(k=>document.getElementById('l-'+k).setAttribute('stroke','#888780'));
 if(s.sc)document.getElementById('l-'+s.sc[0]).setAttribute('stroke',s.sc[1]);
 document.getElementById('cap').textContent=s.c;
-for(let j=0;j<5;j++)document.getElementById('b'+j).classList.toggle('actif',j===i);
+for(let j=0;j<6;j++)document.getElementById('b'+j).classList.toggle('actif',j===i);
 }
 appliquer(0);
 </script>
