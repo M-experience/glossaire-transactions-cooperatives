@@ -39,6 +39,11 @@ svg text{font-family:Inter,system-ui,sans-serif}
 .age rect{fill:#EEEDFE;stroke:#534AB7}.age text{fill:#3C3489}
 .par rect{fill:#FAEEDA;stroke:#854F0B}.par text{fill:#633806}
 .non rect{fill:#F1EFE8;stroke:#888780}.non text{fill:#444441}
+.rsen rect{fill:#FBE9DA;stroke:#B4581E}.rsen text{fill:#7A3A10}
+.rpra rect{fill:#E2ECF8;stroke:#2F5E9E}.rpra text{fill:#1E3F6E}
+.rcon rect{fill:#F6E3EC;stroke:#A0335F}.rcon text{fill:#6E1F40}
+.branche{font-size:12px;font-weight:600;letter-spacing:.04em;fill:#5b6372}
+#leg-r{display:none}
 .arr{stroke:#888780;stroke-width:1.5;fill:none}
 table{border-collapse:collapse;width:100%;background:#fff;font-size:14px}
 th,td{border:1px solid var(--ligne);padding:9px 10px;vertical-align:top;text-align:left}
@@ -55,10 +60,11 @@ dl dd{margin:4px 0 0 0;color:var(--encre)}
 </div></header>
 <main>
 <h1>La réalisation d'un prompt : une échelle à trois raisons</h1>
-<p class="intro">L'échelle de décision de Rasmussen, adaptée à la réalisation d'un prompt, situe les contributions de l'organisme et de l'agent dans la coopération agentique. Ses trois niveaux correspondent aux trois raisons de la STC : le parcours complet par le sommet relève de la raison conceptuelle, le raccourci par les règles de la raison pratique, le raccourci par les automatismes de la raison sensible. Choisissez une répartition des contributions.</p>
+<p class="intro">L'échelle de décision de Jens Rasmussen, conçue pour décrire l'activité des opérateurs qui supervisent des processus industriels, se lit comme un V renversé : une branche d'analyse de la situation, un sommet où sont évalués les buts, une branche de préparation de l'action. Des raccourcis relient les deux branches quand la situation est familière. Rasmussen y distingue trois niveaux de contrôle de l'activité : habiletés, règles et connaissances. L'échelle, adaptée à la réalisation d'un prompt, situe les contributions de l'organisme et de l'agent dans la coopération agentique. Ses trois niveaux correspondent aux trois raisons de la STC : le parcours complet par le sommet relève de la raison conceptuelle, le raccourci par les règles de la raison pratique, le raccourci par les automatismes de la raison sensible. Choisissez une répartition des contributions.</p>
 
 <div class="cadre">
 <div class="boutons">
+<button onclick="appliquer(6)" id="b6">Les trois raisons</button>
 <button onclick="appliquer(0)" id="b0">Délégation par le résultat</button>
 <button onclick="appliquer(1)" id="b1">Coopération exploratoire</button>
 <button onclick="appliquer(5)" id="b5">Tâche typifiée</button>
@@ -66,13 +72,15 @@ dl dd{margin:4px 0 0 0;color:var(--encre)}
 <button onclick="appliquer(3)" id="b3">Relance réflexe</button>
 <button onclick="appliquer(4)" id="b4">Agent autonome</button>
 </div>
-<svg width="100%" viewBox="0 0 680 490" role="img" aria-labelledby="st sd">
+<svg width="100%" viewBox="-28 0 736 490" role="img" aria-labelledby="st sd">
 <title id="st">Échelle de réalisation d'un prompt</title>
 <desc id="sd">Huit moments, illustrés par la rédaction d’un compte rendu de réunion, disposés en échelle sur trois bandes : raison conceptuelle en haut, pratique au milieu, sensible en bas, avec trois raccourcis et une boucle de reprise par l'organisme.</desc>
 <defs><marker id="fleche" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
 <rect x="20" y="28" width="640" height="156" rx="8" fill="#f1f1ee"/>
 <rect x="20" y="192" width="640" height="136" rx="8" fill="#f5f5f2"/>
 <rect x="20" y="336" width="640" height="100" rx="8" fill="#f8f8f6"/>
+<text class="branche" transform="translate(4 240) rotate(-90)" text-anchor="middle">ANALYSE DE LA SITUATION</text>
+<text class="branche" transform="translate(676 240) rotate(90)" text-anchor="middle">PRÉPARATION DE L’ACTION</text>
 <text class="ts" x="340" y="150" text-anchor="middle">Raison conceptuelle</text>
 <text class="ts" x="340" y="215" text-anchor="middle">Raison pratique</text>
 <text class="ts" x="340" y="352" text-anchor="middle">Raison sensible</text>
@@ -96,7 +104,8 @@ dl dd{margin:4px 0 0 0;color:var(--encre)}
 <g id="n-com" class="org"><rect x="470" y="268" width="170" height="44" rx="8" stroke-width="0.8"/><text class="t" x="555" y="285" text-anchor="middle" dominant-baseline="central">Composer le prompt</text><text class="ex" x="555" y="301" text-anchor="middle" dominant-baseline="central">« Rédige le CR à partir… »</text></g>
 <g id="n-ope" class="age"><rect x="470" y="370" width="170" height="44" rx="8" stroke-width="0.8"/><text class="t" x="555" y="387" text-anchor="middle" dominant-baseline="central">Opérations</text><text class="ex" x="555" y="403" text-anchor="middle" dominant-baseline="central">génération du texte</text></g>
 </svg>
-<div class="legende">
+<div class="legende" id="leg-r"><span><svg width="16" height="16"><rect x="1" y="1" width="14" height="14" rx="3" fill="#FBE9DA" stroke="#B4581E"/></svg>Raison sensible</span><span><svg width="16" height="16"><rect x="1" y="1" width="14" height="14" rx="3" fill="#E2ECF8" stroke="#2F5E9E"/></svg>Raison pratique</span><span><svg width="16" height="16"><rect x="1" y="1" width="14" height="14" rx="3" fill="#F6E3EC" stroke="#A0335F"/></svg>Raison conceptuelle</span><span><svg width="16" height="16"><rect x="1" y="1" width="14" height="14" rx="3" fill="#EEEDFE" stroke="#534AB7"/></svg>Agent</span></div>
+<div class="legende" id="leg-c">
 <span><svg width="16" height="16"><rect x="1" y="1" width="14" height="14" rx="3" fill="#E1F5EE" stroke="#0F6E56"/></svg>Organisme</span>
 <span><svg width="16" height="16"><rect x="1" y="1" width="14" height="14" rx="3" fill="#EEEDFE" stroke="#534AB7"/></svg>Agent</span>
 <span><svg width="16" height="16"><rect x="1.5" y="1.5" width="13" height="13" rx="3" fill="#FAEEDA" stroke="#854F0B" stroke-width="2" stroke-dasharray="3 2"/></svg>Partagé</span>
@@ -151,9 +160,10 @@ const S=[
 {m:{dec:'o',per:'-',pro:'-',val:'-',prj:'-',spe:'-',com:'-',ope:'a'},a:['scs'],sc:['scs','#0F6E56'],c:"Relance réflexe : l'organisme réagit directement à l'artefact produit, par un schème incorporé."},
 {m:{dec:'a',per:'a',pro:'-',val:'o',prj:'-',spe:'-',com:'a',ope:'a'},a:['ll','scp','rl'],sc:['scp','#534AB7'],c:"Agent autonome : l'agent typifie l'événement et compose ses prompts par la raison pratique ; l'organisme fixe la valeur visée en amont et reprend le résultat."},
 {m:{dec:'o',per:'o',pro:'-',val:'-',prj:'-',spe:'o',com:'o',ope:'a'},a:['ll','sct','rh2','rl'],sc:['sct','#0F6E56'],c:"Tâche typifiée : la situation, reconnue comme relevant d'un type connu, appelle une spécification déjà constituée (gabarit, cahier des charges type) ; l'organisme compose le prompt à neuf."}
+,{m:{dec:'rs',per:'rp',pro:'rc',val:'rc',prj:'rc',spe:'rp',com:'rp',ope:'a'},a:['ll','lh','top','rh1','rh2','rl','sct','scp','scs'],sc:null,c:"Les trois raisons : la branche gauche analyse la situation, la branche droite prépare l'action ; le sommet relève de la raison conceptuelle, les raccourcis de la raison pratique et de la raison sensible."}
 ];
 const TOUS=['ll','lh','top','rh1','rh2','rl','sct','scp','scs'];
-const CL={o:'org',a:'age',s:'par','-':'non'};
+const CL={o:'org',a:'age',s:'par','-':'non',rs:'rsen',rp:'rpra',rc:'rcon'};
 function appliquer(i){
 const s=S[i];
 N.forEach(n=>{const g=document.getElementById('n-'+n),r=g.querySelector('rect'),v=s.m[n];
@@ -163,9 +173,10 @@ TOUS.forEach(k=>{document.getElementById('a-'+k).style.opacity=s.a.includes(k)?1
 ['sct','scp','scs'].forEach(k=>document.getElementById('l-'+k).setAttribute('stroke','#888780'));
 if(s.sc)document.getElementById('l-'+s.sc[0]).setAttribute('stroke',s.sc[1]);
 document.getElementById('cap').textContent=s.c;
-for(let j=0;j<6;j++)document.getElementById('b'+j).classList.toggle('actif',j===i);
+document.getElementById('leg-r').style.display=i===6?'flex':'none';document.getElementById('leg-c').style.display=i===6?'none':'flex';
+for(let j=0;j<7;j++)document.getElementById('b'+j).classList.toggle('actif',j===i);
 }
-appliquer(0);
+appliquer(6);
 </script>
 </body>
 </html>
