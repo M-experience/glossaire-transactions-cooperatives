@@ -32,7 +32,7 @@ h1,h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600}h1{font-size:2r
 dl{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:6px 16px}dt{font-weight:600;color:#5b6372}dd{margin:0}
 .rel h3{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:#5b6372;margin:14px 0 4px}.rel ul,.liste ul{margin:0;padding-left:18px}
 .bouton{display:inline-block;margin:18px 0;padding:9px 16px;border:1px solid #C4122C;border-radius:8px}
-.retour{position:fixed;left:14px;top:14px;z-index:50;width:44px;height:44px;border-radius:50%;border:1px solid #e3e5ea;background:#fff;color:#C4122C;font-size:22px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12)}.retour:hover{background:#C4122C;color:#fff}.retour[hidden]{display:none}@media (max-width:1300px){body.avec-retour header{padding-left:72px}}
+.retour{float:left;width:30px;height:30px;margin:-4px 12px 6px 0;border-radius:50%;border:1px solid #e3e5ea;background:#fff;color:#C4122C;font-size:16px;line-height:1;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.1)}.retour:hover{background:#C4122C;color:#fff}.retour[hidden]{display:none}
 footer{max-width:860px;margin:30px auto;padding:0 24px 30px;color:#5b6372;font-size:.85rem}
 .langues a{margin-right:10px}
 a.lien-def{color:inherit;text-decoration:underline dotted 1px;text-decoration-color:#b9a0a4;text-underline-offset:3px}a.lien-def:hover{color:#C4122C}</style>
@@ -41,6 +41,7 @@ a.lien-def{color:inherit;text-decoration:underline dotted 1px;text-decoration-co
 <body>
 <header><a href="https://transactions-cooperatives.zacklad.org/?lang=fr"><div class="st">Sémiotique des Transactions Coopératives</div><div class="ti">Glossaire de la STC</div></a></header>
 <main>
+<button id="retour" class="retour" type="button" hidden aria-label="Retour" title="Retour">←</button>
 <p class="fil"><a href="https://transactions-cooperatives.zacklad.org/concepts/">Concepts</a> › Notions fondamentales</p>
 <h1>Substrat</h1>
 <span class="statut">provisoire</span>
@@ -51,7 +52,6 @@ a.lien-def{color:inherit;text-decoration:underline dotted 1px;text-decoration-co
 <p class="langues"><a href="https://transactions-cooperatives.zacklad.org/en/concept/substrat/" hreflang="en">EN</a><a href="https://transactions-cooperatives.zacklad.org/es/concept/substrat/" hreflang="es">ES</a><a href="https://transactions-cooperatives.zacklad.org/de/concept/substrat/" hreflang="de">DE</a><a href="https://transactions-cooperatives.zacklad.org/pt/concept/substrat/" hreflang="pt">PT</a><a href="https://transactions-cooperatives.zacklad.org/it/concept/substrat/" hreflang="it">IT</a></p>
 </main>
 <footer>Manuel Zacklad · Cnam, Dicen · Glossaire en cours d'élaboration, version provisoire · <a href="https://transactions-cooperatives.zacklad.org/concepts/">Tous les concepts</a><br><small>Glossaire réalisé à l'aide de Claude (Anthropic) à partir des textes et des instructions de l'auteur.</small></footer>
-<button id="retour" class="retour" type="button" hidden aria-label="Retour" title="Retour">←</button>
 <script>(function(){var b=document.getElementById("retour");try{if(document.referrer&&new URL(document.referrer).host===location.host&&history.length>1){b.hidden=false;document.body.classList.add("avec-retour");}}catch(e){}b.onclick=function(){history.back();};})();</script>
 <script src="/compteur.js" data-auto defer></script>
 </body>
