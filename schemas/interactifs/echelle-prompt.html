@@ -60,13 +60,14 @@ dl dd{margin:4px 0 0 0;color:var(--encre)}
 </div></header>
 <main>
 <h1>La réalisation d'un prompt : une échelle à trois raisons</h1>
-<p class="intro">L'échelle de décision de Jens Rasmussen, conçue pour décrire l'activité des opérateurs qui supervisent des processus industriels, se lit comme un V renversé : une branche d'analyse de la situation, un sommet où sont évalués les buts, une branche de préparation de l'action. Des raccourcis relient les deux branches quand la situation est familière. Rasmussen y distingue trois niveaux de contrôle de l'activité : habiletés, règles et connaissances. L'échelle, adaptée à la réalisation d'un prompt, situe les contributions de l'organisme et de l'agent dans la coopération agentique. Ses trois niveaux correspondent aux trois raisons de la STC : le parcours complet par le sommet relève de la raison conceptuelle, le raccourci par les règles de la raison pratique, le raccourci par les automatismes de la raison sensible. Choisissez une répartition des contributions.</p>
+<p class="intro">L'échelle de décision de Jens Rasmussen, conçue pour décrire l'activité des opérateurs qui supervisent des processus industriels, se lit comme un V renversé : une branche d'analyse de la situation, un sommet où sont évalués les buts, une branche de préparation de l'action. Des raccourcis relient les deux branches quand la situation est familière. Rasmussen y distingue trois niveaux de contrôle de l'activité : habiletés, règles et connaissances. L'échelle, adaptée à la réalisation d'un prompt, situe les contributions de l'organisme et de l'agent dans la coopération agentique. Ses trois niveaux correspondent aux trois raisons de la STC : le parcours complet par le sommet relève de la raison conceptuelle, le raccourci par les règles de la raison pratique, le raccourci par les automatismes de la raison sensible. Choisissez une démarche de coopération ou un raccourci.</p>
 
 <div class="cadre">
 <div class="boutons">
 <button onclick="appliquer(6)" id="b6">Les trois raisons</button>
-<button onclick="appliquer(0)" id="b0">Délégation par le résultat</button>
-<button onclick="appliquer(1)" id="b1">Coopération exploratoire</button>
+<button onclick="appliquer(7)" id="b7">Démarche procédurale</button>
+<button onclick="appliquer(0)" id="b0">Démarche par le résultat attendu</button>
+<button onclick="appliquer(1)" id="b1">Démarche exploratoire</button>
 <button onclick="appliquer(5)" id="b5">Tâche typifiée</button>
 <button onclick="appliquer(2)" id="b2">Prompt typifié</button>
 <button onclick="appliquer(3)" id="b3">Relance réflexe</button>
@@ -90,11 +91,11 @@ dl dd{margin:4px 0 0 0;color:var(--encre)}
 <g id="a-rh1"><line x1="555" y1="166" x2="555" y2="203" class="arr" marker-end="url(#fleche)"/></g>
 <g id="a-rh2"><line x1="555" y1="251" x2="555" y2="266" class="arr" marker-end="url(#fleche)"/></g>
 <g id="a-rl"><line x1="555" y1="314" x2="555" y2="368" class="arr" marker-end="url(#fleche)"/></g>
-<g id="a-sct"><line id="l-sct" x1="212" y1="244" x2="468" y2="228" stroke="#888780" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#fleche)"/><text class="lab" x="330" y="254" text-anchor="middle">tâche typifiée : gabarit de compte rendu</text></g>
+<g id="a-sct"><line id="l-sct" x1="212" y1="244" x2="468" y2="228" stroke="#888780" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#fleche)"/><text id="lab-sct" class="lab" x="330" y="254" text-anchor="middle">tâche typifiée : gabarit de compte rendu</text></g>
 <g id="a-scp"><line id="l-scp" x1="212" y1="256" x2="468" y2="290" stroke="#888780" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#fleche)"/><text class="lab" x="300" y="298" text-anchor="middle">prompt typifié : prompt « CR » sauvegardé dans le chatbot</text></g>
 <g id="a-scs"><line id="l-scs" x1="212" y1="400" x2="468" y2="400" stroke="#888780" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#fleche)"/><text class="lab" x="340" y="392" text-anchor="middle">relance réflexe : « plus court »</text></g>
 <path d="M555 416 L555 454 L28 454 L28 252 L38 252" fill="none" stroke="#888780" stroke-width="0.8" marker-end="url(#fleche)"/>
-<text class="ts" x="340" y="474" text-anchor="middle">Reprise par l'organisme : valeur effectuée</text>
+<text id="t-rep" class="ts" x="340" y="474" text-anchor="middle">Reprise par l'organisme : valeur effectuée</text>
 <g id="n-dec" class="org"><rect x="40" y="370" width="170" height="44" rx="8" stroke-width="0.8"/><text class="t" x="125" y="387" text-anchor="middle" dominant-baseline="central">Déclencher</text><text class="ex" x="125" y="403" text-anchor="middle" dominant-baseline="central">une réunion vient de finir</text></g>
 <g id="n-per" class="org"><rect x="40" y="230" width="170" height="44" rx="8" stroke-width="0.8"/><text class="t" x="125" y="247" text-anchor="middle" dominant-baseline="central">Percevoir, typifier</text><text class="ex" x="125" y="263" text-anchor="middle" dominant-baseline="central">« c’est un compte rendu »</text></g>
 <g id="n-pro" class="org"><rect x="40" y="120" width="170" height="44" rx="8" stroke-width="0.8"/><text class="t" x="125" y="137" text-anchor="middle" dominant-baseline="central">Problématiser</text><text class="ex" x="125" y="153" text-anchor="middle" dominant-baseline="central">que faut-il en retenir ?</text></g>
@@ -135,9 +136,11 @@ dl dd{margin:4px 0 0 0;color:var(--encre)}
 
 <h2>Les six répartitions des contributions</h2>
 <dl>
-<dt>Délégation par le résultat</dt>
+<dt>Démarche procédurale</dt>
+<dd>Les étapes de la réalisation sont fixées à l'avance : l'organisme adresse à l'agent une suite de consignes, ou reprend une procédure inscrite dans une chaîne de prompts, et reprend le résultat de chaque étape. Parcours dominé par la typification ; mode relationnel : supervision.</dd>
+<dt>Démarche par le résultat attendu</dt>
 <dd>Répartition dans laquelle l'organisme assure seul tous les moments de la réalisation du prompt, de la problématisation à la composition, et confie à l'agent une tâche entièrement spécifiée ; l'agent n'intervient que par ses opérations. Elle suppose une valeur visée et des critères de réussite fixés d'avance ; la qualité du résultat dépend entièrement de la spécification.</dd>
-<dt>Coopération exploratoire</dt>
+<dt>Démarche exploratoire</dt>
 <dd>Répartition dans laquelle l'organisme et l'agent contribuent ensemble à la problématisation, à la projection du résultat, à la spécification et à la composition du prompt, sans que la procédure ni le résultat soient fixés d'avance ; la valuation reste à l'organisme. Le problème lui-même se construit dans la conversation opératoire.</dd>
 <dt>Tâche typifiée</dt>
 <dd>Répartition dans laquelle l'organisme reconnaît la situation comme relevant d'un type connu et reprend une spécification déjà constituée pour ce type de situation (gabarit de tâche, cahier des charges type), sans repasser par la problématisation, la valuation ni la projection du résultat ; il compose ensuite le prompt à neuf. Elle se distingue du prompt typifié, où la composition elle-même est reprise.</dd>
@@ -154,18 +157,21 @@ dl dd{margin:4px 0 0 0;color:var(--encre)}
 <script>
 const N=['dec','per','pro','val','prj','spe','com','ope'];
 const S=[
-{m:{dec:'o',per:'o',pro:'o',val:'o',prj:'o',spe:'o',com:'o',ope:'a'},a:['ll','lh','top','rh1','rh2','rl'],sc:null,c:"Délégation par le résultat : l'organisme assure seul tous les moments jusqu'à la composition du prompt et confie à l'agent une tâche entièrement spécifiée."},
-{m:{dec:'o',per:'o',pro:'s',val:'o',prj:'s',spe:'s',com:'s',ope:'a'},a:['ll','lh','top','rh1','rh2','rl'],sc:null,c:"Coopération exploratoire : problématisation, projection, spécification et composition sont partagées ; la valuation reste à l'organisme."},
+{m:{dec:'o',per:'o',pro:'o',val:'o',prj:'o',spe:'o',com:'o',ope:'a'},a:['ll','lh','top','rh1','rh2','rl'],sc:null,c:"Démarche par le résultat attendu : le résultat est fixé à l'avance ; l'organisme assure seul tous les moments jusqu'à la composition du prompt et confie à l'agent une tâche entièrement spécifiée (délégation opératoire).",ex:{com:"« Rédige un CR de 2 pages… »",ope:"rédaction du CR complet"},rep:"Reprise par l'organisme, à la réception : valeur effectuée"},
+{m:{dec:'o',per:'o',pro:'s',val:'o',prj:'s',spe:'s',com:'s',ope:'a'},a:['ll','lh','top','rh1','rh2','rl','scs'],sc:null,c:"Démarche exploratoire : ni la procédure ni le résultat ne sont fixés ; problématisation, projection, spécification et composition sont partagées, ponctuées de relances ; la valuation reste à l'organisme (collégialité agentique).",ex:{per:"« c'est une réunion à part »",pro:"« quoi retenir, pour qui ? »",val:"un CR utile aux absents",prj:"forme décidée en chemin",spe:"ajustée au fil des échanges",com:"propositions croisées",ope:"versions successives"},rep:"Reprise par l'organisme, en continu : valeur effectuée"},
 {m:{dec:'o',per:'o',pro:'-',val:'-',prj:'-',spe:'-',com:'o',ope:'a'},a:['ll','scp','rl'],sc:['scp','#0F6E56'],c:"Prompt typifié : la situation, reconnue comme relevant d'un type connu, appelle un prompt déjà constitué ; le sommet de l'échelle n'est pas parcouru."},
 {m:{dec:'o',per:'-',pro:'-',val:'-',prj:'-',spe:'-',com:'-',ope:'a'},a:['scs'],sc:['scs','#0F6E56'],c:"Relance réflexe : l'organisme réagit directement à l'artefact produit, par un schème incorporé."},
 {m:{dec:'a',per:'a',pro:'-',val:'o',prj:'-',spe:'-',com:'a',ope:'a'},a:['ll','scp','rl'],sc:['scp','#534AB7'],c:"Agent autonome : l'agent typifie l'événement et compose ses prompts par la raison pratique ; l'organisme fixe la valeur visée en amont et reprend le résultat."},
 {m:{dec:'o',per:'o',pro:'-',val:'-',prj:'-',spe:'o',com:'o',ope:'a'},a:['ll','sct','rh2','rl'],sc:['sct','#0F6E56'],c:"Tâche typifiée : la situation, reconnue comme relevant d'un type connu, appelle une spécification déjà constituée (gabarit, cahier des charges type) ; l'organisme compose le prompt à neuf."}
 ,{m:{dec:'rs',per:'rp',pro:'rc',val:'rc',prj:'rc',spe:'rp',com:'rp',ope:'a'},a:['ll','lh','top','rh1','rh2','rl','sct','scp','scs'],sc:null,c:"Les trois raisons : la branche gauche analyse la situation, la branche droite prépare l'action ; le sommet relève de la raison conceptuelle, les raccourcis de la raison pratique et de la raison sensible."}
+,{m:{dec:'o',per:'o',pro:'-',val:'-',prj:'-',spe:'o',com:'o',ope:'a'},a:['ll','sct','rh2','rl'],sc:['sct','#0F6E56'],c:"Démarche procédurale : les étapes sont fixées à l'avance ; la situation typifiée appelle une procédure connue, que l'organisme adresse à l'agent étape par étape en reprenant chacune (supervision).",ex:{per:"« un CR, comme d'habitude »",spe:"résumer, extraire, rédiger",com:"« Résume d'abord les notes »",ope:"une étape à la fois"},lab:"procédure typifiée : résumer, extraire, rédiger",rep:"Reprise par l'organisme, à chaque étape : valeur effectuée"}
 ];
 const TOUS=['ll','lh','top','rh1','rh2','rl','sct','scp','scs'];
 const CL={o:'org',a:'age',s:'par','-':'non',rs:'rsen',rp:'rpra',rc:'rcon'};
+const LAB0=document.getElementById('lab-sct').textContent,EX0={},REP0=document.getElementById('t-rep').textContent;N.forEach(n=>EX0[n]=document.querySelector('#n-'+n+' .ex').textContent);
 function appliquer(i){
 const s=S[i];
+N.forEach(n=>document.querySelector('#n-'+n+' .ex').textContent=(s.ex&&s.ex[n])||EX0[n]);document.getElementById('t-rep').textContent=s.rep||REP0;document.getElementById('lab-sct').textContent=s.lab||LAB0;
 N.forEach(n=>{const g=document.getElementById('n-'+n),r=g.querySelector('rect'),v=s.m[n];
 g.setAttribute('class',CL[v]);g.style.opacity=v==='-'?0.3:1;
 r.setAttribute('stroke-dasharray',v==='s'?'6 4':'none');r.setAttribute('stroke-width',v==='s'?'2':'0.8');});
@@ -174,7 +180,7 @@ TOUS.forEach(k=>{document.getElementById('a-'+k).style.opacity=s.a.includes(k)?1
 if(s.sc)document.getElementById('l-'+s.sc[0]).setAttribute('stroke',s.sc[1]);
 document.getElementById('cap').textContent=s.c;
 document.getElementById('leg-r').style.display=i===6?'flex':'none';document.getElementById('leg-c').style.display=i===6?'none':'flex';
-for(let j=0;j<7;j++)document.getElementById('b'+j).classList.toggle('actif',j===i);
+for(let j=0;j<8;j++)document.getElementById('b'+j).classList.toggle('actif',j===i);
 }
 appliquer(6);
 </script>
