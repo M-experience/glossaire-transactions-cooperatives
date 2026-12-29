@@ -24,19 +24,19 @@ def fleche(x, y1, y2, coul):
             f'<polygon points="{x - 6},{y2 - 10} {x + 6},{y2 - 10} {x},{y2}" fill="{coul}"/>')
 
 MODES = [
- dict(titre=["Coordination par l’accès", "spatio-temporel"], dom="MILIEU · TERRITORIALISATION", crit="partage du lieu et du temps",
+ dict(titre=["Coordination par l’accès", "spatio-temporel"], dom="FACE DE L’ŒUVRE · TRANSFORMATION POÏÉTIQUE", crit="partage du lieu et du temps",
       trait="#4f7a28", fond="#dcebc9", clair="#f0f6e8",
       formes=[("Même lieu, même temps", "Synchrone en présence", "face-à-face, réunion"),
               ("Même temps, sans partage du lieu", "Synchrone à distance", "téléphone, visiophonie, direct"),
               ("Échange différé", "Asynchrone", "textes, documents, messages, archives")],
       disp="Dispositif d’accès", ex=["lieux et salles, agendas, visiophonie,", "messageries, plateformes, espaces documentaires"]),
- dict(titre=["Coordination", "relationnelle"], dom="SELFS · SUBJECTIVATION", crit="qui conduit la réalisation, arbitre et en répond",
+ dict(titre=["Coordination", "relationnelle"], dom="FACE DES SELFS · TRANSFORMATION SUBJECTIVANTE", crit="qui conduit la réalisation, arbitre et en répond",
       trait="#b0413e", fond="#f6dcdc", clair="#fbeeee",
       formes=[("Le commanditaire conduit et arbitre", "Supervision", "contrat de travail"),
               ("Le réalisateur conduit et en répond", "Délégation", "contrat d’entreprise, mandat"),
               ("Les partenaires conduisent et arbitrent ensemble", "Collégialité", "pacte, charte, statuts coopératifs")],
       disp="Dispositif relationnel", ex=["liens interpersonnels, affiliatifs, positionnels :", "organigrammes, contrats, statuts, délégations"]),
- dict(titre=["Coordination", "cognitive"], dom="ARTEFACTS MÉDIATEURS", crit="registre de la sémiose cognitive",
+ dict(titre=["Coordination", "cognitive"], dom="FACE DU MILIEU · TRANSFORMATION TERRITORIALISANTE", crit="registre de la sémiose cognitive",
       trait="#2e5f92", fond="#d6e5f6", clair="#edf3fb",
       formes=[("Raison sensible", "Coordination sensible", "signaux, regards, rythme (awareness)"),
               ("Raison pratique", "Typification", "routines, check-lists, livrables"),
@@ -46,7 +46,7 @@ MODES = [
 
 W, X0, CW, G = 1700, 40, 510, 45
 b = t(40, 56, "Les trois dimensions de la coordination dans la STC", 28, 700, anc="start")
-b += t(40, 86, "Trois dimensions toujours présentes ensemble, neuf modes, un dispositif conversationnel", 17, 400, GRIS, anc="start")
+b += t(40, 86, "Trois dimensions toujours présentes ensemble, chacune face privilégiée d’une transformation constitutive ; neuf modes, un dispositif conversationnel", 17, 400, GRIS, anc="start")
 YB = 108
 b += r(40, YB, 1620, 34, "#efece6", "none", 8, 0)
 b += ct(850, YB + 17, "Coordination : les gestes et les dispositifs qui règlent les conditions dans lesquelles des contributions interdépendantes s’articulent", 15, 600, GRIS)

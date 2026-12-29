@@ -9,9 +9,9 @@ import html, re, sys
 T = {
 "coordination": ("schemas/coordination.svg", """
 Les trois dimensions de la coordination dans la STC|The three dimensions of coordination in the STC
-Trois dimensions toujours présentes ensemble, neuf modes, un dispositif conversationnel|Three dimensions always present together, nine modes, one conversational dispositif
+Trois dimensions toujours présentes ensemble, chacune face privilégiée d’une transformation constitutive ; neuf modes, un dispositif conversationnel|Three dimensions always present together, each the privileged face of a constitutive transformation; nine modes, one conversational dispositif
 Coordination : les gestes et les dispositifs qui règlent les conditions dans lesquelles des contributions interdépendantes s’articulent|Coordination: the gestures and dispositifs that regulate the conditions under which interdependent contributions are articulated
-MILIEU · TERRITORIALISATION|MILIEU · TERRITORIALIZATION
+FACE DE L’ŒUVRE · TRANSFORMATION POÏÉTIQUE|FACE OF THE WORK · POIETIC TRANSFORMATION
 Coordination par l’accès|Coordination by
 spatio-temporel|spatiotemporal access
 Critère des modes : partage du lieu et du temps|Criterion of the modes: whether place and time are shared
@@ -24,7 +24,7 @@ téléphone, visiophonie, direct|telephone, videoconference, live broadcast
 Échange différé|Deferred exchange
 Asynchrone|Asynchronous
 textes, documents, messages, archives|texts, documents, messages, archives
-SELFS · SUBJECTIVATION|SELVES · SUBJECTIVATION
+FACE DES SELFS · TRANSFORMATION SUBJECTIVANTE|FACE OF THE SELVES · SUBJECTIVATING TRANSFORMATION
 Coordination|Coordination
 relationnelle|(relational)
 Critère des modes : qui conduit la réalisation, arbitre et en répond|Criterion of the modes: who conducts, decides and answers for it
@@ -37,7 +37,7 @@ contrat d’entreprise, mandat|contract for services, mandate
 Les partenaires conduisent et arbitrent ensemble|The partners conduct and decide together
 Collégialité|Collegiality
 pacte, charte, statuts coopératifs|pact, charter, cooperative bylaws
-ARTEFACTS MÉDIATEURS|MEDIATING ARTIFACTS
+FACE DU MILIEU · TRANSFORMATION TERRITORIALISANTE|FACE OF THE MILIEU · TERRITORIALIZING TRANSFORMATION
 cognitive|(cognitive)
 Critère des modes : registre de la sémiose cognitive|Criterion of the modes: register of cognitive semiosis
 Raison sensible|Sensible reason
@@ -203,6 +203,76 @@ Gradient d’autorité : traverse les trois pôles, légitimé par l’organisat
 Gradient de valuation : traverse les trois pôles, de la valuation préalable à la valuation au bilan|Valuation gradient: traverses the three poles, from prior valuation to valuation at review
 Conversation|Conversation
 gestes et cadrage|gestures and framing
+"""),
+"typologie-cooperation": ("schemas/typologie-cooperation.svg", """
+La typologie de la coopération|The typology of cooperation
+Trois transformations, trois logiques de la valeur, trois régimes|Three transformations, three logics of value, three regimes
+Performance collective par laquelle des partenaires, partant du monde constitué,|Collective performance by which partners, starting from the constituted world,
+produisent de manière indissociable des œuvres, des selfs et un milieu|inseparably produce works, selves and a milieu
+SÉMIOSE PERFORMATIVE · CE QUE LA COOPÉRATION PRODUIT|PERFORMATIVE SEMIOSIS · WHAT COOPERATION PRODUCES
+Transformations constitutives de la coopération|Constitutive transformations of cooperation
+Toujours présentes ensemble, elles portent la valeur effectuée|Always present together, they carry the effected value
+Poïétique|Poietic
+l’œuvre|the work
+par la création|through creation
+artefacts porteurs de valeur|value-bearing artifacts
+Subjectivante|Subjectivating
+les selfs|the selves
+par la subjectivation|through subjectivation
+compétences, identités,|skills, identities,
+reconnaissance|recognition
+Territorialisante|Territorializing
+le milieu|the milieu
+par la territorialisation|through territorialization
+monde propre, habité et rendu|a world of one's own, inhabited and
+intelligible|made intelligible
+Monde constitué|Constituted world
+une fois sédimentée, la valeur effectuée devient le monde dont partent les coopérations suivantes|once sedimented, the effected value becomes the world from which later cooperations start
+NATURE DE LA VISÉE · TRANSVERSALES AUX TROIS TRANSFORMATIONS|NATURE OF THE AIM · TRANSVERSAL TO THE THREE TRANSFORMATIONS
+Logiques de la valeur|Logics of value
+Critère : la nature de la visée ; une coopération se décrit par sa dominante|Criterion: the nature of the aim; a cooperation is described by its dominant
+Immanente|Immanent
+valeur en acte|value in act
+la valeur est recherchée dans|value is sought in the
+l’accomplissement même|accomplishment itself
+rationalité par l’accomplissement|rationality by accomplishment
+Projective|Projective
+valeur attendue|expected value
+la valeur est anticipée dans un|value is anticipated in an
+résultat attendu|expected result
+rationalité par la finalité|rationality by finality
+Exploratoire|Exploratory
+valeur émergente|emergent value
+la valeur se précise au fil des|value becomes clearer through
+réalisations intermédiaires|intermediate realizations
+rationalité par l’enquête|rationality by inquiry
+Formes propres à chaque transformation|Forms specific to each transformation
+Œuvre : par le procédé, par la spécification, par l’esquisse. Selfs : par l’incorporation, par la|Work: by process, by specification, by sketch. Selves: by incorporation, by
+qualification, par la reconnaissance. Milieu : par la convention, par l’aménagement, par le façonnement|qualification, by recognition. Milieu: by convention, by fitting out, by shaping
+(le milieu prend forme chemin faisant).|(the milieu takes shape along the way).
+RAPPORT ENTRE LES VALEURS VISÉES|RELATION BETWEEN THE AIMED VALUES
+Régimes de coopération|Regimes of cooperation
+Critère des régimes : convergence ou rivalité des valeurs visées|Criterion of the regimes: convergence or rivalry of the aimed values
+Contributif|Contributive
+une valeur partagée|a shared value
+convergence vers une œuvre|convergence towards a common
+commune|work
+rédiger un rapport à plusieurs|writing a report together
+Concurrentiel|Competitive
+des valeurs rivales|rival values
+sur une valeur rare, selon des|over a scarce value, under shared
+règles partagées|rules
+deux agences sur un appel d’offres|two agencies on a call for tenders
+Antagoniste|Antagonistic
+des valeurs opposées|opposed values
+l’interaction continue par des|interaction goes on through
+artefacts communs|common artifacts
+négociation salariale tendue|tense wage negotiation
+Variable transversale|Transversal variable
+coopérer ne veut pas dire s’entendre|cooperating does not mean agreeing
+Les trois transformations sont présentes dans toute coopération ; la logique de la valeur et le régime varient|The three transformations are present in every cooperation; the logic of value and the regime vary
+d’une coopération à l’autre.|from one cooperation to another.
+D’après M. Zacklad, sémiotique des transactions coopératives (2026)|After M. Zacklad, Semiotics of Cooperative Transactions (2026)
 """),
 }
 
