@@ -231,6 +231,20 @@ const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 ${urls.map(u => entree(u.chemin(u.l), u.chemin, u.lastmod)).join("\n")}
 </urlset>
 `;
+// Anciennes adresses (concepts renommés ou fusionnés) : page de redirection vers la nouvelle fiche
+const mAnciens = index.match(/const ANCIENS = (\{[^\n]*\});/);
+const ANCIENS = mAnciens ? JSON.parse(mAnciens[1]) : {};
+const parSlugFr = Object.fromEntries(concepts.map(c => [c.slug, c]));
+let nRedir = 0;
+for (const [ancien, nouveau] of Object.entries(ANCIENS)) {
+  if (parSlugFr[ancien] || !parSlugFr[nouveau]) continue;
+  for (const l of LANGUES) {
+    const cible = urlConcept(l, nouveau);
+    ecrire(`${l === "fr" ? "" : l + "/"}concept/${ancien}/index.html`, `<!DOCTYPE html><html lang="${l}"><head><meta charset="utf-8"><link rel="canonical" href="${cible}"><meta http-equiv="refresh" content="0; url=${cible}"><title>${esc(parSlugFr[nouveau].libelle)}</title><script>location.replace(${JSON.stringify(cible)})</script></head><body><p><a href="${cible}">${esc(parSlugFr[nouveau].libelle)}</a></p></body></html>\n`);
+    nRedir++;
+  }
+}
+console.log(`${nRedir} pages de redirection`);
 ecrire("sitemap.xml", sitemap);
 ecrire("robots.txt", `User-agent: *\nAllow: /\nDisallow: /admin.html\n\nSitemap: ${BASE}/sitemap.xml\n`);
 console.log(`${n} pages de concepts, ${LANGUES.length} index, sitemap de ${urls.length + 1} adresses`);
