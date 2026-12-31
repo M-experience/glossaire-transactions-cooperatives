@@ -117,7 +117,7 @@ D’après M. Zacklad, typologie des configurations institutionnelles (version 9
 """),
 "boucle-performance": ("schemas/boucle-performance.svg", """
 La performance transforme la valeur visée en valeur effectuée|Performance transforms intended value into effectuated value
-Une boucle en cinq moments, du monde constitué au monde constitué|A loop in five moments, from constituted world to constituted world
+Une boucle en cinq moments, du monde constitué au monde constitué transformé|A loop in five moments, from the constituted world to the transformed constituted world
 1. Valeur visée|1. Intended value
 une part reprise du monde constitué|a part taken up from the constituted world
 et une part formulée à l’engagement,|and a part formulated during commitment,
@@ -139,7 +139,7 @@ Milieu|Milieu
 partagé, spatial, temporel et artefactuel|shared, spatial, temporal and artifactual
 par la territorialisation|through territorialization
 5. Sédimentation|5. Sedimentation
-la valeur devient le monde constitué :|value becomes the constituted world:
+la valeur devient le monde constitué transformé :|value becomes the transformed constituted world:
 artefacts, organismes, environnement,|artifacts, organisms, environment,
 dont les dispositifs de coordination|including coordination dispositifs
 4. Expérience de la valeur effectuée|4. Experience of the effectuated value

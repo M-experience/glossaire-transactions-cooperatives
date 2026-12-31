@@ -24,7 +24,7 @@ def carte(x, y, w, h, titre, lignes, fond="#ffffff", trait=TRAIT, ep=2, coul=INK
         t(x + 28, y + 84 + i * 32, l) for i, l in enumerate(lignes))
 
 b = t(40, 62, "La performance transforme la valeur visée en valeur effectuée", 34, 700)
-b += t(40, 98, "Une boucle en cinq moments, du monde constitué au monde constitué", 21, 400, GRIS)
+b += t(40, 98, "Une boucle en cinq moments, du monde constitué au monde constitué transformé", 21, 400, GRIS)
 
 YA, HA, YB, HB, YC, HC = 130, 232, 446, 372, 902, 200
 b += carte(40, YA, 620, HA, "1. Valeur visée", [
@@ -45,7 +45,7 @@ for i, (nom, ce, par, trait, fond) in enumerate([
     b += t(306, y + 48, nom, 25, 700, trait) + t(450, y + 48, ce) + t(1404, y + 48, par, 21, 600, trait, "end")
 
 b += carte(40, YC, 620, HC, "5. Sédimentation", [
-    "la valeur devient le monde constitué :", "artefacts, organismes, environnement,",
+    "la valeur devient le monde constitué transformé :", "artefacts, organismes, environnement,",
     "dont les dispositifs de coordination"])
 b += carte(840, YC, 620, HC, "4. Expérience de la valeur effectuée", [
     "faire et subir (Dewey) ; déjà en cours pendant", "la performance, elle s’accomplit ici",
