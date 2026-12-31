@@ -155,6 +155,7 @@ makes explicit and stabilizes the institutional
 configurations that legitimize the arrangement
 Conversation
 physical and semiosic gestures
+where communication unfolds
 Cooperation
 value production (work, self, milieu)
 under a contributive, competitive
@@ -319,6 +320,7 @@ explicita y estabiliza las configuraciones
 institucionales que legitiman el agenciamiento
 Conversación
 gestos físicos y semiósicos
+donde se despliega la comunicación
 Cooperación
 producción de valor (obra, self, medio)
 según un régimen contributivo,
@@ -483,6 +485,7 @@ expliziert und stabilisiert die institutionellen
 Konfigurationen, die das Gefüge legitimieren
 Konversation
 physische und semiosische Gesten
+in denen sich Kommunikation entfaltet
 Kooperation
 Wertproduktion (Werk, Self, Milieu)
 in einem kontributiven, kompetitiven
@@ -647,6 +650,7 @@ explicita e estabiliza as configurações
 institucionais que legitimam o agenciamento
 Conversa
 gestos físicos e semiósicos
+onde se desdobra a comunicação
 Cooperação
 produção de valor (obra, self, meio)
 segundo um regime contributivo,
@@ -811,6 +815,7 @@ esplicita e stabilizza le configurazioni
 istituzionali che legittimano l’agencement
 Conversazione
 gesti fisici e semiosici
+in cui si dispiega la comunicazione
 Cooperazione
 produzione di valore (opera, self, milieu)
 secondo un regime contributivo,
