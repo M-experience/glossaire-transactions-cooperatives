@@ -126,7 +126,7 @@ toute reprise est actualisée|every taking-up is updated
 2. Performance|2. Performance
 accomplissement collectif|collective accomplishment
 deux faces : réalisation et réception|two faces: realization and reception
-trois processus indissociables : création,|three inseparable processes: creation,
+trois transformations indissociables : création,|three inseparable transformations: creation,
 subjectivation, territorialisation|subjectivation, territorialization
 3. Valeur effectuée : trois porteurs de valeur|3. Effectuated value: three bearers of value
 Œuvre|Work

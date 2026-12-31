@@ -32,7 +32,7 @@ b += carte(40, YA, 620, HA, "1. Valeur visée", [
     "combinées en proportions variables ;", "toute reprise est actualisée"])
 b += carte(840, YA, 620, HA, "2. Performance", [
     "accomplissement collectif", "deux faces : réalisation et réception",
-    "trois processus indissociables : création,", "subjectivation, territorialisation"], "#f1eef9", DISP, 3, DISP)
+    "trois transformations indissociables : création,", "subjectivation, territorialisation"], "#f1eef9", DISP, 3, DISP)
 
 b += r(250, YB, 1210, HB, "#f6f4ef", TRAIT)
 b += t(278, YB + 46, "3. Valeur effectuée : trois porteurs de valeur", 26, 700)
