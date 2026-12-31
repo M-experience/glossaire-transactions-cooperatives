@@ -228,7 +228,7 @@ def big(x, y, w, h, fill, stroke, title, desc, ts):
     return (rect(x, y, w, h, fill, stroke, 22, 4) + text(x + w/2, y + 80, [title], ts, 700, style=SER)
             + text(x + w/2, y + 150, desc, 36, style=SER, lh=1.5))
 b = big(440, 40, 1120, 224, "#eee7f5", "#6b4f9c", "Organization", ["makes explicit and stabilizes the institutional", "configurations that legitimize the arrangement"], 56)
-b += rect(580, 420, 840, 240, "#fce4e7", "#c8102e", 22, 5) + text(1000, 505, ["Conversation"], 64, 700, style=SER) + text(1000, 574, ["physical and semiosic gestures", "where communication unfolds"], 38, style=SER, lh=1.37)
+b += rect(580, 420, 840, 240, "#fce4e7", "#c8102e", 22, 5) + text(1000, 505, ["Conversation"], 64, 700, style=SER) + text(1000, 574, ["physical and semiosic gestures", "through which communication unfolds"], 38, style=SER, lh=1.37)
 b += big(20, 800, 880, 320, "#e4f0e8", "#2e7d55", "Cooperation", ["value production (work, self, milieu)", "under a contributive, competitive", "or antagonistic regime"], 60)
 b += big(1100, 800, 880, 320, "#e4ebf5", "#2e5a8a", "Coordination", ["regulates access, reciprocal roles", "and the shared reading", "of the situation"], 60)
 L = dict(color=LINE, sw=4, start=True)
